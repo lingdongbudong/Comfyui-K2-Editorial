@@ -32,6 +32,13 @@ desktop.ini
 *.log
 *.bak
 *.bak-*
+# ── 母题源图（素材，不是运行时资产）─────────────────────────────────────
+# presets/preview_src/<系列>/ 放的是母题的原始生成图（date9 50 + dly9 57，约 43 MB）。
+# 它只在 thumbs/motifs/*.webp 缺失时被 tools/build_manifest.py 读一次、压成
+# 480px webp 落盘，运行期没有任何代码引用（面板只读 manifest.motifs[].thumb）。
+# 缩略图齐了就不需要源图；要重制缩略图，自备原图放回同名目录即可。
+presets/preview_src/
+
 # 改代码前的定版备份目录（_bak_<版本>_<改动名>_<时间戳>/，整份副本）
 _bak_*/
 # 单文件形式的备份（_bak_<文件>_<时间戳>.py / .json / .txt）

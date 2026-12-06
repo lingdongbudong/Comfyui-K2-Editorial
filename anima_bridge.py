@@ -64,17 +64,75 @@ CHAR_TAG_PATCH: dict[str, dict[str, list[str]]] = {
         # 留 fox mask（PRIORITY 命中的那个），黑手套/红裙归服装层。
         "drop": ["red dress", "black gloves", "mask on head"],
     },
+    # 以下为「无角色 LoRA」的原神/星铁角色纠偏（2026-12-05）。
+    # 这些角色全靠文本描述，anima tags 里发色有多色混写时会挑错，
+    # 或标志性配饰权重不够画不出来，按角色 drop 掉错的颜色词、add 强描述。
+    "dehya_(genshin_impact)": {
+        # tags 同时写 black/blonde/brown hair → 模型取了金发，画成白发浅肤
+        "front": True,
+        "drop": ["blonde hair", "brown hair", "two-tone hair"],
+        "add": ["black hair with golden streaks", "very dark brown skin"],
+    },
+    "chiori_(genshin_impact)": {
+        # 官设金发，tags 里混了 brown hair 被取了；"blonde hair" 会被 drill hair 吸收，换更长写法
+        "front": True,
+        "drop": ["brown hair"],
+        "add": ["light golden blonde hair"],
+    },
+    "feixiao_(honkai:_star_rail)": {
+        # 官设白发 + 狐耳，tags 的 grey hair 让它画成青灰发且狐耳丢失
+        "front": True,
+        "drop": ["grey hair"],
+        "add": ["large white fox ears standing upright above her hair"],
+    },
+    "kirara_(genshin_impact)": {
+        "front": True,
+        "add": ["large cat ears clearly visible above her hair"],
+    },
+    "sucrose_(genshin_impact)": {
+        # 用户确认：砂糖没有兽耳（头顶那两撮是发梢，danbooru 的 cat ears/animal ears 是误标）
+        "front": True,
+        "drop": ["cat ears", "animal ears"],
+        "add": ["round glasses clearly visible on her face"],
+    },
+    "klee_(genshin_impact)": {
+        # red headwear / cabbie hat 被服装层过滤掉了，这里换成不会被摘的写法
+        "front": True,
+        "add": ["a red beret with a feather resting on her head"],
+    },
+    "nilou_(genshin_impact)": {
+        # tags 的 fake horns 被画成黑色实体弯角；官设是头纱上的金色角状装饰
+        "front": True,
+        "drop": ["fake horns"],
+        "add": ["a gold horn-shaped ornament on her headdress"],
+    },
+    # 鬼灭·真菰：`fox mask` 被模型理解成狐狸耳朵长在头上；官设是面具遮住上半张脸
+    "makomo_(kimetsu_no_yaiba)": {
+        "front": True,
+        "drop": ["fox mask"],
+        "add": ["a white kitsune mask covering the upper half of her face"],
+    },
 }
 
 
 def patched_tags(key: str, tags: list[str]) -> list[str]:
-    """把 CHAR_TAG_PATCH 应用到角色 tags（无补丁则原样返回）。"""
+    """把 CHAR_TAG_PATCH 应用到角色 tags（无补丁则原样返回）。
+
+    ⚠ `add` 默认追加在末尾，但 `_pick_tags` 只取 `sig[:4]`，追加的会被截掉看不见。
+    带 `front: True` 的补丁改成插到最前面（用于纠正发色/标志配饰这类必须被看见的词）。
+    """
     p = CHAR_TAG_PATCH.get(key)
     if not p:
         return tags
     drop = set(p.get("drop") or [])
     out = [t for t in tags if t not in drop]
-    for t in p.get("add") or []:
+    adds = list(p.get("add") or [])
+    if p.get("front"):
+        for t in reversed(adds):
+            if t not in out:
+                out.insert(0, t)
+        return out
+    for t in adds:
         if t not in out:
             out.append(t)
     return out

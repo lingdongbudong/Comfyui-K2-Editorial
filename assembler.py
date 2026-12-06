@@ -98,6 +98,20 @@ HAIR_TPL_SINGLE = (
     "reflective material."
 )
 
+# 日常 / 人像类母题用的自然发型段（v1.21.8）。
+# ⚠ 上面两份模板是给「巨构 / 海报」写的：要求把头发「integrate into the nearest monumental
+#   structure」并且「reappears as three clean contours lying across the floor plane」——
+#   用在室内日常母题里，模型会把头发画成拖到地上、铺满整个画面的一大片
+#   （2026-12-06 用户报的 cafe / classroom / attic 三张）。
+#   日常母题改走这份：头发贴着身体、止于画框，绝不落地、绝不铺开。
+HAIR_TPL_NATURAL = (
+    "Keep {name}’s {hair} readable as one continuous falling mass from the crown of her head to the "
+    "point where the frame cuts it. The hair follows the line of her shoulder and back, stays within "
+    "her own silhouette, and never spreads across the floor, never pools on the ground, never crosses "
+    "into another part of the room or onto furniture. One narrow section may lift slightly at the ends, "
+    "but the total length stays natural to her design and the volume stays close to her body."
+)
+
 COSTUME_TPL = (
     "Dress {short} in an original ceremonial costume derived from {design}. Use a fitted {M1} bodice with "
     "{accent} luminous seams, a short asymmetric skirt built from stacked {M2} plates whose thick "
@@ -156,15 +170,29 @@ COSTUME_POSTER_ONLY_TPL = (
 
 
 def palette_para(ch: dict) -> str:
-    p = ch["palette"]
+    """按角色色盘写色盘段。
+
+    ⚠️ 原来硬编码要 p[6]（第 7 项），批量导入的简化角色只有 1 项色盘 —— 直接用就
+    IndexError，节点抛错后返回空提示词，出图变成无角色信息的「自由发挥」。
+    现在 7 项以上的手写角色照旧（首项 + 中间 5 项 + 「不超过 1%」尾项），
+    不足 7 项时用「首项 + 中间项 + 最后一项」的降级写法。
+    """
+    p = ch.get("palette") or []
+    if not p:
+        return ""
     head = ("Use a highly controlled luxury color hierarchy. "
             f"Approximately {num2words(p[0][1])} percent of the image is {p[0][0]}.")
+    if len(p) >= 7:
+        body, last, lead = p[1:6], p[6], "No more than one percent is"
+    else:
+        body, last = p[1:-1], p[-1]
+        lead = f"No more than {num2words(last[1])} percent is"
     mid = " ".join(f"{num2words(v)[0].upper()}{num2words(v)[1:]} percent is {t}."
-                   for t, v in p[1:6])
-    tail = (f"No more than one percent is {p[6][0]}. Reserve the metallic accent strictly for graduation "
+                   for t, v in body)
+    tail = (f"{lead} {last[0]}. Reserve the metallic accent strictly for graduation "
             "marks, bearing races, filigree nodes and structural joints, and reserve the rare minor accent "
             "for three costume fasteners and one registration mark.")
-    return f"{head} {mid} {tail}"
+    return " ".join(x for x in (head, mid, tail) if x)
 
 
 # ---------------------------------------------------------------------------
@@ -1580,7 +1608,8 @@ def set_character(text: str, ch: dict, log: list[str], costume: str = "auto",
                   char_key: str = "", motif_text: str = "",
                   outfit_tags: list[str] | None = None,
                   graphics_phys: bool = False, lock_palette: bool = False,
-                  no_outfit: bool = False, hair_lock: bool = False) -> str:
+                  no_outfit: bool = False, hair_lock: bool = False,
+                  hair_natural: bool = False) -> str:
     if no_outfit:
         # LORA 触发词模式：单品 / 版型 / 官方预设一个都不写，服装交给 LORA
         outfit_tags, costume = [], "keep"
@@ -1618,10 +1647,12 @@ def set_character(text: str, ch: dict, log: list[str], costume: str = "auto",
 
     if hair_i >= 0:
         # 双马尾角色用两束版（那是她本人结构），其余一律单束版 —— 否则换谁都画成两股马尾
-        hair_tpl = HAIR_TPL if has_twin_tail(ch) else HAIR_TPL_SINGLE
+        hair_tpl = (HAIR_TPL_NATURAL if hair_natural
+                    else (HAIR_TPL if has_twin_tail(ch) else HAIR_TPL_SINGLE))
         ps[hair_i] = hair_tpl.format(name=ch["short"], hair=ch["hair_desc"], accent=ch["accent"])
     log.append(f"角色: 发型段 {'已换' if hair_i >= 0 else '未命中(跳过)'}"
-               + ("（双马尾版）" if hair_i >= 0 and has_twin_tail(ch) else ""))
+               + ("（自然版·不落地）" if hair_i >= 0 and hair_natural
+                  else ("（双马尾版）" if hair_i >= 0 and has_twin_tail(ch) else "")))
 
     # 指定具名单品 + 版型 auto → 整段只写单品，不套幻想版型（见 OUTFIT_ONLY_TPL 注释）
     garment_only = bool(outfit_tags) and costume == "auto" and costume_i >= 0
@@ -1659,8 +1690,11 @@ def set_character(text: str, ch: dict, log: list[str], costume: str = "auto",
         else:
             log.append("服装: 母题没有独立服装段 → 就地改写自带的服装句")
 
-    if palette_i >= 0 and not lock_palette:
+    pal_n = len(ch.get("palette") or [])
+    if palette_i >= 0 and not lock_palette and pal_n >= 3:
         ps[palette_i] = palette_para(ch)
+    if palette_i >= 0 and not lock_palette and pal_n < 3:
+        log.append(f"角色: 色盘只有 {pal_n} 项 → 保留母题配色（不足 3 项不替换）")
     if lock_palette and palette_i >= 0:
         log.append("角色: 色盘段 已锁（母题 lock_palette=true，保留母题配色）")
     else:
@@ -2050,8 +2084,12 @@ def retarget_motif_appearance(text: str, ch: dict, log: list[str],
     def _hair(m):
         nonlocal n_h
         g = m.group(0)
-        # 已经是角色发色（含其主色词）就不动，避免二次替换
-        if hd and hd.split()[-2].lower() in g.lower():
+        # 已经是角色发色就不动，避免二次替换。
+        # ⚠ 原来只看 hd 的倒数第二个词（对甘雨是 "small"），匹配段是 "pale-blue hair" 时
+        #   判不出来 → 第二次把整段 hd 再插一遍，变成
+        #   "long pale-long pale-blue hair … ahoge with deeper blue ends … ahoge" 这种鬼重复。
+        #   改成双向包含判断：匹配段是 hd 的子串，或已经包含完整 hd，都跳过。
+        if hd and (g.lower().strip() in hd.lower() or hd.lower() in g.lower()):
             return g
         n_h += 1
         return hd or g
@@ -3096,6 +3134,95 @@ def seed_character(seed_id: str) -> str:
     return (seeds.get(seed_id) or {}).get("character") or ""
 
 
+# ---- 双人位：同作品热度搭档（2026-12-05，试点 k2x_v6_duo_umbrella）----
+# 只有 seed.duo 为真才调用；普通母题一条分支都不走。
+_ANIMA_CHARS = os.path.join(os.path.dirname(HERE), "Comfyui-Anima-Wardrobe-V6",
+                            "presets", "anima_v4_characters.json")
+_DUO_CACHE: dict = {}
+
+
+def duo_partner(char_key: str, log: list[str]) -> dict | None:
+    """选同作品（work）里 pop 最高的另一角色作为搭档。
+
+    数据源：Anima live 角色库（tag / name / zh / work / pop / hair / eyes / tags）。
+    K2 手写角色的 work 是 'Vocaloid' / 'Genshin Impact' 这类显示名，
+    Anima 的是小写 id，比较时统一小写并去空格。
+    """
+    ch = (ALL_CHARS or {}).get(char_key) or {}
+    work = (ch.get("work") or "").strip().lower()
+    if not work:
+        log.append("双人: 主角色无 work，跳过")
+        return None
+    stamp = (_stamp(_ANIMA_CHARS), work, char_key)
+    hit = _DUO_CACHE.get("v")
+    if hit and hit[0] == stamp:
+        return hit[1]
+    try:
+        pool = json.load(open(_ANIMA_CHARS, encoding="utf-8"))["characters"]
+    except Exception as exc:
+        log.append(f"双人: 角色库读取失败 {exc}")
+        return None
+    def norm(w):
+        return re.sub(r"[^a-z0-9]", "", (w or "").lower())
+    target = norm(work)
+    cands = [c for c in pool if norm(c.get("work")) == target
+             and norm(c.get("tag")) != norm(ch.get("name"))
+             and not (char_key == "miku" and c.get("tag") == "hatsune_miku")]
+    cands.sort(key=lambda c: -c.get("pop", 0))
+    pick = cands[0] if cands else None
+    _DUO_CACHE["v"] = (stamp, pick)
+    log.append(f"双人: 同作品「{work}」热度搭档 {pick['tag'] if pick else '无'}")
+    return pick
+
+
+def duo_identity_sentence(partner: dict) -> str:
+    """把搭档的 tag 数据写成自然语言身份锚点（不是标签堆砌）。"""
+    name = partner.get("name") or partner.get("tag") or "the companion"
+    name = name.replace("_", " ").title()
+    hair = partner.get("hair") or ""
+    eyes = partner.get("eyes") or ""
+    traits = [t for t in (partner.get("tags") or [])
+              if t not in ("1girl",) and len(t) < 28][:5]
+    bits = []
+    if hair:
+        bits.append(f"{hair} hair")
+    if eyes:
+        bits.append(f"{eyes} eyes")
+    # tags 里常有与 hair/eyes 同义的项（blue eyes / blonde hair），去掉重复再拼
+    seen = set(bits)
+    for t in traits:
+        low = t.lower()
+        if low in seen or any(low in s or s in low for s in seen):
+            continue
+        seen.add(low)
+        bits.append(t)
+    detail = ", ".join(bits) if bits else "her recognizable canonical design"
+    return (f"Preserve the second woman's unmistakable canonical identity as {name}: "
+            f"{detail}. Keep her face, both eyes and both hands fully rendered and "
+            f"readable at thumbnail size, and keep her outfit complete, modest and "
+            f"non-sexual so the pair reads as two distinct characters.")
+
+
+def apply_duo(text: str, seed: dict, char_key: str, log: list[str]) -> str:
+    """双人位装配：替换占位句 + 在主角色身份段后插入第二人身份锚点。"""
+    partner = duo_partner(char_key, log)
+    if not partner:
+        return text
+    name = (partner.get("name") or partner.get("tag") or "companion").replace("_", " ").title()
+    # 占位句 -> 实际搭档；只替换明确写出的占位词，不碰否定句
+    text = re.sub(r"\bone companion\b", name, text, flags=re.I)
+    text = re.sub(r"\bher companion\b", name, text, flags=re.I)
+    text = re.sub(r"\bboth figures\b", "the two figures", text, flags=re.I)
+    para_list = paras(text)
+    idx = next((i for i, p in enumerate(para_list) if "canonical identity" in p.lower()), -1)
+    if idx < 0:
+        log.append("双人: 找不到身份段，跳过第二人锚点")
+        return text
+    para_list.insert(idx + 1, duo_identity_sentence(partner))
+    log.append(f"双人: 已插入第二人锚点 {name}")
+    return "\n\n".join(para_list)
+
+
 def assemble(seed_id: str, char_key: str | None = None, aspect: str | None = None,
              costume: str = "auto", char_obj: dict | None = None,
              outfit_tags: list[str] | None = None,
@@ -3140,13 +3267,18 @@ def assemble(seed_id: str, char_key: str | None = None, aspect: str | None = Non
             text = set_character(text, ch, log, costume, char_key, base_text, outfit_tags,
                                  graphics_phys=(seed.get("source") == "authored"),
                                  lock_palette=bool(seed.get("lock_palette")),
-                                 no_outfit=no_outfit, hair_lock=hair_lock)
+                                 no_outfit=no_outfit, hair_lock=hair_lock,
+                                 hair_natural=bool(seed.get("hair_natural")))
         # 三个分支共用：把母题里写死的原角色特征（双马尾 / 发饰 / 青绿眼 / Miku 名）
         # 中性化。放在分支之后、画内文字处理之前 —— 不能改用户填的标题。
         text = neutralize_residual_traits(text, ch, log)
         # 母题写死的别人的发色/瞳色/发饰 → 换成角色自己的（Miku 本人跳过）
         if not _is_miku_like(ch):
             text = retarget_motif_appearance(text, ch, log, "角色")
+        # 双人位母题：在主角色装配完成后补同作品搭档的身份锚点。
+        # ⚠ 必须在 neutralize / retarget 之后，否则第二人的身份句会被当成残留清掉。
+        if seed.get("duo"):
+            text = apply_duo(text, seed, char_key, log)
         # LORA 服装触发词模式：服装全交给 LORA，正文里一个服装词都不留
         if no_outfit:
             text = strip_all_garments(text, log)

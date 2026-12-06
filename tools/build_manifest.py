@@ -31,6 +31,7 @@ TRANSLATIONS = os.path.join(HERE, "presets", "title_translations.json")
 GLOSSARY = os.path.join(HERE, "presets", "title_glossary.json")
 GENRES = os.path.join(HERE, "presets", "motif_genres.json")
 ADDED = os.path.join(HERE, "presets", "motif_added.json")
+BATCH = os.path.join(HERE, "presets", "motif_batch.json")
 REF = os.path.join(HERE, "presets", "motif_ref.json")
 
 
@@ -149,7 +150,10 @@ SERIES_ZH = [
     ("origin", "白垩原典"), ("cx", "晨曦海报"), ("hy", "黑曜暗调"), ("v6", "V6 场景"),
     ("indus", "工业构造"), ("circle", "圆环几何"), ("clsc", "经典人物"),
     ("ref", "人物参考图"),
+    ("dly9", "竖屏日常"),
+    ("date9", "约会"),
     ("scene_misc", "场景合集"), ("short_misc", "短提示杂项"), ("poster", "平面海报"),
+    ("v2", "新增 V2"), ("ly", "流萤场景"), ("pending74", "待判定批次"),
 ]
 TAG_ZH = {"interior": "室内", "exterior": "室外", "night": "夜间", "day": "白昼",
           "nature": "自然", "street": "街道", "architecture": "建筑", "season": "季节",
@@ -223,6 +227,13 @@ def main() -> int:
     if os.path.exists(ADDED):
         raw_a = json.load(open(ADDED, encoding="utf-8"))
         added_of = {k: v for k, v in raw_a.items() if not k.startswith("_")}
+    # 入库批次：motif_batch.json 形如 {"_note": ..., "values": {id: "v2"}}
+    # 面板「新增V2」chip 靠 manifest.motifs[].batch 与 added_v2_count 显示/筛选。
+    batch_of = {}
+    if os.path.exists(BATCH):
+        raw_b = json.load(open(BATCH, encoding="utf-8"))
+        vals = raw_b.get("values", {}) if isinstance(raw_b, dict) else {}
+        batch_of = {k: v for k, v in vals.items() if not k.startswith("_")}
     # 人物参考图模式（front = 正面全身照 / sheet = 四视图全身照），面板据此出筛选 chip
     ref_of = {}
     if os.path.exists(REF):
@@ -268,9 +279,12 @@ def main() -> int:
             "aspect": asp,
             "aspect_zh": {"landscape": "横屏", "portrait": "竖屏",
                           "both": "通用", "square": "方屏"}[asp],
-            # ⚠️ 首句优先：seeds 里的 ratio 字段与正文有 18 处不一致（旧的 short 母题
+            # 首句优先：seeds 里的 ratio 字段与正文有 18 处不一致（旧的 short 母题
             # 一律标 2:3，正文其实是 9:16），字段只作兜底。
             "ratio": ratio_of(s["raw"]) or (s.get("ratio") or "").strip(),
+            # 比例锁定：true 时面板点选这条母题会把画幅精确切到 ratio，
+            # 而不是折进「竖屏 → 3:4」的粗映射（竖屏日常 dly9 这批要用）。
+            "ratio_exact": bool(s.get("ratio_exact")),
             "tags": tags_override.get(s["id"]) or tags_of(s["raw"]),
             "branch": branch,
             "branch_zh": bzh,
@@ -292,6 +306,9 @@ def main() -> int:
             "series": series_of.get(s["id"], ""),
             # 新增标记：入库批次日期，面板据此显示 NEW 角标与「只看新增」
             "added": added_of.get(s["id"], ""),
+            # 入库批次（v2 = 2026-12-02 那一批）：面板「新增V2」chip 依赖此字段，
+            # 且与「新增」chip 互斥——「新增」只算非 V2。
+            "batch": batch_of.get(s["id"], ""),
             # 人物参考图模式：front = 正面全身 / sheet = 四视图；空 = 普通母题
             "ref": ref_of.get(s["id"], ""),
         })
@@ -315,7 +332,10 @@ def main() -> int:
                     "count": sum(1 for m in motifs if m.get("series") == k)}
                    for k, zh in SERIES_ZH
                    if any(m.get("series") == k for m in motifs)],
-        "added_count": sum(1 for m in motifs if m.get("added")),
+        # 「新增」只算非 V2；V2 那批单独由 added_v2_count 驱动「新增V2」chip。
+        # 前端 addedN 优先读 added_count，这里不排 V2 会让两个 chip 数字重叠。
+        "added_count": sum(1 for m in motifs if m.get("added") and m.get("batch") != "v2"),
+        "added_v2_count": sum(1 for m in motifs if m.get("batch") == "v2"),
         "characters": [
             {
                 "id": k,

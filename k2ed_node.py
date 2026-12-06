@@ -507,6 +507,18 @@ def register_routes() -> None:
         print(f"[K2-Editorial] 跳过路由注册（{exc}）")
         return
 
+    def _local_thumb(tag: str) -> str:
+        """本地条目的缩略图引用：根目录优先，找不到再走 anima/ 全目录搜索。
+
+        ⚠ 原来一律拼 `thumbs/<tag>.webp`，但大量同名文件实际在 thumbs/anima/
+        下，只有 `anima/<tag>.webp` 前缀才会走 B.thumb_path() 的多目录兜底，
+        结果这些角色卡片全 404 显示空白。
+        """
+        if not tag:
+            return ""
+        fn = f"{tag}.webp"
+        return ("thumbs/" if os.path.isfile(os.path.join(THUMBS, fn)) else "anima/") + fn
+
     def _merged_chars() -> list[dict]:
         """本地（手写优先）在前，Anima 全量在后，按 id 去重。"""
         local = _load_json(CHARS_FILE, {}).get("characters", {})
@@ -516,7 +528,7 @@ def register_routes() -> None:
             rows.append({
                 "id": k, "zh": v.get("zh") or v.get("short", k),
                 "work": wen, "work_en": wen, "work_zh": B.work_zh(wen) or wen,
-                "thumb": f"thumbs/{v['thumb']}.webp" if v.get("thumb") else "",
+                "thumb": _local_thumb(v.get("thumb", "")),
                 "accent": v.get("accent", "aqua"), "pop": v.get("pop", 0),
                 "local": True,
             })

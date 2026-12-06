@@ -19,10 +19,9 @@ import { api } from "../../scripts/api.js";
 const NODE_NAME = "K2EditorialBuilder";
 const HIDDEN = ["随机种子", "每次重随机", "角色", "母题", "画幅", "服装", "单品",
                 "覆盖提示词", "画面英文文字", "画面不显示英文", "画面文字模式",
-                "角色随机池", "角色随机作品", "场景随机池", "LORA服装触发词",
-                // 「⚙ 打开设置面板」不再用 widget：widget 的点击命中按 litegraph 的
-                // last_y 判，节点一收缩就落在节点外（画得出来、点不着）。改由节点自绘 + onMouseDown。
-                "⚙ 打开设置面板"];
+                "角色随机池", "角色随机作品", "场景随机池", "LORA服装触发词"];
+// ⚠ 别把「⚙ 打开设置面板」放进 HIDDEN：Nodes 2.0 下按钮就是个名为该字符串的 button widget，
+//   放进来会被自己隐藏掉（曾经出现过：列表里留着它 → Vue 把按钮当隐藏控件）。
 const BTN_LABEL = "⚙ 打开设置面板";
 const BTN_H = 26;
 const PAGE_SIZE = 72;
@@ -40,6 +39,41 @@ const ACCENT_HEX = {
     teal: "#1D9E75", graphite: "#5F5E5A", ivory: "#D3D1C7", champagne: "#EF9F27",
     platinum: "#B4B2A9", umber: "#993C1D", rose: "#D4537E", amber: "#BA7517",
 };
+
+/* ---------------- 面板主题（v1.21.4） ----------------
+   只换结构色，不动任何装配/数据逻辑；选择存 localStorage，下次打开沿用。
+   sw 是下拉里那三格色块（底 / 面 / 强调色），纯装饰。 */
+const THEMES = [
+    { key: "dark",  name: "夜色（默认）", sub: "原始深色",           sw: ["#16171b", "#1e2026", "#3d6a86"] },
+    { key: "glass", name: "磨砂透光",     sub: "半透明 · 能看见画布", sw: ["#3a4450", "#8ea6b8", "#8fd0ff"] },
+    { key: "paper", name: "纸感浅色",     sub: "米白底 · 亮环境",     sw: ["#f4f2ec", "#fffdf8", "#3d6a86"] },
+    { key: "amber", name: "暖褐暮色",     sub: "暖调 · 低蓝光",       sw: ["#191512", "#241d17", "#c99155"] },
+];
+const THEME_STORE = "k2ed:theme";
+
+function savedTheme() {
+    try {
+        const k = localStorage.getItem(THEME_STORE);
+        if (THEMES.some((t) => t.key === k)) return k;
+    } catch (e) { /* 隐私模式禁用 localStorage */ }
+    return "dark";
+}
+
+function applyTheme(key, quiet) {
+    const t = THEMES.find((x) => x.key === key) || THEMES[0];
+    if (!PANEL || !PANEL.mask) return;
+    PANEL.mask.dataset.k2theme = t.key;      // 变量挂在 mask 上，panel 继承
+    try { localStorage.setItem(THEME_STORE, t.key); } catch (e) { /* 忽略 */ }
+    const btn = PANEL.panel.querySelector("#k2ed-theme");
+    if (btn) {
+        btn.title = "面板主题：" + t.name + " · 点一下切换";
+        btn.dataset.theme = t.key;
+    }
+    PANEL.panel.querySelectorAll(".k2ed-theme-item").forEach((n) => {
+        n.classList.toggle("on", n.dataset.k === t.key);
+    });
+    if (!quiet) PANEL.stat("面板主题 → " + t.name);
+}
 
 let MAN = null;
 let PANEL = null;
@@ -63,6 +97,7 @@ const STATE = {
     motifMulti: false,          // 分类多选总开关（默认关 = 同维度单选）
     motifLast: { tags: "", genres: "", series: "", shots: "" },   // 各维度最后点的一项，关多选时只留它
     addedOnly: false,           // 场景页：只看新增（入库批次）
+    addedV2Only: false,         // 场景页：只看新增 V2（2026-12-02 那一批，manifest.batch === "v2"）
     displayText: "", noText: false, lora: false, hairlock: false,
     /* 随机池：模式写回节点（可复现），勾选的场景 id 存服务端（可能几百条） */
     charPool: "关闭", charPoolWork: "", motifPool: "关闭", picks: [],
@@ -216,10 +251,24 @@ function setW(node, name, val) {
 }
 
 /* ---------------- 折叠隐藏控件（含 DOM 控件） ---------------- */
+/* Nodes 2.0（Vue 网格渲染）检测：官方前端 1.58.7 起节点内部是 DOM 网格，
+   canvas 自绘（onDrawForeground）会被高度为 0 的祖先裁掉，所以摘要也必须走 DOM。 */
+function isVueNodes() {
+    try {
+        const st = app?.extensionManager?.setting;
+        const v = st?.get?.("Comfy.VueNodes.Enabled");
+        if (v !== undefined && v !== null) return !!v;
+    } catch (e) { /* 老前端没有 setting 接口 */ }
+    return false;
+}
+
 function hideWidgets(node) {
     for (const name of HIDDEN) {
         const w = getW(node, name);
         if (!w) continue;
+        // Vue 节点看 hidden 标记决定渲不渲染；老 canvas 模式靠 computeSize 收缩
+        w.hidden = true;
+        if (w.options && typeof w.options === "object") w.options.hidden = true;
         w.computeSize = () => [0, -4];
         w.draw = () => {};
         if (w.element) w.element.style.display = "none";
@@ -234,43 +283,96 @@ function tplZh(id) {
 
 /* 单品中文名：改用 ITEM_NAME 名字表（noteItems 登记），摘要不再读 STATE */
 
+function summaryLines(node) {
+    const val = (n) => getW(node, n)?.value;
+    const cid = val("角色") || "";
+    const mid = val("母题") || "";
+    const cName = (CHAR_NAME.get(cid) || {}).zh || cid;
+    const m = motifMeta(mid);
+    const cos = val("服装") || "";
+    const item = val("单品") || "";
+    const bits = [cName, val("画幅") || ""];
+    /* MAN 在面板打开前是 null，这里用字面量兜底，否则「保持母题原样」会显示成「版型」 */
+    const TPL_AUTO = MAN?.auto || "自动（跟随母题）";
+    const TPL_KEEP = MAN?.keep || "保持母题原样";
+    if (cos && cos !== TPL_AUTO) {
+        bits.push(cos === TPL_KEEP ? "保持母题原样" : (tplZh(cos) || "版型"));
+    }
+    if (item) bits.push(ITEM_NAME.get(item) || "单品");
+    const rv = val("每次重随机");
+    const isRand = !(rv === false || rv === "false" || rv === 0);
+    const seedTxt = isRand ? "种子 随机"
+        : `种子 #${(parseInt(val("随机种子"), 10) || 0) >>> 0}`;
+    return [bits.join("　·　"),
+            `${m ? (m.zh || m.title || m.id) : (mid || "未选场景")}　·　${seedTxt}`];
+}
+
+/* 老前端（canvas 渲染）兜底：没有 addDOMWidget 时仍画在节点上 */
+function drawSummaryCanvas(node, ctx) {
+    const lines = summaryLines(node);
+    ctx.save();
+    ctx.font = "12px sans-serif";
+    ctx.fillStyle = (typeof LiteGraph !== "undefined" && LiteGraph.WIDGET_TEXT_COLOR) || "#ddd";
+    let y = 26;
+    for (const t of lines) { ctx.fillText(t, 12, y); y += 15; }
+    ctx.restore();
+}
+
 function installSummary(node) {
     if (node._k2ed_sum) return;
     node._k2ed_sum = true;
+
+    /* ⚠ 摘要用 **DOM widget** 而不是 canvas 自绘：
+       Nodes 2.0（Vue 网格）下节点内部是 DOM，canvas 的 onDrawForeground 会被高度为 0 的
+       祖先裁掉 —— 表现就是「只有外框、中间一片空白」（官方前端 1.58.7 上复现过）。
+       DOM 控件在两种渲染器下都正常，界面也统一。 */
+    let el = null;
+    try {
+        if (typeof node.addDOMWidget === "function") {
+            el = document.createElement("div");
+            el.className = "k2ed-sum";
+            el.style.cssText = "font:11.5px/1.45 system-ui,'Microsoft YaHei',sans-serif;"
+                + "color:#c9ced6;padding:2px 2px 4px;white-space:pre-wrap;"
+                + "word-break:break-word;user-select:none;";
+            node.addDOMWidget("k2ed-sum", "div", el, { serialize: false });
+        }
+    } catch (e) {
+        console.error("[K2Editorial] 摘要 DOM widget 创建失败，退回 canvas 绘制", e);
+        el = null;
+    }
+    node.__k2edSumEl = el;
+    // Vue 按 widgets 顺序渲染：把摘要提到最前，卡片刻度才是「摘要 → 锁定发色 → 按钮」
+    if (el && isVueNodes() && Array.isArray(node.widgets)) {
+        const wi = node.widgets.findIndex((w) => w && w.name === "k2ed-sum");
+        if (wi > 0) {
+            const [w] = node.widgets.splice(wi, 1);
+            node.widgets.unshift(w);
+        }
+    }
+
+    const refresh = () => {
+        if (!node.__k2edSumEl) return;
+        const t = summaryLines(node).join("\n");
+        if (node.__k2edSumEl.textContent !== t) node.__k2edSumEl.textContent = t;
+    };
+    node.__k2edRefreshSum = refresh;
+
+    const ow = node.onWidgetChanged;
+    node.onWidgetChanged = function () {
+        const r = ow ? ow.apply(this, arguments) : undefined;
+        try { refresh(); } catch (e) { /* ignore */ }
+        return r;
+    };
     const of = node.onDrawForeground;
     node.onDrawForeground = function (ctx) {
         of?.apply(this, arguments);
-        /* 只读本节点 widget：多节点并存时各画各的，互不干扰 */
-        const val = (n) => getW(node, n)?.value;
-        const cid = val("角色") || "";
-        const mid = val("母题") || "";
-        const cName = (CHAR_NAME.get(cid) || {}).zh || cid;
-        const m = motifMeta(mid);
-        const cos = val("服装") || "";
-        const item = val("单品") || "";
-        const bits = [cName, val("画幅") || ""];
-        /* MAN 在面板打开前是 null，这里用字面量兜底，否则「保持母题原样」会显示成「版型」 */
-        const TPL_AUTO = MAN?.auto || "自动（跟随母题）";
-        const TPL_KEEP = MAN?.keep || "保持母题原样";
-        if (cos && cos !== TPL_AUTO) {
-            bits.push(cos === TPL_KEEP ? "保持母题原样" : (tplZh(cos) || "版型"));
+        if (node.__k2edSumEl) {
+            try { refresh(); } catch (e) { /* ignore */ }
+        } else {
+            drawSummaryCanvas(node, ctx);
         }
-        if (item) bits.push(ITEM_NAME.get(item) || "单品");
-        const rv = val("每次重随机");
-        const isRand = !(rv === false || rv === "false" || rv === 0);
-        const seedTxt = isRand ? "种子 随机"
-            : `种子 #${(parseInt(val("随机种子"), 10) || 0) >>> 0}`;
-        const lines = [bits.join("　·　"),
-                       `${m ? (m.zh || m.title || m.id) : (mid || "未选场景")}　·　${seedTxt}`];
-        ctx.save();
-        ctx.font = "12px sans-serif";
-        ctx.fillStyle = (typeof LiteGraph !== "undefined" && LiteGraph.WIDGET_TEXT_COLOR) || "#ddd";
-        let y = 26;
-        for (const t of lines) { ctx.fillText(t, 12, y); y += 15; }
-        ctx.restore();
-
-        // 按钮已改为 DOM widget（见 onNodeCreated），这里只画摘要文字
     };
+    setTimeout(refresh, 0);
 }
 
 function syncStateFromNode(node) {
@@ -306,7 +408,7 @@ function ensurePanel() {
 
     const style = el("style", "");
     style.textContent = `
-    .k2ed-mask{position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:10000;
+    .k2ed-mask{position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:2147483000;
       display:flex;align-items:center;justify-content:center;
       font-family:system-ui,"Microsoft YaHei",sans-serif}
     .k2ed-panel{position:relative;width:min(1600px,96vw);height:min(950px,94vh);background:#16171b;
@@ -434,6 +536,11 @@ function ensurePanel() {
     .k2ed-card .im16{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#22242a}
     .k2ed-card .im34{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#22242a}
     .k2ed-card .im11{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#22242a}
+    /* 无缩略图的母题（新入库、还没出图）：定比例斜纹占位，避免卡片塌成 48px 细条 */
+    .k2ed-card .im.ph{display:flex;align-items:center;justify-content:center;
+      color:var(--k2-dim2);font-size:11px;letter-spacing:1px;
+      background:repeating-linear-gradient(45deg,var(--k2-surface3) 0 9px,var(--k2-surface) 9px 18px);
+      border-bottom:1px dashed var(--k2-line2)}
     .k2ed-card .cp{padding:6px 8px 8px}
     .k2ed-card .n{font-size:12.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     /* 角色卡名字行：名字占满剩余宽度，官方预设套数角标贴右 */
@@ -560,6 +667,147 @@ function ensurePanel() {
     .k2ed-dis-credit .v b{color:#e8c96a;font-weight:500}
     .k2ed-dis-ft{padding:10px 18px 14px;display:flex;justify-content:flex-end;gap:8px;
       border-top:1px solid #2a2c33}
+    /* ================= 主题系统（v1.21.4） =================
+       思路：基础规则一行不动，只在末尾用 CSS 变量把「结构色」复写一遍。
+       变量默认值 = 原来的硬编码颜色，所以默认主题与改版前完全一致；
+       其它主题只覆盖 .k2ed-mask[data-k2theme="..."] 里的变量。
+       ⚠ 这段在模板字符串里，注释只能用块注释，正文里不能出现反引号。 */
+    .k2ed-mask{
+      --k2-bg:#16171b; --k2-bg2:#141519;
+      --k2-surface:#1b1d22; --k2-surface2:#1e2026; --k2-surface3:#22242a;
+      --k2-hover:#23262e; --k2-line:#2a2c33; --k2-line2:#363943; --k2-edge:#33353d;
+      --k2-text:#e6e6e6; --k2-text2:#b9bdc6; --k2-text3:#c9ccd3;
+      --k2-dim:#8b8f98; --k2-dim2:#7f848e; --k2-desc:#a9aeb8;
+      --k2-accent:#3d6a86; --k2-accent2:#4a7fa1; --k2-soft:rgba(61,106,134,.2);
+      --k2-on:#22303a; --k2-octext:#9fd2ff; --k2-hoverline:#4a4e59;
+      --k2-shadow:0 24px 70px rgba(0,0,0,.6); --k2-maskbg:rgba(0,0,0,.58);
+      background:var(--k2-maskbg);
+    }
+    /* 半透明磨砂：面板本体半透 + 背景虚化，画布和节点能透上来 */
+    .k2ed-mask[data-k2theme="glass"]{
+      --k2-bg:rgba(19,21,27,.56); --k2-bg2:rgba(14,16,21,.38);
+      --k2-surface:rgba(255,255,255,.055); --k2-surface2:rgba(255,255,255,.085);
+      --k2-surface3:rgba(255,255,255,.12);
+      --k2-hover:rgba(255,255,255,.13); --k2-line:rgba(255,255,255,.15);
+      --k2-line2:rgba(255,255,255,.22); --k2-edge:rgba(255,255,255,.28);
+      --k2-text:#f3f5f9; --k2-text2:#d5dae2; --k2-text3:#dfe5ec;
+      --k2-dim:#aab1bc; --k2-dim2:#9aa1ac; --k2-desc:#c3c9d2;
+      --k2-accent:rgba(88,148,190,.9); --k2-accent2:rgba(120,180,220,.95);
+      --k2-soft:rgba(130,190,225,.22);
+      --k2-on:rgba(120,180,220,.26); --k2-octext:#d6ecff; --k2-hoverline:rgba(255,255,255,.34);
+      --k2-shadow:0 26px 80px rgba(0,0,0,.5); --k2-maskbg:rgba(0,0,0,.24);
+    }
+    /* 纸感浅色：米白底，白天/亮环境下不刺眼 */
+    .k2ed-mask[data-k2theme="paper"]{
+      --k2-bg:#f4f2ec; --k2-bg2:#ece8df;
+      --k2-surface:#fffdf8; --k2-surface2:#f7f4ed; --k2-surface3:#e9e4d9;
+      --k2-hover:#eae5da; --k2-line:#ded8ca; --k2-line2:#cec6b5; --k2-edge:#d5cdbc;
+      --k2-text:#24262c; --k2-text2:#4b5058; --k2-text3:#3a3e45;
+      --k2-dim:#767c86; --k2-dim2:#868c95; --k2-desc:#5b6068;
+      --k2-accent:#3d6a86; --k2-accent2:#4a7fa1; --k2-soft:rgba(61,106,134,.14);
+      --k2-on:#dbe9f2; --k2-octext:#2c5875; --k2-hoverline:#b9c3cc;
+      --k2-shadow:0 22px 60px rgba(60,50,35,.32); --k2-maskbg:rgba(40,36,28,.42);
+    }
+    /* 暖褐暮色：暖调低蓝光，适合夜里长时间调参 */
+    .k2ed-mask[data-k2theme="amber"]{
+      --k2-bg:#191512; --k2-bg2:#151110;
+      --k2-surface:#211b16; --k2-surface2:#241d17; --k2-surface3:#2c231b;
+      --k2-hover:#2b2119; --k2-line:#332a22; --k2-line2:#3f342a; --k2-edge:#3b3027;
+      --k2-text:#f0e7dc; --k2-text2:#d6c7b6; --k2-text3:#e2d3c2;
+      --k2-dim:#a2917f; --k2-dim2:#94836f; --k2-desc:#c0ad99;
+      --k2-accent:#b07a45; --k2-accent2:#c99155; --k2-soft:rgba(176,122,69,.2);
+      --k2-on:#3a2a1c; --k2-octext:#e8c79a; --k2-hoverline:#5a4632;
+      --k2-shadow:0 24px 70px rgba(0,0,0,.62); --k2-maskbg:rgba(0,0,0,.6);
+    }
+    .k2ed-mask[data-k2theme="glass"] .k2ed-panel{
+      backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%)}
+    /* 结构色复写：同选择器、同优先级，后写生效 */
+    .k2ed-panel{background:var(--k2-bg);color:var(--k2-text);border-color:var(--k2-edge);
+      box-shadow:var(--k2-shadow)}
+    .k2ed-hd .sub,.k2ed-lbl{color:var(--k2-dim)}
+    .k2ed-x,.k2ed-hd .k2ed-links a,.k2ed-hd .k2ed-dis{background:var(--k2-surface2);
+      border-color:var(--k2-line2);color:var(--k2-text2)}
+    .k2ed-x:hover,.k2ed-hd .k2ed-links a:hover{background:var(--k2-hover);color:var(--k2-text);
+      border-color:var(--k2-accent)}
+    .k2ed-hd .k2ed-dis:hover{background:var(--k2-hover);color:var(--k2-text)}
+    .k2ed-tabs{border-bottom-color:var(--k2-line)}
+    .k2ed-tab{color:var(--k2-text2)}
+    .k2ed-tab:hover{background:var(--k2-hover)}
+    .k2ed-tab.on{background:var(--k2-on);border-color:var(--k2-accent);color:var(--k2-text)}
+    .k2ed-row{border-bottom-color:var(--k2-line)}
+    .k2ed-row > .k2ed-lbl,.k2ed-sublbl,.k2ed-blk .cap{color:var(--k2-dim2)}
+    .k2ed-topbtn{background:var(--k2-surface);border-color:var(--k2-line2);color:var(--k2-dim)}
+    .k2ed-topbtn:hover{background:var(--k2-hover);color:var(--k2-text);border-color:var(--k2-accent2)}
+    .k2ed-q,.k2ed-search,select.k2ed-sel,.k2ed-seedin,.k2ed-dice,.k2ed-loratog,
+    .k2ed-chkbtn,.k2ed-dispin{background:var(--k2-surface2);border-color:var(--k2-line2);
+      color:var(--k2-text3)}
+    .k2ed-q::placeholder{color:var(--k2-dim2)}
+    .k2ed-dice:hover,.k2ed-loratog:hover,.k2ed-chkbtn:hover{background:var(--k2-hover);
+      color:var(--k2-text)}
+    .k2ed-loratog.on{background:var(--k2-on);border-color:var(--k2-accent);color:var(--k2-text)}
+    .k2ed-seg{border-color:var(--k2-line2)}
+    .k2ed-seg button{background:var(--k2-surface2);color:var(--k2-text3)}
+    .k2ed-seg button.on{background:var(--k2-accent);color:#fff}
+    .k2ed-side{background:var(--k2-bg2);border-left-color:var(--k2-line)}
+    .k2ed-blk,.k2ed-card{background:var(--k2-surface);border-color:var(--k2-line)}
+    .k2ed-card:hover{border-color:var(--k2-hoverline)}
+    .k2ed-card.on{border-color:var(--k2-accent);box-shadow:0 0 0 1px var(--k2-accent) inset}
+    .k2ed-card .im,.k2ed-card .im16,.k2ed-card .im34,.k2ed-card .im11,
+    .k2ed-pv img,.k2ed-simg{background:var(--k2-surface3)}
+    .k2ed-pv .wk,.k2ed-card .w,.k2ed-en,.k2ed-meta{color:var(--k2-dim2)}
+    .k2ed-ttl{color:var(--k2-text)}
+    .k2ed-desc{color:var(--k2-desc)}
+    .k2ed-card .ds{color:var(--k2-text2)}
+    .k2ed-pager,.k2ed-stat{color:var(--k2-dim)}
+    .k2ed-sect{color:var(--k2-text3);border-left-color:var(--k2-accent)}
+    .k2ed-sec{background:var(--k2-surface);border-left-color:var(--k2-accent2)}
+    .k2ed-sec:hover{background:var(--k2-hover)}
+    .k2ed-sec .t{color:var(--k2-text)}
+    .k2ed-sec .c{color:var(--k2-dim)}
+    .k2ed-chip{background:var(--k2-surface2);border-color:var(--k2-line2);color:var(--k2-text2)}
+    .k2ed-chip.on{background:var(--k2-accent);border-color:var(--k2-accent2);color:#fff}
+    .k2ed-btn{background:var(--k2-surface3);border-color:var(--k2-line2);color:var(--k2-text3)}
+    .k2ed-btn:hover{background:var(--k2-hover)}
+    .k2ed-btn.pri{background:var(--k2-accent);border-color:var(--k2-accent2);color:#fff}
+    .k2ed-txt{border-top-color:var(--k2-line)}
+    .k2ed-ta{background:var(--k2-bg2);color:var(--k2-text3);border-color:var(--k2-line2)}
+    .k2ed-oc{background:var(--k2-soft);border-color:var(--k2-accent);color:var(--k2-octext)}
+    .k2ed-works{border-right-color:var(--k2-line)}
+    .k2ed-wk{color:var(--k2-text2)}
+    .k2ed-wk:hover{background:var(--k2-hover)}
+    .k2ed-wk.on{background:var(--k2-on);border-color:var(--k2-accent);color:var(--k2-text)}
+    .k2ed-wk .c{color:var(--k2-dim2)}
+    .k2ed-dis-box{background:var(--k2-surface);border-color:var(--k2-line2)}
+    .k2ed-dis-hd,.k2ed-dis-ft{border-color:var(--k2-line)}
+    .k2ed-dis-bd{color:var(--k2-text2)}
+    /* 主题按钮 + 下拉面板：和「同步参数节点」同一行，行末 */
+    .k2ed-theme{display:inline-flex;align-items:center;gap:5px;padding:0 10px;border-radius:7px;
+      flex:none;border:1px solid var(--k2-line2);background:var(--k2-surface2);color:var(--k2-text2);
+      font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap}
+    .k2ed-theme:hover{background:var(--k2-hover);color:var(--k2-text);border-color:var(--k2-accent2)}
+    .k2ed-tabs .right{position:relative;flex-wrap:wrap;justify-content:flex-end;row-gap:6px;
+      height:auto;min-height:28px}
+    /* 下拉挂在 .k2ed-panel 上，left/top 由 JS 按按钮位置算并夹在面板内 ——
+       工具栏在窄窗口会横向挤满，若把下拉挂在 .right 里、用 right:0 定位，
+       会被推出面板右边被 overflow:hidden 裁掉（用户报「点不出来」的根因）。 */
+    .k2ed-theme-pop{position:absolute;left:0;top:0;width:238px;padding:6px;z-index:40;
+      display:none;flex-direction:column;gap:2px;border-radius:11px;
+      background:var(--k2-surface);border:1px solid var(--k2-line2);
+      box-shadow:0 14px 38px rgba(0,0,0,.45)}
+    .k2ed-theme-pop.open{display:flex}
+    .k2ed-theme-item{display:flex;align-items:center;gap:9px;width:100%;height:auto;padding:7px 8px;
+      border:0;border-radius:8px;background:transparent;color:var(--k2-text2);cursor:pointer;
+      text-align:left;font-family:inherit;line-height:1.25}
+    .k2ed-theme-item:hover{background:var(--k2-hover);color:var(--k2-text)}
+    .k2ed-theme-item .sw{display:flex;flex:none;border-radius:5px;overflow:hidden;
+      border:1px solid var(--k2-line2)}
+    .k2ed-theme-item .sw i{width:11px;height:20px;display:block}
+    .k2ed-theme-item .tx{flex:1;min-width:0}
+    .k2ed-theme-item .tx b{display:block;font-size:12.5px;font-weight:500}
+    .k2ed-theme-item .tx em{display:block;font-size:11px;color:var(--k2-dim);font-style:normal}
+    .k2ed-theme-item .ck{flex:none;font-size:12px;color:var(--k2-accent2);opacity:0}
+    .k2ed-theme-item.on .ck{opacity:1}
+    .k2ed-theme-item.on b{color:var(--k2-text)}
     `;
     document.head.appendChild(style);
 
@@ -607,6 +855,7 @@ function ensurePanel() {
           <label class="k2ed-lbl" style="display:flex;align-items:center;gap:5px;cursor:pointer">
             <input type="checkbox" id="k2ed-sync" checked> 同步参数节点
           </label>
+          <button class="k2ed-theme" id="k2ed-theme" title="面板主题（含半透明磨砂款）">🎨 主题选择 ▾</button>
         </div>
       </div>
       <div class="k2ed-bd">
@@ -631,8 +880,7 @@ function ensurePanel() {
       <div class="k2ed-txt" id="k2ed-txt">
         <textarea class="k2ed-ta" id="k2ed-ta"></textarea>
       </div>
-      <div class="k2ed-dis-wrap" id="k2ed-dis-wrap">
-        <div class="k2ed-dis-box">
+      <div class="k2ed-dis-wrap" id="k2ed-dis-wrap">        <div class="k2ed-dis-box">
           <div class="k2ed-dis-hd">免责声明<span class="tag">使用条款 · 素材来源</span></div>
           <div class="k2ed-dis-bd">
             <p>本插件是本地运行的 ComfyUI 自定义节点，只做一件事：把「角色 / 服装 / 场景」
@@ -653,7 +901,8 @@ function ensurePanel() {
             <button class="k2ed-btn pri" id="k2ed-dis-ok">我知道了</button>
           </div>
         </div>
-      </div>`;
+      </div>
+      <div class="k2ed-theme-pop" id="k2ed-theme-pop"></div>`;
     mask.appendChild(panel);
     document.body.appendChild(mask);
 
@@ -709,6 +958,8 @@ function ensurePanel() {
         if (e.key !== "Escape" || mask.style.display === "none") return;
         // ESC 先关最上层的浮层，再关面板
         if (disWrap.style.display !== "none") { hideDis(); return; }
+        const pop = panel.querySelector("#k2ed-theme-pop");
+        if (pop && pop.classList.contains("open")) { pop.classList.remove("open"); return; }
         closePanel();
     });
 
@@ -718,6 +969,50 @@ function ensurePanel() {
                   s.textContent = t || "";
                   s.classList.toggle("warn", kind === "warn");
               } };
+
+    /* 主题：按钮 + 下拉。放在 PANEL 建好之后，applyTheme 里才能用到 PANEL.stat。 */
+    const themeBtn = panel.querySelector("#k2ed-theme");
+    const themePop = panel.querySelector("#k2ed-theme-pop");
+    if (themeBtn && themePop) {
+        themePop.innerHTML = THEMES.map((t) => (
+            '<button class="k2ed-theme-item" data-k="' + t.key + '" title="' + t.sub + '">'
+            + '<span class="sw">' + t.sw.map((c) => '<i style="background:' + c + '"></i>').join("") + '</span>'
+            + '<span class="tx"><b>' + t.name + '</b><em>' + t.sub + '</em></span>'
+            + '<span class="ck">✓</span></button>'
+        )).join("");
+        themePop.querySelectorAll(".k2ed-theme-item").forEach((n) => {
+            n.onclick = () => {
+                applyTheme(n.dataset.k);
+                themePop.classList.remove("open");
+            };
+        });
+        /* 下拉定位：贴着按钮右下角，并强制夹在面板内（窄窗口工具栏会挤满整行） */
+        const placePop = () => {
+            const pr = panel.getBoundingClientRect();
+            const br = themeBtn.getBoundingClientRect();
+            const w = themePop.offsetWidth || 238;
+            const h = themePop.offsetHeight || 210;
+            let left = br.right - pr.left - w;
+            left = Math.max(8, Math.min(left, pr.width - w - 8));
+            let top = br.bottom - pr.top + 6;
+            if (top + h > pr.height - 8) top = Math.max(8, br.top - pr.top - h - 6);
+            themePop.style.left = Math.round(left) + "px";
+            themePop.style.top = Math.round(top) + "px";
+        };
+        themeBtn.onclick = (e) => {
+            e.stopPropagation();
+            if (themePop.classList.contains("open")) { themePop.classList.remove("open"); return; }
+            themePop.classList.add("open");
+            placePop();                 // 先展开再量高度，否则 offsetHeight 为 0
+        };
+        /* 点面板其它地方收起下拉；下拉本身与按钮不拦 */
+        panel.addEventListener("mousedown", (e) => {
+            if (!themePop.classList.contains("open")) return;
+            if (themePop.contains(e.target) || themeBtn.contains(e.target)) return;
+            themePop.classList.remove("open");
+        });
+        applyTheme(savedTheme(), true);   // 恢复上次选择，不写状态栏
+    }
     return PANEL;
 }
 
@@ -1409,6 +1704,7 @@ function renderMotifPage() {
             const k = b.dataset.k, v = b.dataset.v;
             const on = k === "fav" ? STATE.favOnlyMotif
                 : k === "added" ? STATE.addedOnly
+                : k === "addedv2" ? STATE.addedV2Only
                 : k === "multi" ? STATE.motifMulti
                 : k === "view" ? STATE.motifView === v
                     : k === "ref" ? STATE.motifRef === v
@@ -1443,12 +1739,25 @@ function renderMotifPage() {
     mkChip(STATE.favOnlyMotif, `★ 收藏（${favs.length}）`, () => {
         STATE.favOnlyMotif = !STATE.favOnlyMotif; repaintFilters();
     }, rowView, "fav");
-    /* 只看新增：manifest 里 added 有值的母题（按入库批次标记） */
-    const addedN = MAN.added_count || MAN.motifs.filter((m) => m.added).length;
+    /* 只看新增：manifest 里 added 有值的母题（按入库批次标记）
+       ⚠ V2 批次单独一档（batch === "v2"）：「新增」chip 只算非 V2，
+       否则两个按钮数字重叠、点进去还混着另一批。 */
+    const v2N = MAN.added_v2_count || MAN.motifs.filter((m) => m.batch === "v2").length;
+    const addedN = MAN.added_count
+        || MAN.motifs.filter((m) => m.added && m.batch !== "v2").length;
     if (addedN) {
         mkChip(STATE.addedOnly, `✦ 新增（${addedN}）`, () => {
-            STATE.addedOnly = !STATE.addedOnly; repaintFilters();
+            STATE.addedOnly = !STATE.addedOnly;
+            if (STATE.addedOnly) STATE.addedV2Only = false;   // 两个新增视图互斥
+            repaintFilters();
         }, rowView, "added");
+    }
+    if (v2N) {
+        mkChip(STATE.addedV2Only, `✦ 新增V2（${v2N}）`, () => {
+            STATE.addedV2Only = !STATE.addedV2Only;
+            if (STATE.addedV2Only) STATE.addedOnly = false;
+            repaintFilters();
+        }, rowView, "addedv2");
     }
     rowView.appendChild(el("span", "k2ed-sep"));
     rowView.appendChild(el("span", "k2ed-sublbl", "分类"));
@@ -1496,13 +1805,14 @@ function renderMotifPage() {
     }, rowAsp, "multi", "1");
     if (STATE.motifQ || STATE.motifTags.size || STATE.motifGenres.size
             || STATE.motifSeries.size || STATE.motifShots.size
-            || STATE.motifRef || STATE.addedOnly) {
+            || STATE.motifRef || STATE.addedOnly || STATE.addedV2Only) {
         mkChip(false, "✕ 清除筛选", () => {
             STATE.motifQ = "";
             STATE.motifTags.clear(); STATE.motifGenres.clear();
             STATE.motifSeries.clear(); STATE.motifShots.clear();
             STATE.motifRef = "";
             STATE.addedOnly = false;
+            STATE.addedV2Only = false;
             renderMotifPage();
             PANEL?.stat("筛选已清除");
         }, rowAsp);
@@ -1625,7 +1935,8 @@ function renderMotifPage() {
     };
     const filtered = () => MAN.motifs
         .filter((m) => !STATE.favOnlyMotif || favs.includes(m.id))
-        .filter((m) => !STATE.addedOnly || m.added)
+        .filter((m) => !STATE.addedOnly || (m.added && m.batch !== "v2"))
+        .filter((m) => !STATE.addedV2Only || m.batch === "v2")
         .filter((m) => !STATE.motifBranch || (m.branch || "scene") === STATE.motifBranch)
         .filter((m) => !STATE.motifAspect || (m.aspect || "landscape") === STATE.motifAspect)
         .filter((m) => !STATE.motifTags.size || (m.tags || []).some((t) => STATE.motifTags.has(t)))
@@ -1689,6 +2000,13 @@ function renderMotifPage() {
                 im.loading = "lazy";
                 im.src = thumbURL(m.thumb, m.thumb_v);
                 k.appendChild(im);
+            } else {
+                /* 新入库、还没出图的母题：给一个定比例占位块。
+                   不给的话卡片会塌成一条 48px 的细边，整片网格看起来像坏了。 */
+                const ph = el("div", "im ph");
+                ph.style.aspectRatio = "3 / 4";
+                ph.appendChild(el("span", "", "暂无预览"));
+                k.appendChild(ph);
             }
             const asp = m.aspect || "landscape";
             /* 左上角工具条：勾选框 + 推荐画幅角标同排。
@@ -1774,10 +2092,10 @@ function pickMotif(m) {
     const asp = m.aspect || "landscape";
     let switched = "";
     if (asp !== "both") {
-        /* 人物参考图母题（ref）按 ratio 精确切：它们的比例是设计的一部分（9:16），
-           不能折进「竖屏 → 3:4」的粗映射里 —— 会把 9:16 的参考图强行变成 3:4。
-           其余母题保持原手感（竖 3:4 / 横 16:9 / 方 1:1）。 */
-        const exact = (m.ref && ASPECT_SIZE[m.ratio]) ? m.ratio : "";
+        /* 人物参考图母题（ref）与登记了 ratio_exact 的母题按 ratio 精确切：
+           它们的比例是设计的一部分（9:16 竖屏日常），不能折进「竖屏 → 3:4」的粗映射里
+           —— 会把 9:16 强行变成 3:4。其余母题保持原手感（竖 3:4 / 横 16:9 / 方 1:1）。 */
+        const exact = ((m.ref || m.ratio_exact) && ASPECT_SIZE[m.ratio]) ? m.ratio : "";
         const want = exact || (asp === "portrait" ? "3:4"
             : (asp === "square" ? "1:1" : "16:9"));
         if (STATE.aspect !== want) {
@@ -2293,7 +2611,7 @@ function withTimeout(promise, ms, label) {
    finally 就永远不执行，之后每次点击都被静默拦掉 —— 表现就是「点了一点反应都没有」。
    改成时间戳：超过 20 秒自动视为失效，允许重试。 */
 // 版本埋点：面板打不开时让用户按 F12 就能确认浏览器加载的是哪一版 JS
-const PANEL_VER = "1.20.9";
+const PANEL_VER = "1.21.8";
 console.log("[K2Editorial] 面板脚本 v" + PANEL_VER + " 已加载");
 
 let _openingSince = 0;
@@ -2460,6 +2778,16 @@ app.registerExtension({
             // 而 litegraph 的老式 canvas button 命中又依赖 last_y，节点一收缩就点不着。
             // DOM 元素走浏览器自己的点击事件，不经过任何坐标换算 —— 这是最稳的一层。
             try {
+                if (isVueNodes()) {
+                    // Nodes 2.0 的 Vue 渲染器对 type="button" 有特殊处理：忽略 element、
+                    // 直接按 widget.name 画按钮（实测显示成 "k2ed-open"）。所以这里用原生 button widget，
+                    // 由 Vue 自己渲染 —— 点击回调走它自己的事件，正常触发。
+                    const bw = this.addWidget("button", BTN_LABEL, null,
+                        () => { console.log("[K2Editorial] Vue 按钮点击 → openPanel"); openPanel(this); },
+                        { serialize: false });
+                    if (bw) bw.serialize = false;
+                    this.__k2edBtnEl = null;
+                } else {
                 const btnEl = document.createElement("button");
                 btnEl.type = "button";
                 btnEl.textContent = BTN_LABEL;
@@ -2494,18 +2822,22 @@ app.registerExtension({
                     w.serialize = false;
                 }
                 this.__k2edBtnEl = btnEl;
+                }
             } catch (e) {
                 console.error("[K2Editorial] 创建打开按钮失败", e);
             }
 
-            syncStateFromNode(this);
-            installSummary(this);
+            try { syncStateFromNode(this); } catch (e) { console.error("[K2Editorial] syncState", e); }
+            try { installSummary(this); } catch (e) { console.error("[K2Editorial] installSummary", e); }
             const self = this;
             const fold = () => {
                 hideWidgets(self);
-                // 折叠后可见内容：摘要（2 行，画到 y≈56）+ 锁定发色（≈26）+ DOM 按钮（≈34）
-                // 高度写死 104 会把按钮挤出节点；这里按内容给足，并保证不小于 150。
-                self.setSize([Math.max(self.size[0], 320), 150]);
+                // Nodes 2.0（Vue）下节点高度由 DOM 内容撑开，强改 size 会打乱它自己的网格布局；
+                // 老 canvas 模式才需要手动收缩（否则会留下 700px 空壳）。
+                if (!isVueNodes()) {
+                    self.setSize([Math.max(self.size[0], 320), 150]);
+                }
+                // Vue 模式完全不碰 size：网格布局由节点自己算，强改会错位
                 self.setDirtyCanvas(true, true);
             };
             setTimeout(fold, 30);
