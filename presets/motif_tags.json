@@ -1,1367 +1,1546 @@
 {
- "k2x_night_market": [
-  "exterior",
-  "night",
-  "magic"
- ],
- "_note": "手工标签覆盖：只作用于列出的 id，其余仍由正文关键词自动判定。2026-11-12 核查：兵器 20 条 + 法阵 13 条的正文没有明确时间/街景陈述（唯一命中的 street / market 出现在负向段 no ... 里），属无时间暗调，勿照标签矩阵硬补 day / night。",
- "k2x_bow_drawn": [
-  "exterior",
-  "weapon"
- ],
- "k2x_service_lane": [
-  "exterior",
-  "architecture"
- ],
- "k2x_kerb": [
-  "exterior",
-  "street",
-  "day"
- ],
- "k2x_skywalk": [
-  "exterior",
-  "night",
-  "street",
-  "architecture"
- ],
- "k2x_hanabi_pov": [
-  "exterior",
-  "night",
-  "street",
-  "season"
- ],
- "k2x_hanabi_bank": [
-  "exterior",
-  "night",
-  "nature",
-  "season"
- ],
- "k2x_hanabi_steps": [
-  "exterior",
-  "night",
-  "architecture",
-  "season"
- ],
- "k2x_hanabi_apple": [
-  "exterior",
-  "night",
-  "street",
-  "season"
- ],
- "k2x_hanabi_goldfish": [
-  "exterior",
-  "night",
-  "street",
-  "season"
- ],
- "k2x_hanabi_mask": [
-  "exterior",
-  "night",
-  "street",
-  "season"
- ],
- "k2x_hanabi_fan": [
-  "exterior",
-  "night",
-  "street",
-  "season"
- ],
- "k2x_hanabi_boat": [
-  "exterior",
-  "night",
-  "nature",
-  "season"
- ],
- "k2x_hanabi_yatai": [
-  "exterior",
-  "night",
-  "street",
-  "architecture",
-  "season"
- ],
- "k2x_hanabi_after": [
-  "exterior",
-  "night",
-  "nature",
-  "season"
- ],
- "k2x_coast_tide_pool": [
-  "exterior",
-  "day",
-  "nature",
-  "season"
- ],
- "k2x_coast_pool_edge": [
-  "exterior",
-  "day",
-  "architecture",
-  "season"
- ],
- "k2x_coast_dune": [
-  "exterior",
-  "day",
-  "nature",
-  "season"
- ],
- "k2x_coast_shower": [
-  "exterior",
-  "day",
-  "architecture",
-  "season"
- ],
- "k2x_coast_pier": [
-  "exterior",
-  "day",
-  "architecture",
-  "season"
- ],
- "k2x_coast_balcony": [
-  "exterior",
-  "day",
-  "architecture",
-  "season"
- ],
- "k2x_coast_surf": [
-  "exterior",
-  "day",
-  "nature",
-  "season"
- ],
- "k2x_coast_lookout": [
-  "exterior",
-  "day",
-  "architecture",
-  "season"
- ],
- "k2x_home_stove": [
-  "interior",
-  "day",
-  "architecture"
- ],
- "k2x_home_linen": [
-  "interior",
-  "day",
-  "architecture"
- ],
- "k2x_home_bath": [
-  "interior",
-  "day",
-  "architecture"
- ],
- "k2x_home_laundry_line": [
-  "exterior",
-  "day",
-  "architecture"
- ],
- "k2x_home_entry": [
-  "interior",
-  "day",
-  "architecture"
- ],
- "k2x_home_dinner": [
-  "interior",
-  "night",
-  "architecture"
- ],
- "k2x_home_closet": [
-  "interior",
-  "day",
-  "architecture"
- ],
- "k2x_home_plants": [
-  "interior",
-  "day",
-  "nature"
- ],
- "k2x_school_class": [
-  "interior",
-  "day",
-  "architecture"
- ],
- "k2x_school_gym": [
-  "interior",
-  "day",
-  "architecture"
- ],
- "k2x_school_lockers": [
-  "interior",
-  "day",
-  "architecture"
- ],
- "k2x_school_stairs": [
-  "interior",
-  "day",
-  "architecture"
- ],
- "k2x_school_lab": [
-  "interior",
-  "day",
-  "architecture"
- ],
- "k2x_school_music": [
-  "interior",
-  "day",
-  "architecture"
- ],
- "k2x_school_pool": [
-  "interior",
-  "day",
-  "architecture"
- ],
- "k2x_school_court": [
-  "exterior",
-  "day",
-  "architecture",
-  "season"
- ],
- "k2x_indus_tower": [
-  "exterior",
-  "day",
-  "architecture"
- ],
- "k2x_indus_dock": [
-  "exterior",
-  "day",
-  "architecture"
- ],
- "k2x_indus_reservoir": [
-  "interior",
-  "day",
-  "architecture"
- ],
- "k2x_indus_blast": [
-  "exterior",
-  "day",
-  "architecture"
- ],
- "k2x_indus_nave": [
-  "interior",
-  "day",
-  "architecture"
- ],
- "k2x_indus_belltower": [
-  "interior",
-  "day",
-  "architecture"
- ],
- "k2x_indus_pump": [
-  "interior",
-  "day",
-  "architecture"
- ],
- "k2x_indus_cloister": [
-  "exterior",
-  "day",
-  "architecture"
- ],
- "k2x_clsc_railgun": [
-  "exterior",
-  "night",
-  "street"
- ],
- "k2x_clsc_parasol": [
-  "exterior",
-  "day",
-  "nature",
-  "season"
- ],
- "k2x_street_wiped": [
-  "exterior",
-  "street",
-  "day",
-  "architecture",
-  "weapon"
- ],
- "k2x_street_lane_blade": [
-  "exterior",
-  "street",
-  "day",
-  "architecture",
-  "weapon"
- ],
- "k2x_street_circle": [
-  "exterior",
-  "night",
-  "street",
-  "architecture",
-  "magic"
- ],
- "k2x_clsc_2b": [
-  "interior",
-  "day",
-  "architecture"
- ],
- "k2x_clsc_frieren": [
-  "exterior",
-  "day",
-  "nature",
-  "season"
- ],
- "k2x_clsc_makima": [
-  "interior",
-  "day",
-  "architecture"
- ],
- "k2x_clsc_artoria": [
-  "exterior",
-  "day",
-  "nature"
- ],
- "k2x_clsc_ganyu": [
-  "exterior",
-  "night",
-  "architecture"
- ],
- "k2x_clsc_zelda": [
-  "interior",
-  "day",
-  "architecture"
- ],
- "k2x_clsc_homura": [
-  "interior",
-  "day",
-  "architecture"
- ],
- "k2x_clsc_asuka": [
-  "interior",
-  "day",
-  "architecture"
- ],
- "k2x_clsc_tifa": [
-  "interior",
-  "day",
-  "architecture"
- ],
- "k2x_clsc_chunli": [
-  "exterior",
-  "street",
-  "day"
- ],
- "k2x_clsc_throne": [
-  "interior",
-  "day",
-  "architecture",
-  "sitting"
- ],
- "k2x_indus_suspended_gate": [
-  "interior",
-  "architecture"
- ],
- "k2x_indus_hydraulic_gate": [
-  "exterior",
-  "architecture",
-  "day"
- ],
- "k2x_indus_hull_dock": [
-  "interior",
-  "architecture"
- ],
- "k2x_indus_skyport": [
-  "exterior",
-  "architecture",
-  "day"
- ],
- "k2x_indus_offshore_deck": [
-  "exterior",
-  "architecture",
-  "day"
- ],
- "k2x_waterline": [
-  "interior",
-  "architecture",
-  "day"
- ],
- "k2x_dark_black_membrane": [
-  "interior",
-  "night"
- ],
- "k2x_dark_flooded_hall": [
-  "interior",
-  "night"
- ],
- "k2x_indus_foundry_canyon": [
-  "interior",
-  "architecture"
- ],
- "k2x_indus_deep_shaft": [
-  "interior",
-  "architecture"
- ],
- "k2x_indus_tidal_pressure": [
-  "exterior",
-  "architecture",
-  "day"
- ],
- "k2x_indus_cyclopean_spine": [
-  "exterior",
-  "architecture",
-  "day"
- ],
- "k2x_one_more_turn": [
-  "interior",
-  "architecture",
-  "day"
- ],
- "k2x_indus_radial_reactor": [
-  "interior",
-  "architecture"
- ],
- "k2x_indus_cargo_spine": [
-  "exterior",
-  "architecture",
-  "day"
- ],
- "k2x_indus_mass_transfer": [
-  "interior",
-  "architecture"
- ],
- "k2x_indus_cantilever_yard": [
-  "exterior",
-  "architecture",
-  "day"
- ],
- "k2x_indus_freight_lift": [
-  "interior",
-  "architecture"
- ],
- "k2x_quiet_broadcast": [
-  "interior",
-  "architecture",
-  "day"
- ],
- "k2x_indus_transfer_terminal": [
-  "interior",
-  "architecture"
- ],
- "k2x_indus_megafactory": [
-  "exterior",
-  "architecture",
-  "day"
- ],
- "k2x_indus_open_assembly": [
-  "exterior",
-  "architecture",
-  "day"
- ],
- "k2x_dark_machine_room": [
-  "interior",
-  "night"
- ],
- "k2x_dark_corridor_axis": [
-  "interior",
-  "night"
- ],
- "k2x_indus_load_weave": [
-  "interior",
-  "architecture"
- ],
- "k2x_indus_surge_divide": [
-  "exterior",
-  "architecture",
-  "day"
- ],
- "k2x_indus_pressure_vessels": [
-  "interior",
-  "architecture"
- ],
- "k2x_indus_tidal_spine": [
-  "exterior",
-  "architecture",
-  "day"
- ],
- "k2x_indus_mega_field": [
-  "exterior",
-  "architecture",
-  "day"
- ],
- "k2x_indus_resonance_press": [
-  "interior",
-  "architecture"
- ],
- "k2x_indus_signal_forge": [
-  "interior",
-  "architecture"
- ],
- "k2x_dark_spiral_tower": [
-  "interior",
-  "night"
- ],
- "k2x_dark_hover_study": [
-  "interior",
-  "night"
- ],
- "k2x_dark_instrument_room": [
-  "interior",
-  "night"
- ],
- "k2x_primary_mirror": [
-  "interior",
-  "architecture",
-  "day"
- ],
- "k2x_resonance_cathedral": [
-  "interior",
-  "architecture",
-  "day"
- ],
- "k2x_last_car": [
-  "interior",
-  "day"
- ],
- "k2s_open_field": [
-  "interior",
-  "exterior",
-  "day",
-  "nature",
-  "magic"
- ],
- "k2s_quiet_bar": [
-  "interior",
-  "day"
- ],
- "k2s_quiet_room": [
-  "interior",
-  "night",
-  "day",
-  "architecture"
- ],
- "k2s_celestial_observatory": [
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "magic"
- ],
- "k2s_quiet_room_2": [
-  "interior",
-  "night",
-  "day",
-  "nature",
-  "street"
- ],
- "k2s_mirrored_lift": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "season"
- ],
- "k2s_cinema_wait": [
-  "exterior",
-  "night",
-  "day",
-  "nature"
- ],
- "k2s_zoetrope_room": [
-  "interior",
-  "night",
-  "day",
-  "nature",
-  "street"
- ],
- "k2s_snow_vending": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "architecture",
-  "season"
- ],
- "k2s_window_light": [
-  "interior",
-  "day",
-  "nature"
- ],
- "k2s_carriage_light": [
-  "interior",
-  "day",
-  "nature"
- ],
- "k2s_cinema_wait_2": [
-  "interior",
-  "night",
-  "nature",
-  "street",
-  "magic"
- ],
- "k2s_marble_quarry": [
-  "night",
-  "day",
-  "nature"
- ],
- "k2s_letterpress_studio": [
-  "interior",
-  "night",
-  "day",
-  "nature",
-  "street"
- ],
- "k2s_quiet_bar_2": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "season"
- ],
- "k2s_bridge_line": [
-  "exterior",
-  "day",
-  "season"
- ],
- "k2s_last_tram": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature"
- ],
- "k2s_butterfly_archive": [
-  "day",
-  "nature"
- ],
- "k2s_cookie_shop": [
-  "interior",
-  "night",
-  "day",
-  "street"
- ],
- "k2s_old_harbour": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "street",
-  "season"
- ],
- "k2s_old_harbour_2": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "street"
- ],
- "k2s_river_bank": [
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "architecture"
- ],
- "k2s_river_bank_2": [
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "architecture"
- ],
- "k2s_old_harbour_3": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "season"
- ],
- "k2s_pizza_shop": [
-  "interior",
-  "night",
-  "day",
-  "street"
- ],
- "k2s_fontaine_canal": [
-  "interior",
-  "exterior",
-  "day",
-  "street"
- ],
- "k2s_old_theater": [
-  "interior",
-  "exterior",
-  "day",
-  "nature"
- ],
- "k2s_biscuit_shop": [
-  "interior",
-  "exterior",
-  "day",
-  "nature",
-  "street"
- ],
- "k2s_cinema_wait_3": [
-  "exterior",
-  "day",
-  "nature",
-  "street",
-  "season"
- ],
- "k2s_dessert_shop": [
-  "interior",
-  "exterior",
-  "day",
-  "nature",
-  "street"
- ],
- "k2s_dressing_table": [
-  "day"
- ],
- "k2s_manga_shop": [
-  "interior",
-  "day",
-  "street",
-  "season"
- ],
- "k2s_cinema_wait_4": [
-  "interior",
-  "day",
-  "street"
- ],
- "k2s_bakery": [
-  "interior",
-  "day"
- ],
- "k2s_rain_trunk": [
-  "night"
- ],
- "k2s_seaside_rail": [
-  "exterior",
-  "day",
-  "nature"
- ],
- "k2s_cinema_wait_5": [
-  "night",
-  "day",
-  "nature",
-  "street"
- ],
- "k2s_photo_shop": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "street"
- ],
- "k2s_rain_taxi": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "street",
-  "season"
- ],
- "k2s_cinema_wait_6": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature"
- ],
- "k2s_tatami_room": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "street",
-  "season"
- ],
- "k2s_record_store": [
-  "interior",
-  "exterior",
-  "day",
-  "nature",
-  "street"
- ],
- "k2s_shrine_festival": [
-  "night",
-  "day",
-  "street",
-  "architecture",
-  "magic"
- ],
- "k2s_shrine_festival_2": [
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "street",
-  "season",
-  "magic"
- ],
- "k2s_shrine_festival_3": [
-  "interior",
-  "exterior",
-  "day",
-  "nature",
-  "magic"
- ],
- "k2s_shrine_festival_4": [
-  "night",
-  "day",
-  "architecture",
-  "magic"
- ],
- "k2s_convenience_store": [
-  "interior",
-  "exterior",
-  "day",
-  "nature",
-  "season",
-  "magic"
- ],
- "k2s_flooded_library": [
-  "interior",
-  "night",
-  "day",
-  "architecture",
-  "magic"
- ],
- "k2s_solar_observatory": [
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "architecture"
- ],
- "k2s_weather_station": [
-  "exterior",
-  "night",
-  "architecture"
- ],
- "k2s_tatami_room_2": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "magic"
- ],
- "k2s_coastal_hotel": [
-  "interior",
-  "exterior",
-  "day",
-  "nature",
-  "magic"
- ],
- "k2s_roof_orchard": [
-  "interior",
-  "exterior",
-  "night",
-  "nature",
-  "architecture",
-  "magic"
- ],
- "k2s_desert_radio": [
-  "exterior",
-  "night",
-  "day",
-  "magic"
- ],
- "k2s_suspended_train": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "architecture",
-  "magic"
- ],
- "k2s_aerial_ferry": [
-  "exterior",
-  "day",
-  "nature",
-  "architecture",
-  "magic"
- ],
- "k2s_bridge_line_2": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "architecture",
-  "magic"
- ],
- "k2s_night_laundry": [
-  "interior",
-  "exterior",
-  "night",
-  "nature",
-  "street",
-  "season"
- ],
- "k2s_mirrored_lift_2": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "architecture"
- ],
- "k2s_cinema_wait_7": [
-  "interior",
-  "exterior",
-  "day",
-  "architecture"
- ],
- "k2s_cinema_wait_8": [
-  "interior",
-  "exterior",
-  "night",
-  "nature",
-  "architecture",
-  "season",
-  "magic"
- ],
- "k2s_quiet_bar_3": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "season"
- ],
- "k2s_botanical_archive": [
-  "exterior",
-  "nature"
- ],
- "k2s_abandoned_garden": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "season"
- ],
- "k2s_cinema_wait_9": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "street",
-  "architecture",
-  "season"
- ],
- "k2s_bridge_line_3": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "architecture"
- ],
- "k2s_bridge_line_4": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "season"
- ],
- "k2s_glass_greenhouse": [
-  "interior",
-  "exterior",
-  "day",
-  "nature",
-  "architecture",
-  "season"
- ],
- "k2s_bridge_line_5": [
-  "interior",
-  "exterior",
-  "night",
-  "nature",
-  "architecture",
-  "season"
- ],
- "k2s_platform_edge": [
-  "exterior",
-  "day",
-  "nature",
-  "season"
- ],
- "k2s_last_tram_2": [
-  "interior",
-  "exterior",
-  "night",
-  "nature",
-  "season"
- ],
- "k2s_weather_station_2": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "architecture"
- ],
- "k2s_quiet_bar_4": [
-  "interior",
-  "nature",
-  "street",
-  "architecture",
-  "season"
- ],
- "k2s_window_light_2": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "architecture"
- ],
- "k2s_river_bank_4": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "season",
-  "magic"
- ],
- "k2s_bridge_line_6": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "architecture",
-  "season"
- ],
- "k2s_autumn_orchard": [
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "season"
- ],
- "k2s_window_light_3": [
-  "interior",
-  "exterior",
-  "nature",
-  "season"
- ],
- "k2s_bakery_2": [
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "season"
- ],
- "k2s_last_tram_3": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "season"
- ],
- "k2s_window_light_4": [
-  "interior",
-  "nature"
- ],
- "k2s_abandoned_garden_2": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "architecture",
-  "season"
- ],
- "k2s_dark_studio": [
-  "interior",
-  "night",
-  "day",
-  "nature",
-  "street",
-  "architecture"
- ],
- "k2s_cinema_wait_10": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "architecture"
- ],
- "k2s_prism_observatory": [
-  "interior",
-  "exterior",
-  "night",
-  "nature",
-  "street",
-  "architecture"
- ],
- "k2s_old_theater_2": [
-  "interior",
-  "exterior",
-  "night",
-  "nature",
-  "season"
- ],
- "k2s_quiet_room_3": [
-  "interior",
-  "day",
-  "nature",
-  "street",
-  "architecture",
-  "season"
- ],
- "k2s_carriage_light_2": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "architecture",
-  "season"
- ],
- "k2s_cinema_wait_12": [
-  "interior",
-  "exterior",
-  "night",
-  "nature"
- ],
- "k2s_convenience_store_2": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "street",
-  "architecture",
-  "season"
- ],
- "k2s_snow_vending_2": [
-  "exterior",
-  "night",
-  "day",
-  "nature"
- ],
- "k2s_quiet_bar_5": [
-  "interior",
-  "night",
-  "nature"
- ],
- "k2s_bakery_3": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "street",
-  "season"
- ],
- "k2s_platform_edge_2": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "architecture"
- ],
- "k2s_snow_vending_3": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature"
- ],
- "k2s_cinema_wait_13": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "street",
-  "architecture",
-  "magic"
- ],
- "k2s_pale_kitchen": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature"
- ],
- "k2s_reflect_pool": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "season"
- ],
- "k2s_life_scene_8": [
-  "night",
-  "day",
-  "nature",
-  "architecture",
-  "season"
- ],
- "k2s_cinema_wait_14": [
-  "exterior",
-  "night",
-  "day",
-  "architecture",
-  "magic"
- ],
- "k2s_glass_greenhouse_3": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "season"
- ],
- "k2s_cinema_wait_15": [
-  "nature",
-  "architecture"
- ],
- "k2s_life_scene_9": [
-  "night",
-  "nature",
-  "architecture",
-  "season"
- ],
- "k2s_window_light_5": [
-  "architecture",
-  "magic"
- ],
- "k2s_cinema_wait_16": [
-  "exterior",
-  "architecture"
- ],
- "k2s_glass_greenhouse_4": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "season"
- ],
- "k2s_cinema_wait_17": [
-  "night",
-  "day",
-  "nature",
-  "magic"
- ],
- "k2s_weather_station_3": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature"
- ],
- "k2s_cinema_wait_18": [
-  "night",
-  "day"
- ],
- "k2s_snow_vending_4": [
-  "interior",
-  "exterior",
-  "day",
-  "nature",
-  "magic"
- ],
- "k2s_life_scene_10": [
-  "night",
-  "nature",
-  "architecture"
- ],
- "k2s_cinema_wait_19": [
-  "night",
-  "day"
- ],
- "k2s_window_light_6": [
-  "interior",
-  "night",
-  "street"
- ],
- "k2s_cinema_wait_20": [
-  "interior",
-  "exterior",
-  "night",
-  "day",
-  "nature",
-  "street",
-  "architecture",
-  "magic"
- ],
- "k2s_cinema_wait_21": [
-  "interior",
-  "night",
-  "day",
-  "architecture"
- ],
- "k2s_rooftop": [
-  "exterior",
-  "night",
-  "day",
-  "architecture"
- ],
- "k2s_last_tram_4": [
-  "interior",
-  "exterior",
-  "night",
-  "nature"
- ],
- "k2s_record_shop": [
-  "interior",
-  "day",
-  "street"
- ],
- "k2s_silver_profile": [
-  "night",
-  "day",
-  "magic"
- ],
- "k2s_cinema_wait_23": [
-  "interior",
-  "exterior",
-  "nature",
-  "street"
- ],
- "k2s_last_ferry": [
-  "exterior",
-  "night",
-  "day"
- ],
- "k2x_clsc_seat_dawn": [
-  "exterior",
-  "day",
-  "nature",
-  "architecture",
-  "sitting"
- ],
- "k2x_clsc_seat_ember": [
-  "interior",
-  "night",
-  "nature",
-  "architecture",
-  "sitting"
- ],
- "k2x_clsc_seat_neon": [
-  "interior",
-  "night",
-  "street",
-  "architecture",
-  "sitting"
- ],
- "k2x_clsc_seat_side": [
-  "interior",
-  "architecture",
-  "sitting"
- ],
- "k2x_clsc_seat_snow": [
-  "interior",
-  "nature",
-  "architecture",
-  "season",
-  "sitting"
- ]
+  "k2x_night_market": [
+    "exterior",
+    "night",
+    "magic"
+  ],
+  "_note": "手工标签覆盖：只作用于列出的 id，其余仍由正文关键词自动判定。2026-11-12 核查：兵器 20 条 + 法阵 13 条的正文没有明确时间/街景陈述（唯一命中的 street / market 出现在负向段 no ... 里），属无时间暗调，勿照标签矩阵硬补 day / night。",
+  "k2x_bow_drawn": [
+    "exterior",
+    "weapon"
+  ],
+  "k2x_service_lane": [
+    "exterior",
+    "architecture"
+  ],
+  "k2x_kerb": [
+    "exterior",
+    "street",
+    "day"
+  ],
+  "k2x_skywalk": [
+    "exterior",
+    "night",
+    "street",
+    "architecture"
+  ],
+  "k2x_hanabi_pov": [
+    "exterior",
+    "night",
+    "street",
+    "season"
+  ],
+  "k2x_hanabi_bank": [
+    "exterior",
+    "night",
+    "nature",
+    "season"
+  ],
+  "k2x_hanabi_steps": [
+    "exterior",
+    "night",
+    "architecture",
+    "season"
+  ],
+  "k2x_hanabi_apple": [
+    "exterior",
+    "night",
+    "street",
+    "season"
+  ],
+  "k2x_hanabi_goldfish": [
+    "exterior",
+    "night",
+    "street",
+    "season"
+  ],
+  "k2x_hanabi_mask": [
+    "exterior",
+    "night",
+    "street",
+    "season"
+  ],
+  "k2x_hanabi_fan": [
+    "exterior",
+    "night",
+    "street",
+    "season"
+  ],
+  "k2x_hanabi_boat": [
+    "exterior",
+    "night",
+    "nature",
+    "season"
+  ],
+  "k2x_hanabi_yatai": [
+    "exterior",
+    "night",
+    "street",
+    "architecture",
+    "season"
+  ],
+  "k2x_hanabi_after": [
+    "exterior",
+    "night",
+    "nature",
+    "season"
+  ],
+  "k2x_coast_tide_pool": [
+    "exterior",
+    "day",
+    "nature",
+    "season"
+  ],
+  "k2x_coast_pool_edge": [
+    "exterior",
+    "day",
+    "architecture",
+    "season"
+  ],
+  "k2x_coast_dune": [
+    "exterior",
+    "day",
+    "nature",
+    "season"
+  ],
+  "k2x_coast_shower": [
+    "exterior",
+    "day",
+    "architecture",
+    "season"
+  ],
+  "k2x_coast_pier": [
+    "exterior",
+    "day",
+    "architecture",
+    "season"
+  ],
+  "k2x_coast_balcony": [
+    "exterior",
+    "day",
+    "architecture",
+    "season"
+  ],
+  "k2x_coast_surf": [
+    "exterior",
+    "day",
+    "nature",
+    "season"
+  ],
+  "k2x_coast_lookout": [
+    "exterior",
+    "day",
+    "architecture",
+    "season"
+  ],
+  "k2x_home_stove": [
+    "interior",
+    "day",
+    "architecture"
+  ],
+  "k2x_home_linen": [
+    "interior",
+    "day",
+    "architecture"
+  ],
+  "k2x_home_bath": [
+    "interior",
+    "day",
+    "architecture"
+  ],
+  "k2x_home_laundry_line": [
+    "exterior",
+    "day",
+    "architecture"
+  ],
+  "k2x_home_entry": [
+    "interior",
+    "day",
+    "architecture"
+  ],
+  "k2x_home_dinner": [
+    "interior",
+    "night",
+    "architecture"
+  ],
+  "k2x_home_closet": [
+    "interior",
+    "day",
+    "architecture"
+  ],
+  "k2x_home_plants": [
+    "interior",
+    "day",
+    "nature"
+  ],
+  "k2x_school_class": [
+    "interior",
+    "day",
+    "architecture"
+  ],
+  "k2x_school_gym": [
+    "interior",
+    "day",
+    "architecture"
+  ],
+  "k2x_school_lockers": [
+    "interior",
+    "day",
+    "architecture"
+  ],
+  "k2x_school_stairs": [
+    "interior",
+    "day",
+    "architecture"
+  ],
+  "k2x_school_lab": [
+    "interior",
+    "day",
+    "architecture"
+  ],
+  "k2x_school_music": [
+    "interior",
+    "day",
+    "architecture"
+  ],
+  "k2x_school_pool": [
+    "interior",
+    "day",
+    "architecture"
+  ],
+  "k2x_school_court": [
+    "exterior",
+    "day",
+    "architecture",
+    "season"
+  ],
+  "k2x_indus_tower": [
+    "exterior",
+    "day",
+    "architecture"
+  ],
+  "k2x_indus_dock": [
+    "exterior",
+    "day",
+    "architecture"
+  ],
+  "k2x_indus_reservoir": [
+    "interior",
+    "day",
+    "architecture"
+  ],
+  "k2x_indus_blast": [
+    "exterior",
+    "day",
+    "architecture"
+  ],
+  "k2x_indus_nave": [
+    "interior",
+    "day",
+    "architecture"
+  ],
+  "k2x_indus_belltower": [
+    "interior",
+    "day",
+    "architecture"
+  ],
+  "k2x_indus_pump": [
+    "interior",
+    "day",
+    "architecture"
+  ],
+  "k2x_indus_cloister": [
+    "exterior",
+    "day",
+    "architecture"
+  ],
+  "k2x_clsc_railgun": [
+    "exterior",
+    "night",
+    "street"
+  ],
+  "k2x_clsc_parasol": [
+    "exterior",
+    "day",
+    "nature",
+    "season"
+  ],
+  "k2x_street_wiped": [
+    "exterior",
+    "street",
+    "day",
+    "architecture",
+    "weapon"
+  ],
+  "k2x_street_lane_blade": [
+    "exterior",
+    "street",
+    "day",
+    "architecture",
+    "weapon"
+  ],
+  "k2x_street_circle": [
+    "exterior",
+    "night",
+    "street",
+    "architecture",
+    "magic"
+  ],
+  "k2x_clsc_2b": [
+    "interior",
+    "day",
+    "architecture"
+  ],
+  "k2x_clsc_frieren": [
+    "exterior",
+    "day",
+    "nature",
+    "season"
+  ],
+  "k2x_clsc_makima": [
+    "interior",
+    "day",
+    "architecture"
+  ],
+  "k2x_clsc_artoria": [
+    "exterior",
+    "day",
+    "nature"
+  ],
+  "k2x_clsc_ganyu": [
+    "exterior",
+    "night",
+    "architecture"
+  ],
+  "k2x_clsc_zelda": [
+    "interior",
+    "day",
+    "architecture"
+  ],
+  "k2x_clsc_homura": [
+    "interior",
+    "day",
+    "architecture"
+  ],
+  "k2x_clsc_asuka": [
+    "interior",
+    "day",
+    "architecture"
+  ],
+  "k2x_clsc_tifa": [
+    "interior",
+    "day",
+    "architecture"
+  ],
+  "k2x_clsc_chunli": [
+    "exterior",
+    "street",
+    "day"
+  ],
+  "k2x_clsc_throne": [
+    "interior",
+    "day",
+    "architecture",
+    "sitting"
+  ],
+  "k2x_indus_suspended_gate": [
+    "interior",
+    "architecture"
+  ],
+  "k2x_indus_hydraulic_gate": [
+    "exterior",
+    "architecture",
+    "day"
+  ],
+  "k2x_indus_hull_dock": [
+    "interior",
+    "architecture"
+  ],
+  "k2x_indus_skyport": [
+    "exterior",
+    "architecture",
+    "day"
+  ],
+  "k2x_indus_offshore_deck": [
+    "exterior",
+    "architecture",
+    "day"
+  ],
+  "k2x_waterline": [
+    "interior",
+    "architecture",
+    "day"
+  ],
+  "k2x_dark_black_membrane": [
+    "interior",
+    "night"
+  ],
+  "k2x_dark_flooded_hall": [
+    "interior",
+    "night"
+  ],
+  "k2x_indus_foundry_canyon": [
+    "interior",
+    "architecture"
+  ],
+  "k2x_indus_deep_shaft": [
+    "interior",
+    "architecture"
+  ],
+  "k2x_indus_tidal_pressure": [
+    "exterior",
+    "architecture",
+    "day"
+  ],
+  "k2x_indus_cyclopean_spine": [
+    "exterior",
+    "architecture",
+    "day"
+  ],
+  "k2x_one_more_turn": [
+    "interior",
+    "architecture",
+    "day"
+  ],
+  "k2x_indus_radial_reactor": [
+    "interior",
+    "architecture"
+  ],
+  "k2x_indus_cargo_spine": [
+    "exterior",
+    "architecture",
+    "day"
+  ],
+  "k2x_indus_mass_transfer": [
+    "interior",
+    "architecture"
+  ],
+  "k2x_indus_cantilever_yard": [
+    "exterior",
+    "architecture",
+    "day"
+  ],
+  "k2x_indus_freight_lift": [
+    "interior",
+    "architecture"
+  ],
+  "k2x_quiet_broadcast": [
+    "interior",
+    "architecture",
+    "day"
+  ],
+  "k2x_indus_transfer_terminal": [
+    "interior",
+    "architecture"
+  ],
+  "k2x_indus_megafactory": [
+    "exterior",
+    "architecture",
+    "day"
+  ],
+  "k2x_indus_open_assembly": [
+    "exterior",
+    "architecture",
+    "day"
+  ],
+  "k2x_dark_machine_room": [
+    "interior",
+    "night"
+  ],
+  "k2x_dark_corridor_axis": [
+    "interior",
+    "night"
+  ],
+  "k2x_indus_load_weave": [
+    "interior",
+    "architecture"
+  ],
+  "k2x_indus_surge_divide": [
+    "exterior",
+    "architecture",
+    "day"
+  ],
+  "k2x_indus_pressure_vessels": [
+    "interior",
+    "architecture"
+  ],
+  "k2x_indus_tidal_spine": [
+    "exterior",
+    "architecture",
+    "day"
+  ],
+  "k2x_indus_mega_field": [
+    "exterior",
+    "architecture",
+    "day"
+  ],
+  "k2x_indus_resonance_press": [
+    "interior",
+    "architecture"
+  ],
+  "k2x_indus_signal_forge": [
+    "interior",
+    "architecture"
+  ],
+  "k2x_dark_spiral_tower": [
+    "interior",
+    "night"
+  ],
+  "k2x_dark_hover_study": [
+    "interior",
+    "night"
+  ],
+  "k2x_dark_instrument_room": [
+    "interior",
+    "night"
+  ],
+  "k2x_primary_mirror": [
+    "interior",
+    "architecture",
+    "day"
+  ],
+  "k2x_resonance_cathedral": [
+    "interior",
+    "architecture",
+    "day"
+  ],
+  "k2x_last_car": [
+    "interior",
+    "day"
+  ],
+  "k2s_open_field": [
+    "interior",
+    "exterior",
+    "day",
+    "nature",
+    "magic"
+  ],
+  "k2s_quiet_bar": [
+    "interior",
+    "day"
+  ],
+  "k2s_quiet_room": [
+    "interior",
+    "night",
+    "day",
+    "architecture"
+  ],
+  "k2s_celestial_observatory": [
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "magic"
+  ],
+  "k2s_quiet_room_2": [
+    "interior",
+    "night",
+    "day",
+    "nature",
+    "street"
+  ],
+  "k2s_mirrored_lift": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "season"
+  ],
+  "k2s_cinema_wait": [
+    "exterior",
+    "night",
+    "day",
+    "nature"
+  ],
+  "k2s_zoetrope_room": [
+    "interior",
+    "night",
+    "day",
+    "nature",
+    "street"
+  ],
+  "k2s_snow_vending": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "architecture",
+    "season"
+  ],
+  "k2s_window_light": [
+    "interior",
+    "day",
+    "nature"
+  ],
+  "k2s_carriage_light": [
+    "interior",
+    "day",
+    "nature"
+  ],
+  "k2s_cinema_wait_2": [
+    "interior",
+    "night",
+    "nature",
+    "street",
+    "magic"
+  ],
+  "k2s_marble_quarry": [
+    "night",
+    "day",
+    "nature"
+  ],
+  "k2s_letterpress_studio": [
+    "interior",
+    "night",
+    "day",
+    "nature",
+    "street"
+  ],
+  "k2s_quiet_bar_2": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "season"
+  ],
+  "k2s_bridge_line": [
+    "exterior",
+    "day",
+    "season"
+  ],
+  "k2s_last_tram": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature"
+  ],
+  "k2s_butterfly_archive": [
+    "day",
+    "nature"
+  ],
+  "k2s_cookie_shop": [
+    "interior",
+    "night",
+    "day",
+    "street"
+  ],
+  "k2s_old_harbour": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "street",
+    "season"
+  ],
+  "k2s_old_harbour_2": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "street"
+  ],
+  "k2s_river_bank": [
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "architecture"
+  ],
+  "k2s_river_bank_2": [
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "architecture"
+  ],
+  "k2s_old_harbour_3": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "season"
+  ],
+  "k2s_pizza_shop": [
+    "interior",
+    "night",
+    "day",
+    "street"
+  ],
+  "k2s_fontaine_canal": [
+    "interior",
+    "exterior",
+    "day",
+    "street"
+  ],
+  "k2s_old_theater": [
+    "interior",
+    "exterior",
+    "day",
+    "nature"
+  ],
+  "k2s_biscuit_shop": [
+    "interior",
+    "exterior",
+    "day",
+    "nature",
+    "street"
+  ],
+  "k2s_cinema_wait_3": [
+    "exterior",
+    "day",
+    "nature",
+    "street",
+    "season"
+  ],
+  "k2s_dessert_shop": [
+    "interior",
+    "exterior",
+    "day",
+    "nature",
+    "street"
+  ],
+  "k2s_dressing_table": [
+    "day"
+  ],
+  "k2s_manga_shop": [
+    "interior",
+    "day",
+    "street",
+    "season"
+  ],
+  "k2s_cinema_wait_4": [
+    "interior",
+    "day",
+    "street"
+  ],
+  "k2s_bakery": [
+    "interior",
+    "day"
+  ],
+  "k2s_rain_trunk": [
+    "night"
+  ],
+  "k2s_seaside_rail": [
+    "exterior",
+    "day",
+    "nature"
+  ],
+  "k2s_cinema_wait_5": [
+    "night",
+    "day",
+    "nature",
+    "street"
+  ],
+  "k2s_photo_shop": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "street"
+  ],
+  "k2s_rain_taxi": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "street",
+    "season"
+  ],
+  "k2s_cinema_wait_6": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature"
+  ],
+  "k2s_tatami_room": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "street",
+    "season"
+  ],
+  "k2s_record_store": [
+    "interior",
+    "exterior",
+    "day",
+    "nature",
+    "street"
+  ],
+  "k2s_shrine_festival": [
+    "night",
+    "day",
+    "street",
+    "architecture",
+    "magic"
+  ],
+  "k2s_shrine_festival_2": [
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "street",
+    "season",
+    "magic"
+  ],
+  "k2s_shrine_festival_3": [
+    "interior",
+    "exterior",
+    "day",
+    "nature",
+    "magic"
+  ],
+  "k2s_shrine_festival_4": [
+    "night",
+    "day",
+    "architecture",
+    "magic"
+  ],
+  "k2s_convenience_store": [
+    "interior",
+    "exterior",
+    "day",
+    "nature",
+    "season",
+    "magic"
+  ],
+  "k2s_flooded_library": [
+    "interior",
+    "night",
+    "day",
+    "architecture",
+    "magic"
+  ],
+  "k2s_solar_observatory": [
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "architecture"
+  ],
+  "k2s_weather_station": [
+    "exterior",
+    "night",
+    "architecture"
+  ],
+  "k2s_tatami_room_2": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "magic"
+  ],
+  "k2s_coastal_hotel": [
+    "interior",
+    "exterior",
+    "day",
+    "nature",
+    "magic"
+  ],
+  "k2s_roof_orchard": [
+    "interior",
+    "exterior",
+    "night",
+    "nature",
+    "architecture",
+    "magic"
+  ],
+  "k2s_desert_radio": [
+    "exterior",
+    "night",
+    "day",
+    "magic"
+  ],
+  "k2s_suspended_train": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "architecture",
+    "magic"
+  ],
+  "k2s_aerial_ferry": [
+    "exterior",
+    "day",
+    "nature",
+    "architecture",
+    "magic"
+  ],
+  "k2s_bridge_line_2": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "architecture",
+    "magic"
+  ],
+  "k2s_night_laundry": [
+    "interior",
+    "exterior",
+    "night",
+    "nature",
+    "street",
+    "season"
+  ],
+  "k2s_mirrored_lift_2": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "architecture"
+  ],
+  "k2s_cinema_wait_7": [
+    "interior",
+    "exterior",
+    "day",
+    "architecture"
+  ],
+  "k2s_cinema_wait_8": [
+    "interior",
+    "exterior",
+    "night",
+    "nature",
+    "architecture",
+    "season",
+    "magic"
+  ],
+  "k2s_quiet_bar_3": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "season"
+  ],
+  "k2s_botanical_archive": [
+    "exterior",
+    "nature"
+  ],
+  "k2s_abandoned_garden": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "season"
+  ],
+  "k2s_cinema_wait_9": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "street",
+    "architecture",
+    "season"
+  ],
+  "k2s_bridge_line_3": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "architecture"
+  ],
+  "k2s_bridge_line_4": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "season"
+  ],
+  "k2s_glass_greenhouse": [
+    "interior",
+    "exterior",
+    "day",
+    "nature",
+    "architecture",
+    "season"
+  ],
+  "k2s_bridge_line_5": [
+    "interior",
+    "exterior",
+    "night",
+    "nature",
+    "architecture",
+    "season"
+  ],
+  "k2s_platform_edge": [
+    "exterior",
+    "day",
+    "nature",
+    "season"
+  ],
+  "k2s_last_tram_2": [
+    "interior",
+    "exterior",
+    "night",
+    "nature",
+    "season"
+  ],
+  "k2s_weather_station_2": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "architecture"
+  ],
+  "k2s_quiet_bar_4": [
+    "interior",
+    "nature",
+    "street",
+    "architecture",
+    "season"
+  ],
+  "k2s_window_light_2": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "architecture"
+  ],
+  "k2s_river_bank_4": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "season",
+    "magic"
+  ],
+  "k2s_bridge_line_6": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "architecture",
+    "season"
+  ],
+  "k2s_autumn_orchard": [
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "season"
+  ],
+  "k2s_window_light_3": [
+    "interior",
+    "exterior",
+    "nature",
+    "season"
+  ],
+  "k2s_bakery_2": [
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "season"
+  ],
+  "k2s_last_tram_3": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "season"
+  ],
+  "k2s_window_light_4": [
+    "interior",
+    "nature"
+  ],
+  "k2s_abandoned_garden_2": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "architecture",
+    "season"
+  ],
+  "k2s_dark_studio": [
+    "interior",
+    "night",
+    "day",
+    "nature",
+    "street",
+    "architecture"
+  ],
+  "k2s_cinema_wait_10": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "architecture"
+  ],
+  "k2s_prism_observatory": [
+    "interior",
+    "exterior",
+    "night",
+    "nature",
+    "street",
+    "architecture"
+  ],
+  "k2s_old_theater_2": [
+    "interior",
+    "exterior",
+    "night",
+    "nature",
+    "season"
+  ],
+  "k2s_quiet_room_3": [
+    "interior",
+    "day",
+    "nature",
+    "street",
+    "architecture",
+    "season"
+  ],
+  "k2s_carriage_light_2": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "architecture",
+    "season"
+  ],
+  "k2s_cinema_wait_12": [
+    "interior",
+    "exterior",
+    "night",
+    "nature"
+  ],
+  "k2s_convenience_store_2": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "street",
+    "architecture",
+    "season"
+  ],
+  "k2s_snow_vending_2": [
+    "exterior",
+    "night",
+    "day",
+    "nature"
+  ],
+  "k2s_quiet_bar_5": [
+    "interior",
+    "night",
+    "nature"
+  ],
+  "k2s_bakery_3": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "street",
+    "season"
+  ],
+  "k2s_platform_edge_2": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "architecture"
+  ],
+  "k2s_snow_vending_3": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature"
+  ],
+  "k2s_cinema_wait_13": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "street",
+    "architecture",
+    "magic"
+  ],
+  "k2s_pale_kitchen": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature"
+  ],
+  "k2s_reflect_pool": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "season"
+  ],
+  "k2s_life_scene_8": [
+    "night",
+    "day",
+    "nature",
+    "architecture",
+    "season"
+  ],
+  "k2s_cinema_wait_14": [
+    "exterior",
+    "night",
+    "day",
+    "architecture",
+    "magic"
+  ],
+  "k2s_glass_greenhouse_3": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "season"
+  ],
+  "k2s_cinema_wait_15": [
+    "nature",
+    "architecture"
+  ],
+  "k2s_life_scene_9": [
+    "night",
+    "nature",
+    "architecture",
+    "season"
+  ],
+  "k2s_window_light_5": [
+    "architecture",
+    "magic"
+  ],
+  "k2s_cinema_wait_16": [
+    "exterior",
+    "architecture"
+  ],
+  "k2s_glass_greenhouse_4": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "season"
+  ],
+  "k2s_cinema_wait_17": [
+    "night",
+    "day",
+    "nature",
+    "magic"
+  ],
+  "k2s_weather_station_3": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature"
+  ],
+  "k2s_cinema_wait_18": [
+    "night",
+    "day"
+  ],
+  "k2s_snow_vending_4": [
+    "interior",
+    "exterior",
+    "day",
+    "nature",
+    "magic"
+  ],
+  "k2s_life_scene_10": [
+    "night",
+    "nature",
+    "architecture"
+  ],
+  "k2s_cinema_wait_19": [
+    "night",
+    "day"
+  ],
+  "k2s_window_light_6": [
+    "interior",
+    "night",
+    "street"
+  ],
+  "k2s_cinema_wait_20": [
+    "interior",
+    "exterior",
+    "night",
+    "day",
+    "nature",
+    "street",
+    "architecture",
+    "magic"
+  ],
+  "k2s_cinema_wait_21": [
+    "interior",
+    "night",
+    "day",
+    "architecture"
+  ],
+  "k2s_rooftop": [
+    "exterior",
+    "night",
+    "day",
+    "architecture"
+  ],
+  "k2s_last_tram_4": [
+    "interior",
+    "exterior",
+    "night",
+    "nature"
+  ],
+  "k2s_record_shop": [
+    "interior",
+    "day",
+    "street"
+  ],
+  "k2s_silver_profile": [
+    "night",
+    "day",
+    "magic"
+  ],
+  "k2s_cinema_wait_23": [
+    "interior",
+    "exterior",
+    "nature",
+    "street"
+  ],
+  "k2s_last_ferry": [
+    "exterior",
+    "night",
+    "day"
+  ],
+  "k2x_clsc_seat_dawn": [
+    "exterior",
+    "day",
+    "nature",
+    "architecture",
+    "sitting"
+  ],
+  "k2x_clsc_seat_ember": [
+    "interior",
+    "night",
+    "nature",
+    "architecture",
+    "sitting"
+  ],
+  "k2x_clsc_seat_neon": [
+    "interior",
+    "night",
+    "street",
+    "architecture",
+    "sitting"
+  ],
+  "k2x_clsc_seat_side": [
+    "interior",
+    "architecture",
+    "sitting"
+  ],
+  "k2x_clsc_seat_snow": [
+    "interior",
+    "nature",
+    "architecture",
+    "season",
+    "sitting"
+  ],
+  "k2x_seaside_517": [
+    "exterior",
+    "sea",
+    "street",
+    "season"
+  ],
+  "k2x_firefly_walk": [
+    "exterior",
+    "night",
+    "nature"
+  ],
+  "k2x_golden_pause": [
+    "exterior",
+    "day",
+    "nature",
+    "season"
+  ],
+  "k2x_winter_steam": [
+    "exterior",
+    "night",
+    "urban",
+    "season"
+  ],
+  "k2x_slow_summer": [
+    "exterior",
+    "day",
+    "nature",
+    "season"
+  ],
+  "k2x_tidal_memory": [
+    "interior",
+    "night",
+    "architecture"
+  ],
+  "k2x_sunday_recipe": [
+    "interior",
+    "day"
+  ],
+  "k2x_harbor_day": [
+    "exterior",
+    "day",
+    "sea",
+    "season"
+  ],
+  "k2x_absolute": [
+    "interior",
+    "night",
+    "magic"
+  ],
+  "k2x_wyrmbound": [
+    "exterior",
+    "night",
+    "weapon",
+    "magic"
+  ],
+  "k2x_ly_greenhouse": [
+    "exterior",
+    "nature",
+    "day",
+    "season"
+  ],
+  "k2x_ly_seaside_noon": [
+    "exterior",
+    "day",
+    "sea",
+    "season"
+  ],
+  "k2x_ly_theatre_wing": [
+    "interior",
+    "night",
+    "architecture"
+  ],
+  "k2x_ly_sakura_walk": [
+    "exterior",
+    "day",
+    "nature",
+    "season"
+  ],
+  "k2x_ly_snowdeck": [
+    "exterior",
+    "day",
+    "nature",
+    "season"
+  ],
+  "k2x_ly_rooftop_night": [
+    "exterior",
+    "night",
+    "urban"
+  ],
+  "k2x_ly_night_forest": [
+    "exterior",
+    "night",
+    "nature"
+  ],
+  "k2x_ly_night_desert": [
+    "exterior",
+    "night",
+    "nature"
+  ],
+  "k2x_ly_snow_observatory": [
+    "exterior",
+    "night",
+    "nature",
+    "season"
+  ],
+  "k2x_ly_lake_pier": [
+    "exterior",
+    "night",
+    "nature"
+  ],
+  "k2p_comfyui_temp_mdpdg_00001": [
+    "interior"
+  ],
+  "k2p_comfyui_temp_ohiss_00001": [
+    "interior"
+  ],
+  "k2p_comfyui_temp_ohiss_00002": [
+    "interior"
+  ],
+  "k2p_comfyui_temp_yrapj_00017": [
+    "interior"
+  ],
+  "k2p_comfyui_temp_vavph_00006": [
+    "exterior"
+  ],
+  "k2p_comfyui_temp_vavph_00007": [
+    "interior"
+  ],
+  "k2p_comfyui_temp_vzmyl_00021": [
+    "exterior"
+  ],
+  "k2p_comfyui_temp_vzmyl_00022": [
+    "exterior"
+  ],
+  "k2p_comfyui_temp_vzmyl_00023": [
+    "exterior"
+  ],
+  "k2p_comfyui_temp_vzmyl_00026": [
+    "exterior"
+  ],
+  "k2p_comfyui_temp_yrapj_00003": [
+    "exterior"
+  ],
+  "k2p_comfyui_temp_yrapj_00006": [
+    "exterior"
+  ],
+  "k2p_comfyui_temp_yrapj_00008": [
+    "exterior"
+  ],
+  "k2p_comfyui_temp_yrapj_00009": [
+    "interior"
+  ],
+  "k2p_comfyui_temp_yrapj_00011": [
+    "exterior"
+  ],
+  "k2p_comfyui_temp_yrapj_00012": [
+    "exterior"
+  ],
+  "k2p_comfyui_temp_eapla_00042": [
+    "exterior"
+  ],
+  "k2p_comfyui_temp_ilqah_00025": [
+    "exterior"
+  ],
+  "k2p_comfyui_temp_kyrxt_00001": [
+    "interior"
+  ],
+  "k2p_comfyui_temp_mepmm_00005": [
+    "exterior"
+  ],
+  "k2p_comfyui_temp_mvsnb_00005": [
+    "exterior"
+  ],
+  "k2p_comfyui_temp_cvllo_00004": [
+    "interior"
+  ],
+  "k2p_comfyui_temp_vokja_00001": [
+    "exterior"
+  ]
 }

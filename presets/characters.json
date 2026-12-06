@@ -1,109 +1,2982 @@
 {
- "_meta": {
-  "note": "只手写 miku / furina。其余角色由 anima_bridge 从 Comfyui-Anima-Wardrobe-V6 实时读取，不落盘。",
-  "schema": "identity / hair / costume / palette / guard / ink_*",
-  "count": 18
- },
- "characters": {
-  "miku": {
-   "name": "Hatsune Miku",
-   "feature_clause": "featuring Hatsune Miku as the only physical character",
-   "short": "Miku",
-   "identity": "Preserve her unmistakable canonical identity: luminous aqua eyes, straight aqua bangs, extremely long aqua twin tails, black-and-magenta square hair ornaments, youthful anime facial structure, slim proportions, and a clearly recognizable Hatsune Miku silhouette. Keep her face, eyes, hands, hair ornaments and long twin-tail identity immediately readable even inside this dense structure.",
-   "hair_desc": "extremely long aqua twin tails",
-   "design_language": "her recognizable virtual-singer design language",
-   "accent": "aqua",
-   "palette": [
-    [
-     "pure white, pearl white and pale silver",
-     62
-    ],
-    [
-     "cobalt and deep ultramarine",
-     14
-    ],
-    [
-     "aqua and icy cyan",
-     10
-    ],
-    [
-     "graphite black and matte carbon",
-     6
-    ],
-    [
-     "mirror silver and glass contrast",
-     5
-    ],
-    [
-     "champagne gold",
-     2
-    ],
-    [
-     "vivid coral red",
-     1
-    ]
-   ],
-   "ink": "cobalt",
-   "block": "cobalt",
-   "stain": "aqua",
-   "metal": "champagne-gold",
-   "minor": "coral",
-   "guard": "no duplicate Miku, no generic blue-haired girl, no missing twin-tail silhouette",
-   "zh": "初音未来",
-   "work": "Vocaloid",
-   "thumb": "miku",
-   "curated": true
+  "_meta": {
+    "note": "miku / furina 手写；有 LoRA 的 25 个角色按「LoRA 触发词外观 + 人工核对瞳色」覆盖 identity（2026-12-03）；其余仍由 anima_bridge 实时读取。",
+    "schema": "identity / hair / costume / palette / guard / ink_*",
+    "count": 92
   },
-  "furina": {
-   "name": "Furina from Genshin Impact",
-   "feature_clause": "featuring Furina from Genshin Impact as the only physical character",
-   "short": "Furina",
-   "identity": "Preserve Furina’s unmistakable canonical identity: pale skin, refined youthful face, short-to-medium white hair with distinctive pale-blue tips and longer flowing rear sections, elegant blue heterochromatic eyes, her signature dark navy top hat with blue-and-white ornamentation, and her recognizable Fontaine-inspired navy, white, black, and gold ceremonial outfit. Keep her face, eyes, hat, hands, hair silhouette, and aristocratic Furina identity immediately readable through the highly elaborate composition.",
-   "identity_plain": "Preserve Furina’s unmistakable canonical identity: pale skin, refined youthful face, short-to-medium white hair with distinctive pale-blue tips and longer flowing rear sections, elegant blue heterochromatic eyes, and a clearly recognizable Furina silhouette. Keep her face, eyes, hands, hair silhouette, and aristocratic Furina identity immediately readable through the highly elaborate composition.",
-   "guard_plain": "no duplicate Furina, no unrelated princess, no generic anime girl",
-   "hair_desc": "asymmetric white hair with pale-blue tips and longer flowing rear sections",
-   "design_language": "her Fontaine ceremonial navy, white, black and gold design language",
-   "accent": "pale aqua",
-   "palette": [
-    [
-     "pearl white, pure white, pale silver and translucent frost",
-     58
-    ],
-    [
-     "deep French navy and midnight blue",
-     16
-    ],
-    [
-     "royal cobalt and Fontaine blue",
-     11
-    ],
-    [
-     "pale aqua, cyan and turquoise",
-     8
-    ],
-    [
-     "black lacquer and graphite",
-     4
-    ],
-    [
-     "mirrored silver and champagne gold",
-     2
-    ],
-    [
-     "very dark violet-blue registration accents",
-     1
-    ]
-   ],
-   "ink": "French-navy",
-   "block": "royal-blue",
-   "stain": "aqua",
-   "metal": "champagne-gold",
-   "minor": "pale-gold",
-   "guard": "no duplicate Furina, no missing top hat, no unrelated princess, no generic anime girl",
-   "zh": "芙宁娜",
-   "work": "Genshin Impact",
-   "thumb": "furina",
-   "curated": true
+  "characters": {
+    "miku": {
+      "name": "Hatsune Miku",
+      "feature_clause": "featuring Hatsune Miku as the only physical character",
+      "short": "Miku",
+      "identity": "Preserve her unmistakable canonical identity: luminous aqua eyes, straight aqua bangs, extremely long aqua twin tails, black-and-magenta square hair ornaments, youthful anime facial structure, slim proportions, and a clearly recognizable Hatsune Miku silhouette. Keep her face, eyes, hands, hair ornaments and long twin-tail identity immediately readable even inside this dense structure.",
+      "hair_desc": "extremely long aqua twin tails",
+      "design_language": "her recognizable virtual-singer design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "pure white, pearl white and pale silver",
+          62
+        ],
+        [
+          "cobalt and deep ultramarine",
+          14
+        ],
+        [
+          "aqua and icy cyan",
+          10
+        ],
+        [
+          "graphite black and matte carbon",
+          6
+        ],
+        [
+          "mirror silver and glass contrast",
+          5
+        ],
+        [
+          "champagne gold",
+          2
+        ],
+        [
+          "vivid coral red",
+          1
+        ]
+      ],
+      "ink": "cobalt",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "guard": "no duplicate Miku, no generic blue-haired girl, no missing twin-tail silhouette",
+      "zh": "初音未来",
+      "work": "Vocaloid",
+      "thumb": "miku",
+      "curated": true
+    },
+    "furina": {
+      "name": "Furina from Genshin Impact",
+      "feature_clause": "featuring Furina from Genshin Impact as the only physical character",
+      "short": "Furina",
+      "identity": "Preserve Furina’s unmistakable canonical identity: pale skin, refined youthful face, short-to-medium white hair with distinctive pale-blue tips and longer flowing rear sections, elegant blue heterochromatic eyes, her signature dark navy top hat with blue-and-white ornamentation, and her recognizable Fontaine-inspired navy, white, black, and gold ceremonial outfit. Keep her face, eyes, hat, hands, hair silhouette, and aristocratic Furina identity immediately readable through the highly elaborate composition.",
+      "identity_plain": "Preserve Furina’s unmistakable canonical identity: pale skin, refined youthful face, short-to-medium white hair with distinctive pale-blue tips and longer flowing rear sections, elegant blue heterochromatic eyes, and a clearly recognizable Furina silhouette. Keep her face, eyes, hands, hair silhouette, and aristocratic Furina identity immediately readable through the highly elaborate composition.",
+      "guard_plain": "no duplicate Furina, no unrelated princess, no generic anime girl",
+      "hair_desc": "asymmetric white hair with pale-blue tips and longer flowing rear sections",
+      "design_language": "her Fontaine ceremonial navy, white, black and gold design language",
+      "accent": "pale aqua",
+      "palette": [
+        [
+          "pearl white, pure white, pale silver and translucent frost",
+          58
+        ],
+        [
+          "deep French navy and midnight blue",
+          16
+        ],
+        [
+          "royal cobalt and Fontaine blue",
+          11
+        ],
+        [
+          "pale aqua, cyan and turquoise",
+          8
+        ],
+        [
+          "black lacquer and graphite",
+          4
+        ],
+        [
+          "mirrored silver and champagne gold",
+          2
+        ],
+        [
+          "very dark violet-blue registration accents",
+          1
+        ]
+      ],
+      "ink": "French-navy",
+      "block": "royal-blue",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "pale-gold",
+      "guard": "no duplicate Furina, no missing top hat, no unrelated princess, no generic anime girl",
+      "zh": "芙宁娜",
+      "work": "Genshin Impact",
+      "thumb": "furina",
+      "curated": true
+    },
+    "lindverne": {
+      "name": "Lindverne",
+      "feature_clause": "featuring Lindverne as the only physical character",
+      "short": "Lindverne",
+      "identity": "Preserve Lindverne Sunbringer’s unmistakable canonical identity: long flowing silver hair cascading over her shoulders, distinctly mismatched heterochromatic eyes where one eye shines golden yellow and the other shines vivid sky blue, large black horn-like structures with glowing pink accents adorning her head, star-shaped markings on her temples, a form-fitting dark-blue bodysuit with a high-cut design and sharp angular lines, youthful anime facial structure, petite build with natural proportions. Her two eyes are visibly different colours and must never be drawn the same colour. Keep her face and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Lindverne Sunbringer’s unmistakable canonical identity: long flowing silver hair cascading over her shoulders, distinctly mismatched heterochromatic eyes where one eye shines golden yellow and the other shines vivid sky blue, large black horn-like structures with glowing pink accents adorning her head, star-shaped markings on her temples, a form-fitting dark-blue bodysuit with a high-cut design and sharp angular lines, petite build with natural proportions. Her two eyes are visibly different colours.",
+      "guard": "no duplicate Lindverne, no generic anime girl, no matching eyes, no missing horns, no wrong hair color",
+      "guard_plain": "no duplicate Lindverne, no generic anime girl",
+      "hair_desc": "long silver hair",
+      "design_language": "her canonical 林德薇恩 design language",
+      "accent": "pink",
+      "palette": [
+        [
+          "silver, pale grey and pearl white",
+          40
+        ],
+        [
+          "dark navy and black",
+          30
+        ],
+        [
+          "pink and rose",
+          14
+        ],
+        [
+          "champagne gold",
+          10
+        ],
+        [
+          "deep violet shadow",
+          6
+        ]
+      ],
+      "ink": "dark-navy",
+      "block": "silver",
+      "stain": "pink",
+      "metal": "champagne-gold",
+      "minor": "rose",
+      "zh": "林德薇恩",
+      "work": "zenless zone zero",
+      "thumb": "lindverne",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\绝区零\\Lindverne_Sunbringer_and_Dracaene_Sunbringer12138_krea2_c1-st8000.safetensors",
+      "lora_look": "silver hair, golden eyes, black horns, pink gem accents, black bow, star-shaped markings on temples",
+      "body": "tall",
+      "body_desc": "tall and slender with long limbs and elegant proportions",
+      "bust": "medium"
+    },
+    "lumine_(genshin_impact)": {
+      "name": "Lumine",
+      "feature_clause": "featuring Lumine as the only physical character",
+      "short": "Lumine",
+      "identity": "Preserve Lumine’s unmistakable canonical identity: long‑short golden‑blonde hair, amber eyes, white ribbons, white flower ornaments, silver hairpin, large white bow, youthful anime facial structure, average height with a slender youthful build and natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Lumine.",
+      "identity_plain": "Preserve Lumine’s unmistakable canonical identity: long‑short golden‑blonde hair, amber eyes, white ribbons, white flower ornaments, silver hairpin, large white bow, average height with a slender youthful build and natural proportions.",
+      "guard": "no duplicate Lumine, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Lumine, no generic anime girl",
+      "hair_desc": "long‑short golden‑blonde hair",
+      "design_language": "her canonical 荧 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "荧",
+      "work": "genshin impact",
+      "thumb": "lumine_genshin_impact",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\原神\\荧皮肤.safetensors",
+      "lora_look": "long‑short golden‑blonde hair, amber eyes, white ribbons, white flower ornaments, silver hairpin, large white bow",
+      "body": "average",
+      "body_desc": "average height with a slender youthful build and natural proportions",
+      "bust": "medium"
+    },
+    "silver_wolf_(honkai:_star_rail)": {
+      "name": "Silver Wolf",
+      "feature_clause": "featuring Silver Wolf as the only physical character",
+      "short": "Silver Wolf",
+      "identity": "Preserve Silver Wolf’s unmistakable canonical identity: silver hair, sunglasses perched on head, youthful anime facial structure, average height with a slender youthful build and natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Silver Wolf.",
+      "identity_plain": "Preserve Silver Wolf’s unmistakable canonical identity: silver hair, sunglasses perched on head, average height with a slender youthful build and natural proportions.",
+      "guard": "no duplicate Silver Wolf, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Silver Wolf, no generic anime girl",
+      "hair_desc": "silver hair",
+      "design_language": "her canonical 银狼 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "银狼",
+      "work": "honkai: star rail",
+      "thumb": "silver_wolf_honkai_star_rail",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\星穹铁道\\Krea2_银狼.safetensors",
+      "lora_look": "silver hair, sunglasses perched on head",
+      "body": "average",
+      "body_desc": "average height with a slender youthful build and natural proportions",
+      "bust": "small"
+    },
+    "yunli_(honkai:_star_rail)": {
+      "name": "Yunli",
+      "feature_clause": "featuring Yunli as the only physical character",
+      "short": "Yunli",
+      "identity": "Preserve Yunli’s unmistakable canonical identity: dark‑blue hair, golden eyes, ornate golden crown, tiara, gemstones, earrings, youthful anime facial structure, petite and clearly short-statured, a small youthful frame with short limbs, noticeably shorter than an adult, slender childlike proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Yunli.",
+      "identity_plain": "Preserve Yunli’s unmistakable canonical identity: dark‑blue hair, golden eyes, ornate golden crown, tiara, gemstones, earrings, petite and clearly short-statured, a small youthful frame with short limbs, noticeably shorter than an adult, slender childlike proportions.",
+      "guard": "no duplicate Yunli, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Yunli, no generic anime girl",
+      "hair_desc": "dark‑blue hair",
+      "design_language": "her canonical 云璃 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "云璃",
+      "work": "honkai: star rail",
+      "thumb": "yunli_honkai_star_rail",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\星穹铁道\\云璃.safetensors",
+      "lora_look": "dark‑blue hair, golden eyes, ornate golden crown, tiara, gemstones, earrings",
+      "body": "petite",
+      "body_desc": "petite and clearly short-statured, a small youthful frame with short limbs, noticeably shorter than an adult, slender childlike proportions",
+      "bust": "flat"
+    },
+    "topaz_(honkai:_star_rail)": {
+      "name": "Topaz",
+      "feature_clause": "featuring Topaz as the only physical character",
+      "short": "Topaz",
+      "identity": "Preserve Topaz’s unmistakable canonical identity: purple eyes, silver hair, red streaks, youthful anime facial structure, tall and slender with long limbs and elegant proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Topaz.",
+      "identity_plain": "Preserve Topaz’s unmistakable canonical identity: purple eyes, silver hair, red streaks, tall and slender with long limbs and elegant proportions.",
+      "guard": "no duplicate Topaz, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Topaz, no generic anime girl",
+      "hair_desc": "silver hair",
+      "design_language": "her canonical 托帕 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "托帕",
+      "work": "honkai: star rail",
+      "thumb": "topaz_honkai_star_rail",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\星穹铁道\\托帕.safetensors",
+      "lora_look": "purple eyes, silver hair, red streaks",
+      "body": "tall",
+      "body_desc": "tall and slender with long limbs and elegant proportions",
+      "bust": "large"
+    },
+    "firefly_(honkai:_star_rail)": {
+      "name": "Firefly",
+      "feature_clause": "featuring Firefly as the only physical character",
+      "short": "Firefly",
+      "identity": "Preserve Firefly’s unmistakable canonical identity: long silvery‑white hair, blue eyes, ribbons, green leaf‑like accessories, green feather clip, youthful anime facial structure, average height with a slender youthful build and natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Firefly.",
+      "identity_plain": "Preserve Firefly’s unmistakable canonical identity: long silvery‑white hair, blue eyes, ribbons, green leaf‑like accessories, green feather clip, average height with a slender youthful build and natural proportions.",
+      "guard": "no duplicate Firefly, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Firefly, no generic anime girl",
+      "hair_desc": "long silvery‑white hair",
+      "design_language": "her canonical 流萤 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "流萤",
+      "work": "honkai: star rail",
+      "thumb": "firefly_honkai_star_rail",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\星穹铁道\\流萤.safetensors",
+      "lora_look": "long silvery‑white hair, blue eyes, ribbons, green leaf‑like accessories, green feather clip",
+      "body": "average",
+      "body_desc": "average height with a slender youthful build and natural proportions",
+      "bust": "medium"
+    },
+    "sparxie_(honkai:_star_rail)": {
+      "name": "Sparxie",
+      "feature_clause": "featuring Sparxie as the only physical character",
+      "short": "Sparxie",
+      "identity": "Preserve Sparxie’s unmistakable canonical identity: long flowing‑braided white‑silver hair, pink‑purple eyes, red ribbons, gem ornaments, youthful anime facial structure, petite and clearly short-statured, a small youthful frame with short limbs, noticeably shorter than an adult, slender childlike proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Sparxie.",
+      "identity_plain": "Preserve Sparxie’s unmistakable canonical identity: long flowing‑braided white‑silver hair, pink‑purple eyes, red ribbons, gem ornaments, petite and clearly short-statured, a small youthful frame with short limbs, noticeably shorter than an adult, slender childlike proportions.",
+      "guard": "no duplicate Sparxie, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Sparxie, no generic anime girl",
+      "hair_desc": "long flowing‑braided white‑silver hair",
+      "design_language": "her canonical 火花 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "火花",
+      "work": "honkai: star rail",
+      "thumb": "sparxie_honkai_star_rail",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\星穹铁道\\火花.safetensors",
+      "lora_look": "long flowing‑braided white‑silver hair, pink‑purple eyes, bunny ear accessories, red ribbons, gem ornaments",
+      "body": "petite",
+      "body_desc": "petite and short-statured with a small youthful frame, noticeably shorter than an adult",
+      "bust": "small"
+    },
+    "pearl_(honkai:_star_rail)": {
+      "name": "Pearl",
+      "feature_clause": "featuring Pearl as the only physical character",
+      "short": "Pearl",
+      "identity": "Preserve Pearl’s unmistakable canonical identity: long flowing blonde hair, purple eyes, golden circlet, delicate headpiece, blue gem ornament, youthful anime facial structure, average height with a slender youthful build and natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Pearl.",
+      "identity_plain": "Preserve Pearl’s unmistakable canonical identity: long flowing blonde hair, purple eyes, golden circlet, delicate headpiece, blue gem ornament, average height with a slender youthful build and natural proportions.",
+      "guard": "no duplicate Pearl, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Pearl, no generic anime girl",
+      "hair_desc": "long flowing blonde hair",
+      "design_language": "her canonical 真珠 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "真珠",
+      "work": "honkai: star rail",
+      "thumb": "pearl_honkai_star_rail",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\星穹铁道\\真珠(1).safetensors",
+      "lora_look": "long flowing blonde hair, purple eyes, golden circlet, delicate headpiece, blue gem ornament",
+      "body": "average",
+      "body_desc": "average height with a slender youthful build and natural proportions",
+      "bust": "large"
+    },
+    "robin_(honkai:_star_rail)": {
+      "name": "Robin",
+      "feature_clause": "featuring Robin as the only physical character",
+      "short": "Robin",
+      "identity": "Preserve Robin’s unmistakable canonical identity: pale blue bob-length hair, golden halo with white flowers, green eyes, a small pair of white feathered wings attached on either side of her head just above her ears, youthful anime facial structure, average height with a slender youthful build and natural proportions. Keep her face, eyes, both hands and the two small head wings immediately readable, and keep her silhouette unmistakably recognizable as Robin.",
+      "identity_plain": "Preserve Robin’s unmistakable canonical identity: pale blue bob-length hair, golden halo with white flowers, green eyes, a small pair of white feathered wings attached on either side of her head just above her ears, average height with a slender youthful build and natural proportions.",
+      "guard": "no duplicate Robin, no missing head wings, no generic anime girl",
+      "guard_plain": "no duplicate Robin, no missing head wings",
+      "hair_desc": "pale blue hair",
+      "design_language": "her canonical 知更鸟 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "知更鸟",
+      "work": "honkai: star rail",
+      "thumb": "k2_robin_honkai_star_rail",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\星穹铁道\\知更鸟.safetensors",
+      "lora_look": "pale blue bob-length hair, golden halo with white flowers, green eyes, a small pair of white feathered wings attached on either side of her head just above her ears",
+      "body": "average",
+      "body_desc": "average height with a slender youthful build and natural proportions",
+      "bust": "medium",
+      "extra_features": "white feathered wings on both sides of the head (canonical, easy to lose)"
+    },
+    "fu_xuan_(honkai:_star_rail)": {
+      "name": "Fu Xuan",
+      "feature_clause": "featuring Fu Xuan as the only physical character",
+      "short": "Fu Xuan",
+      "identity": "Preserve Fu Xuan’s unmistakable canonical identity: long pink‑lavender hair, golden eyes, ornate golden headdress, crescent moon motifs, purple tassels, golden hairpins, elegant earrings, youthful anime facial structure, average height with a slender youthful build and natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Fu Xuan.",
+      "identity_plain": "Preserve Fu Xuan’s unmistakable canonical identity: long pink‑lavender hair, golden eyes, ornate golden headdress, crescent moon motifs, purple tassels, golden hairpins, elegant earrings, average height with a slender youthful build and natural proportions.",
+      "guard": "no duplicate Fu Xuan, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Fu Xuan, no generic anime girl",
+      "hair_desc": "long pink‑lavender hair",
+      "design_language": "her canonical 符玄 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "符玄",
+      "work": "honkai: star rail",
+      "thumb": "fu_xuan_honkai_star_rail",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\星穹铁道\\符玄.safetensors",
+      "lora_look": "long pink‑lavender hair, golden eyes, ornate golden headdress, crescent moon motifs, purple tassels, golden hairpins, elegant earrings",
+      "body": "average",
+      "body_desc": "average height with a slender youthful build and natural proportions",
+      "bust": "medium"
+    },
+    "evanescia_(honkai:_star_rail)": {
+      "name": "Evanescia",
+      "feature_clause": "featuring Evanescia as the only physical character",
+      "short": "Evanescia",
+      "identity": "Preserve Evanescia’s unmistakable canonical identity: long pink hair, purple eyes, ornate red‑white bunny ears, cherry blossom ornaments, red ribbons, large bow, feathered headpiece, youthful anime facial structure, average height with a slender youthful build and natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Evanescia.",
+      "identity_plain": "Preserve Evanescia’s unmistakable canonical identity: long pink hair, purple eyes, ornate red‑white bunny ears, cherry blossom ornaments, red ribbons, large bow, feathered headpiece, average height with a slender youthful build and natural proportions.",
+      "guard": "no duplicate Evanescia, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Evanescia, no generic anime girl",
+      "hair_desc": "long pink hair",
+      "design_language": "her canonical 绯英 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "绯英",
+      "work": "honkai: star rail",
+      "thumb": "evanescia_honkai_star_rail",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\星穹铁道\\绯英皮肤.safetensors",
+      "lora_look": "long pink hair, purple eyes, ornate red‑white bunny ears, cherry blossom ornaments, red ribbons, large bow, feathered headpiece",
+      "body": "average",
+      "body_desc": "average height with a slender youthful build and natural proportions",
+      "bust": "large"
+    },
+    "sparkle_(honkai:_star_rail)": {
+      "name": "Sparkle",
+      "feature_clause": "featuring Sparkle as the only physical character",
+      "short": "Sparkle",
+      "identity": "Preserve Sparkle’s unmistakable canonical identity: long black hair, twin‑tails, red ribbons, pink‑purple eyes, youthful anime facial structure, petite and clearly short-statured, a small youthful frame with short limbs, noticeably shorter than an adult, slender childlike proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Sparkle.",
+      "identity_plain": "Preserve Sparkle’s unmistakable canonical identity: long black hair, twin‑tails, red ribbons, pink‑purple eyes, petite and clearly short-statured, a small youthful frame with short limbs, noticeably shorter than an adult, slender childlike proportions.",
+      "guard": "no duplicate Sparkle, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Sparkle, no generic anime girl",
+      "hair_desc": "long black hair",
+      "design_language": "her canonical 花火 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "花火",
+      "work": "honkai: star rail",
+      "thumb": "sparkle_honkai_star_rail",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\星穹铁道\\花火.safetensors",
+      "lora_look": "long black hair, twin‑tails, red ribbons, fox mask, pink‑purple eyes",
+      "body": "petite",
+      "body_desc": "petite and short-statured with a small frame and childlike proportions, noticeably shorter than an adult",
+      "bust": "medium"
+    },
+    "castorice_(honkai:_star_rail)": {
+      "name": "Castorice",
+      "feature_clause": "featuring Castorice as the only physical character",
+      "short": "Castorice",
+      "identity": "Preserve Castorice’s unmistakable canonical identity: long lavender‑silvery‑purple hair, purple eyes, pointed ears, blossom‑thorn crown, purple ribbons, floral accents, butterfly ornaments, youthful anime facial structure, average height with a slender youthful build and natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Castorice.",
+      "identity_plain": "Preserve Castorice’s unmistakable canonical identity: long lavender‑silvery‑purple hair, purple eyes, pointed ears, blossom‑thorn crown, purple ribbons, floral accents, butterfly ornaments, average height with a slender youthful build and natural proportions.",
+      "guard": "no duplicate Castorice, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Castorice, no generic anime girl",
+      "hair_desc": "long lavender‑silvery‑purple hair",
+      "design_language": "her canonical 遐蝶 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "遐蝶",
+      "work": "honkai: star rail",
+      "thumb": "castorice_honkai_star_rail",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\星穹铁道\\遐蝶.safetensors",
+      "lora_look": "long lavender‑silvery‑purple hair, purple eyes, pointed ears, blossom‑thorn crown, purple ribbons, floral accents, butterfly ornaments",
+      "body": "average",
+      "body_desc": "average height with a slender youthful build and natural proportions",
+      "bust": "medium"
+    },
+    "evernight_(honkai:_star_rail)": {
+      "name": "Evernight",
+      "feature_clause": "featuring Evernight as the only physical character",
+      "short": "Evernight",
+      "identity": "Preserve Evernight’s unmistakable canonical identity: long pink‑lavender hair, red eyes, black bow, black ornate hairpin, silver floral emblem, youthful anime facial structure, average height with a slender youthful build and natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Evernight.",
+      "identity_plain": "Preserve Evernight’s unmistakable canonical identity: long pink‑lavender hair, red eyes, black bow, black ornate hairpin, silver floral emblem, average height with a slender youthful build and natural proportions.",
+      "guard": "no duplicate Evernight, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Evernight, no generic anime girl",
+      "hair_desc": "long pink‑lavender hair",
+      "design_language": "her canonical 长夜月 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "长夜月",
+      "work": "honkai: star rail",
+      "thumb": "evernight_honkai_star_rail",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\星穹铁道\\长夜月.safetensors",
+      "lora_look": "long pink‑lavender hair, red eyes, black bow, black ornate hairpin, silver floral emblem",
+      "body": "average",
+      "body_desc": "average height with a slender youthful build and natural proportions",
+      "bust": "medium"
+    },
+    "hyacine_(honkai:_star_rail)": {
+      "name": "Hyacine",
+      "feature_clause": "featuring Hyacine as the only physical character",
+      "short": "Hyacine",
+      "identity": "Preserve Hyacine’s unmistakable canonical identity: pastel pink hair, twin buns, elegant updo, teal eyes, red‑teal ribbons, red bows, teal pendant, green hairpin, youthful anime facial structure, average height with a slender youthful build and natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Hyacine.",
+      "identity_plain": "Preserve Hyacine’s unmistakable canonical identity: pastel pink hair, twin buns, elegant updo, teal eyes, red‑teal ribbons, red bows, teal pendant, green hairpin, average height with a slender youthful build and natural proportions.",
+      "guard": "no duplicate Hyacine, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Hyacine, no generic anime girl",
+      "hair_desc": "pastel pink hair",
+      "design_language": "her canonical 风堇 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "风堇",
+      "work": "honkai: star rail",
+      "thumb": "hyacine_honkai_star_rail",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\星穹铁道\\风堇皮肤.safetensors",
+      "lora_look": "pastel pink hair, twin buns, elegant updo, teal eyes, red‑teal ribbons, red bows, teal pendant, green hairpin",
+      "body": "average",
+      "body_desc": "average height with a slender youthful build and natural proportions",
+      "bust": "medium"
+    },
+    "phoenix_reffaella": {
+      "name": "Phoenix Reffaella",
+      "feature_clause": "featuring Phoenix Reffaella as the only physical character",
+      "short": "Phoenix Reffaella",
+      "identity": "Preserve Phoenix Reffaella’s unmistakable canonical identity: blonde hair, twin braids, high ponytail, golden eyes, golden horns, bronze circular hairpin, red ribbons, youthful anime facial structure, tall and slender with long limbs and elegant proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Phoenix Reffaella.",
+      "identity_plain": "Preserve Phoenix Reffaella’s unmistakable canonical identity: blonde hair, twin braids, high ponytail, golden eyes, golden horns, bronze circular hairpin, red ribbons, tall and slender with long limbs and elegant proportions.",
+      "guard": "no duplicate Phoenix Reffaella, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Phoenix Reffaella, no generic anime girl",
+      "hair_desc": "blonde hair",
+      "design_language": "her canonical 菲欧妮 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "菲欧妮",
+      "work": "zenless zone zero",
+      "thumb": "phoenix_reffaella",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\绝区零\\菲欧妮.safetensors",
+      "lora_look": "blonde hair, twin braids, high ponytail, golden eyes, golden horns, bronze circular hairpin, red ribbons",
+      "body": "tall",
+      "body_desc": "tall and slender with long limbs and elegant proportions",
+      "bust": "large"
+    },
+    "chisa_(wuthering_waves)": {
+      "name": "Chisa",
+      "feature_clause": "featuring Chisa as the only physical character",
+      "short": "Chisa",
+      "identity": "Preserve Chisa’s unmistakable canonical identity: long straight black hair, bangs, red eyes, red tassels, youthful anime facial structure, average height with a slender youthful build and natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Chisa.",
+      "identity_plain": "Preserve Chisa’s unmistakable canonical identity: long straight black hair, bangs, red eyes, red tassels, average height with a slender youthful build and natural proportions.",
+      "guard": "no duplicate Chisa, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Chisa, no generic anime girl",
+      "hair_desc": "long straight black hair",
+      "design_language": "her canonical 千咲 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "千咲",
+      "work": "wuthering waves",
+      "thumb": "chisa_wuthering_waves",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\鸣潮\\千咲.safetensors",
+      "lora_look": "long straight black hair, bangs, red eyes, red tassels",
+      "body": "average",
+      "body_desc": "average height with a slender youthful build and natural proportions",
+      "bust": "medium"
+    },
+    "cartethyia_(wuthering_waves)": {
+      "name": "Cartethyia",
+      "feature_clause": "featuring Cartethyia as the only physical character",
+      "short": "Cartethyia",
+      "identity": "Preserve Cartethyia’s unmistakable canonical identity: long blonde hair, pointed elf ears, delicate circlet‑headband, thorn‑like crown, dangling earrings, youthful anime facial structure, average height with a slender youthful build and natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Cartethyia.",
+      "identity_plain": "Preserve Cartethyia’s unmistakable canonical identity: long blonde hair, pointed elf ears, delicate circlet‑headband, thorn‑like crown, dangling earrings, average height with a slender youthful build and natural proportions.",
+      "guard": "no duplicate Cartethyia, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Cartethyia, no generic anime girl",
+      "hair_desc": "long blonde hair",
+      "design_language": "her canonical 卡提希娅 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "卡提希娅",
+      "work": "wuthering waves",
+      "thumb": "cartethyia_wuthering_waves",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\鸣潮\\卡提希娅.safetensors",
+      "lora_look": "long blonde hair, pointed elf ears, delicate circlet‑headband, thorn‑like crown, dangling earrings",
+      "body": "average",
+      "body_desc": "average height with a slender youthful build and natural proportions",
+      "bust": "large"
+    },
+    "shorekeeper_(wuthering_waves)": {
+      "name": "Shorekeeper",
+      "feature_clause": "featuring Shorekeeper as the only physical character",
+      "short": "Shorekeeper",
+      "identity": "Preserve Shorekeeper’s unmistakable canonical identity: long silver‑blue‑cyan hair, violet eyes, pointed ears, hooded cloak, translucent veil, youthful anime facial structure, tall and slender with long limbs and elegant proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Shorekeeper.",
+      "identity_plain": "Preserve Shorekeeper’s unmistakable canonical identity: long silver‑blue‑cyan hair, violet eyes, pointed ears, hooded cloak, translucent veil, tall and slender with long limbs and elegant proportions.",
+      "guard": "no duplicate Shorekeeper, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Shorekeeper, no generic anime girl",
+      "hair_desc": "long silver‑blue‑cyan hair",
+      "design_language": "her canonical 守岸人 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "守岸人",
+      "work": "wuthering waves",
+      "thumb": "shorekeeper_wuthering_waves",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\鸣潮\\守岸人.safetensors",
+      "lora_look": "long silver‑blue‑cyan hair, violet eyes, pointed ears, hooded cloak, translucent veil",
+      "body": "tall",
+      "body_desc": "tall and slender with long limbs and ethereal proportions",
+      "bust": "medium"
+    },
+    "hsin_(wuthering_waves)": {
+      "name": "Hsin",
+      "feature_clause": "featuring Hsin as the only physical character",
+      "short": "Hsin",
+      "identity": "Preserve Hsin’s unmistakable canonical identity: long flowing silver‑blue white hair, fox‑like ears, red eyes, white horns, youthful anime facial structure, average height with a slender youthful build and natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Hsin.",
+      "identity_plain": "Preserve Hsin’s unmistakable canonical identity: long flowing silver‑blue white hair, fox‑like ears, red eyes, white horns, average height with a slender youthful build and natural proportions.",
+      "guard": "no duplicate Hsin, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Hsin, no generic anime girl",
+      "hair_desc": "long flowing silver‑blue white hair",
+      "design_language": "her canonical 心月狐 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "心月狐",
+      "work": "wuthering waves",
+      "thumb": "k2_hsin_wuthering_waves",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\鸣潮\\心月狐.safetensors",
+      "lora_look": "long flowing silver‑blue white hair, fox‑like ears, red eyes, white horns",
+      "body": "average",
+      "body_desc": "average height with a slender youthful build and natural proportions",
+      "bust": "large"
+    },
+    "qingxiao_(wuthering_waves)": {
+      "name": "Qingxiao",
+      "feature_clause": "featuring Qingxiao as the only physical character",
+      "short": "Qingxiao",
+      "identity": "Preserve Qingxiao’s unmistakable canonical identity: long flowing blue hair, turquoise accessories, teal hairpins, teal ribbons, antler‑like adornments, youthful anime facial structure, tall and slender with long limbs and elegant proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Qingxiao.",
+      "identity_plain": "Preserve Qingxiao’s unmistakable canonical identity: long flowing blue hair, turquoise accessories, teal hairpins, teal ribbons, antler‑like adornments, tall and slender with long limbs and elegant proportions.",
+      "guard": "no duplicate Qingxiao, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Qingxiao, no generic anime girl",
+      "hair_desc": "long flowing blue hair",
+      "design_language": "her canonical 清宵 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "清宵",
+      "work": "wuthering waves",
+      "thumb": "qingxiao_wuthering_waves",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\鸣潮\\清宵.safetensors",
+      "lora_look": "long flowing blue hair, turquoise accessories, teal hairpins, teal ribbons, antler‑like adornments",
+      "body": "tall",
+      "body_desc": "tall and slender with long limbs and elegant proportions",
+      "bust": "medium"
+    },
+    "aemeath_(wuthering_waves)": {
+      "name": "Aemeath",
+      "feature_clause": "featuring Aemeath as the only physical character",
+      "short": "Aemeath",
+      "identity": "Preserve Aemeath’s unmistakable canonical identity: long pink hair, twin ponytails, golden eyes, cat‑like ears, twin horns, crescent moon headpiece, star halo, glowing cyan accents, youthful anime facial structure, average height with a slender youthful build and natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Aemeath.",
+      "identity_plain": "Preserve Aemeath’s unmistakable canonical identity: long pink hair, twin ponytails, golden eyes, cat‑like ears, twin horns, crescent moon headpiece, star halo, glowing cyan accents, average height with a slender youthful build and natural proportions.",
+      "guard": "no duplicate Aemeath, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Aemeath, no generic anime girl",
+      "hair_desc": "long pink hair",
+      "design_language": "her canonical 爱弥斯 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "爱弥斯",
+      "work": "wuthering waves",
+      "thumb": "aemeath_wuthering_waves",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\鸣潮\\爱弥斯.safetensors",
+      "lora_look": "long pink hair, twin ponytails, golden eyes, cat‑like ears, twin horns, crescent moon headpiece, star halo, glowing cyan accents",
+      "body": "average",
+      "body_desc": "average height with a slender youthful build and natural proportions",
+      "bust": "medium"
+    },
+    "lily_(wuthering_waves)": {
+      "name": "Lily",
+      "feature_clause": "featuring Lily as the only physical character",
+      "short": "Lily",
+      "identity": "Preserve Lily’s unmistakable canonical identity: brown eyes, flower pupils, lavender purple hair, floral crown, white lilies, black lace headpiece, black veil, youthful anime facial structure, petite and clearly short-statured, a small youthful frame with short limbs, noticeably shorter than an adult, slender childlike proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Lily.",
+      "identity_plain": "Preserve Lily’s unmistakable canonical identity: brown eyes, flower pupils, lavender purple hair, floral crown, white lilies, black lace headpiece, black veil, petite and clearly short-statured, a small youthful frame with short limbs, noticeably shorter than an adult, slender childlike proportions.",
+      "guard": "no duplicate Lily, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Lily, no generic anime girl",
+      "hair_desc": "lavender purple hair",
+      "design_language": "her canonical 莉莉 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "莉莉",
+      "work": "wuthering waves",
+      "thumb": "lily_wuthering_waves",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\鸣潮\\莉莉.safetensors",
+      "lora_look": "brown eyes, flower pupils, lavender purple hair, floral crown, white lilies, black lace headpiece, black veil",
+      "body": "petite",
+      "body_desc": "petite and short-statured with a small youthful frame, noticeably shorter than an adult",
+      "bust": "small"
+    },
+    "denia_(wuthering_waves)": {
+      "name": "Denia",
+      "feature_clause": "featuring Denia as the only physical character",
+      "short": "Denia",
+      "identity": "Preserve Denia’s unmistakable canonical identity: long flowing multicolored hair, purple eyes, glowing blue halo, black ribbons, bows, crescent moon hairpin, youthful anime facial structure, average height with a slender youthful build and natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Denia.",
+      "identity_plain": "Preserve Denia’s unmistakable canonical identity: long flowing multicolored hair, purple eyes, glowing blue halo, black ribbons, bows, crescent moon hairpin, average height with a slender youthful build and natural proportions.",
+      "guard": "no duplicate Denia, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Denia, no generic anime girl",
+      "hair_desc": "long flowing multicolored hair",
+      "design_language": "her canonical 达妮娅 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "达妮娅",
+      "work": "wuthering waves",
+      "thumb": "denia_wuthering_waves",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\鸣潮\\达妮娅-觉醒.safetensors",
+      "lora_look": "long flowing multicolored hair, purple eyes, glowing blue halo, black ribbons, bows, crescent moon hairpin",
+      "body": "average",
+      "body_desc": "average height with a slender youthful build and natural proportions",
+      "bust": "medium"
+    },
+    "suoming_(wuthering_waves)": {
+      "name": "Suoming",
+      "feature_clause": "featuring Suoming as the only physical character",
+      "short": "Suoming",
+      "identity": "Preserve Suoming’s unmistakable canonical identity: vibrant red hair, twin buns, twin tails, high ponytail, twin braids, silver bells, silver circlet, long red ribbons, youthful anime facial structure, average height with a slender youthful build and natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Suoming.",
+      "identity_plain": "Preserve Suoming’s unmistakable canonical identity: vibrant red hair, twin buns, twin tails, high ponytail, twin braids, silver bells, silver circlet, long red ribbons, average height with a slender youthful build and natural proportions.",
+      "guard": "no duplicate Suoming, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Suoming, no generic anime girl",
+      "hair_desc": "vibrant red hair",
+      "design_language": "her canonical 锁暝 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "锁暝",
+      "work": "wuthering waves",
+      "thumb": "suoming_wuthering_waves",
+      "curated": true,
+      "lora": "Krea2\\角色lora\\鸣潮\\锁暝.safetensors",
+      "lora_look": "vibrant red hair, twin buns, twin tails, high ponytail, twin braids, silver bells, silver circlet, long red ribbons",
+      "body": "average",
+      "body_desc": "average height with a slender youthful build and natural proportions",
+      "bust": "medium"
+    },
+    "columbina": {
+      "name": "Columbina",
+      "feature_clause": "featuring Columbina as the only physical character",
+      "short": "Columbina",
+      "identity": "Preserve Columbina’s unmistakable canonical identity: long dark hair, white feathered wings, white bow, youthful anime facial structure, average height with a slender youthful build and natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Columbina.",
+      "identity_plain": "Preserve Columbina’s unmistakable canonical identity: long dark hair, white feathered wings, white bow, average height with a slender youthful build and natural proportions.",
+      "guard": "no duplicate Columbina, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Columbina, no generic anime girl",
+      "hair_desc": "long dark hair",
+      "design_language": "her canonical 哥伦比亚 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "哥伦比亚",
+      "work": "genshin impact",
+      "thumb": "columbina",
+      "body": "average",
+      "bust": "medium",
+      "arch": "mystic",
+      "lora_look": "long dark hair, white feathered wings, white bow",
+      "lora": "Krea2\\角色lora\\原神\\哥伦比亚.safetensors",
+      "curated": true
+    },
+    "odette": {
+      "name": "Odette",
+      "feature_clause": "featuring Odette as the only physical character",
+      "short": "Odette",
+      "identity": "Preserve Odette’s unmistakable canonical identity: pale light‑blue hair, elegant updo, purple eyes, star motif accessories, delicate golden horns, feathered headpiece, floral motifs, youthful anime facial structure, tall and slender with long limbs and elegant proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Odette.",
+      "identity_plain": "Preserve Odette’s unmistakable canonical identity: pale light‑blue hair, elegant updo, purple eyes, star motif accessories, delicate golden horns, feathered headpiece, floral motifs, tall and slender with long limbs and elegant proportions.",
+      "guard": "no duplicate Odette, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Odette, no generic anime girl",
+      "hair_desc": "pale light‑blue hair",
+      "design_language": "her canonical 奥黛塔 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "奥黛塔",
+      "work": "genshin impact",
+      "thumb": "odette",
+      "body": "tall",
+      "bust": "medium",
+      "arch": "elegant",
+      "lora_look": "pale light‑blue hair, elegant updo, purple eyes, star motif accessories, delicate golden horns, feathered headpiece, floral motifs",
+      "lora": "Krea2\\角色lora\\原神\\奥黛塔.safetensors",
+      "curated": true
+    },
+    "vesna": {
+      "name": "Vesna",
+      "feature_clause": "featuring Vesna as the only physical character",
+      "short": "Vesna",
+      "identity": "Preserve Vesna’s unmistakable canonical identity: long flowing golden‑blonde hair, high ponytail, pointed elf ears, silver circlet, star‑shaped circlet, youthful anime facial structure, tall and slender with long limbs and elegant proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Vesna.",
+      "identity_plain": "Preserve Vesna’s unmistakable canonical identity: long flowing golden‑blonde hair, high ponytail, pointed elf ears, silver circlet, star‑shaped circlet, tall and slender with long limbs and elegant proportions.",
+      "guard": "no duplicate Vesna, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Vesna, no generic anime girl",
+      "hair_desc": "long flowing golden‑blonde hair",
+      "design_language": "her canonical 微斯纳 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "微斯纳",
+      "work": "genshin impact",
+      "thumb": "vesna",
+      "body": "tall",
+      "bust": "large",
+      "arch": "cool",
+      "lora_look": "long flowing golden‑blonde hair, high ponytail, pointed elf ears, silver circlet, star‑shaped circlet",
+      "lora": "Krea2\\角色lora\\原神\\微斯纳.safetensors",
+      "curated": true
+    },
+    "sandrone": {
+      "name": "Sandrone",
+      "feature_clause": "featuring Sandrone as the only physical character",
+      "short": "Sandrone",
+      "identity": "Preserve Sandrone’s unmistakable canonical identity: blue eyes, light brown hair, bun, white bow, pigtail, youthful anime facial structure, petite and clearly short-statured, a small youthful frame with short limbs, noticeably shorter than an adult, slender childlike proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Sandrone.",
+      "identity_plain": "Preserve Sandrone’s unmistakable canonical identity: blue eyes, light brown hair, bun, white bow, pigtail, petite and clearly short-statured, a small youthful frame with short limbs, noticeably shorter than an adult, slender childlike proportions.",
+      "guard": "no duplicate Sandrone, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Sandrone, no generic anime girl",
+      "hair_desc": "light brown hair",
+      "design_language": "her canonical 桑多涅 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "桑多涅",
+      "work": "genshin impact",
+      "thumb": "sandrone",
+      "body": "petite",
+      "bust": "small",
+      "arch": "cute",
+      "lora_look": "blue eyes, light brown hair, bun, white bow, pigtail",
+      "lora": "Krea2\\角色lora\\原神\\桑多涅.safetensors",
+      "curated": true
+    },
+    "vodyanitsa": {
+      "name": "Vodyanitsa",
+      "feature_clause": "featuring Vodyanitsa as the only physical character",
+      "short": "Vodyanitsa",
+      "identity": "Preserve Vodyanitsa’s unmistakable canonical identity: long flowing teal‑lavender hair, white floral accessories, white floral circlet, pearl‑like beads, silver ornaments, youthful anime facial structure, tall and slender with long limbs and elegant proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Vodyanitsa.",
+      "identity_plain": "Preserve Vodyanitsa’s unmistakable canonical identity: long flowing teal‑lavender hair, white floral accessories, white floral circlet, pearl‑like beads, silver ornaments, tall and slender with long limbs and elegant proportions.",
+      "guard": "no duplicate Vodyanitsa, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Vodyanitsa, no generic anime girl",
+      "hair_desc": "long flowing teal‑lavender hair",
+      "design_language": "her canonical 沃雅妮莎 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "沃雅妮莎",
+      "work": "genshin impact",
+      "thumb": "vodyanitsa",
+      "body": "tall",
+      "bust": "medium",
+      "arch": "elegant",
+      "lora_look": "long flowing teal‑lavender hair, white floral accessories, white floral circlet, pearl‑like beads, silver ornaments",
+      "lora": "Krea2\\角色lora\\原神\\沃雅妮莎.safetensors",
+      "curated": true
+    },
+    "ronova": {
+      "name": "Ronova",
+      "feature_clause": "featuring Ronova as the only physical character",
+      "short": "Ronova",
+      "identity": "Preserve Ronova’s unmistakable canonical identity: long flowing white hair, golden eyes, red‑tipped horns, red‑tipped ear‑like adornments, red diamond‑shaped headpiece, youthful anime facial structure, tall and slender with long limbs and elegant proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Ronova.",
+      "identity_plain": "Preserve Ronova’s unmistakable canonical identity: long flowing white hair, golden eyes, red‑tipped horns, red‑tipped ear‑like adornments, red diamond‑shaped headpiece, tall and slender with long limbs and elegant proportions.",
+      "guard": "no duplicate Ronova, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Ronova, no generic anime girl",
+      "hair_desc": "long flowing white hair",
+      "design_language": "her canonical 若娜瓦 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "若娜瓦",
+      "work": "genshin impact",
+      "thumb": "ronova",
+      "body": "tall",
+      "bust": "large",
+      "arch": "mystic",
+      "lora_look": "long flowing white hair, golden eyes, red‑tipped horns, red‑tipped ear‑like adornments, red diamond‑shaped headpiece",
+      "lora": "Krea2\\角色lora\\原神\\若娜瓦.safetensors",
+      "curated": true
+    },
+    "rhinedottir": {
+      "name": "Rhinedottir",
+      "feature_clause": "featuring Rhinedottir as the only physical character",
+      "short": "Rhinedottir",
+      "identity": "Preserve Rhinedottir’s unmistakable canonical identity: long flowing golden blonde hair, heterochromatic eyes, golden circlet, star‑shaped headpiece, angular metallic headgear, ornate golden crown, youthful anime facial structure, tall and slender with long limbs and elegant proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Rhinedottir.",
+      "identity_plain": "Preserve Rhinedottir’s unmistakable canonical identity: long flowing golden blonde hair, heterochromatic eyes, golden circlet, star‑shaped headpiece, angular metallic headgear, ornate golden crown, tall and slender with long limbs and elegant proportions.",
+      "guard": "no duplicate Rhinedottir, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Rhinedottir, no generic anime girl",
+      "hair_desc": "long flowing golden blonde hair",
+      "design_language": "her canonical 莱茵多特 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "莱茵多特",
+      "work": "genshin impact",
+      "thumb": "rhinedottir",
+      "body": "tall",
+      "bust": "medium",
+      "arch": "mature",
+      "lora_look": "long flowing golden blonde hair, heterochromatic eyes, golden circlet, star‑shaped headpiece, angular metallic headgear, ornate golden crown",
+      "lora": "Krea2\\角色lora\\原神\\莱茵多特.safetensors",
+      "curated": true
+    },
+    "aha": {
+      "name": "Aha",
+      "feature_clause": "featuring Aha as the only physical character",
+      "short": "Aha",
+      "identity": "Preserve Aha’s unmistakable canonical identity: purple eyes, white hair, spiky crown, red gem, youthful anime facial structure, tall and slender with long limbs and elegant proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Aha.",
+      "identity_plain": "Preserve Aha’s unmistakable canonical identity: purple eyes, white hair, spiky crown, red gem, tall and slender with long limbs and elegant proportions.",
+      "guard": "no duplicate Aha, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Aha, no generic anime girl",
+      "hair_desc": "white hair",
+      "design_language": "her canonical 阿哈 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "阿哈",
+      "work": "honkai: star rail",
+      "thumb": "aha",
+      "body": "tall",
+      "bust": "large",
+      "arch": "mystic",
+      "lora_look": "purple eyes, white hair, spiky crown, red gem",
+      "lora": "Krea2\\角色lora\\星穹铁道\\阿哈.safetensors",
+      "curated": true
+    },
+    "lindverne_sunbringer_(moonlit_promenade)": {
+      "name": "Lindverne Sunbringer",
+      "feature_clause": "featuring Lindverne Sunbringer as the only physical character",
+      "short": "Lindverne",
+      "identity": "Preserve Lindverne Sunbringer’s unmistakable canonical identity in her Moonlit Promenade form: long silver-white hair, heterochromatic eyes with the left eye golden-yellow and the right eye blue, black and red horn-like hair ornaments with a red heart gem, a grey-black and red striped bodysuit, tall and slender with long limbs and elegant proportions. Keep her face, both differently coloured eyes and both hands immediately readable.",
+      "identity_plain": "Preserve Lindverne Sunbringer’s unmistakable canonical identity: long silver-white hair, heterochromatic eyes with the left eye golden-yellow and the right eye blue, black and red horn-like hair ornaments with a red heart gem, a grey-black and red striped bodysuit, tall and slender with long limbs and elegant proportions.",
+      "guard": "no duplicate character, no matching pair of eyes, no missing horn ornaments",
+      "guard_plain": "no duplicate character, no missing horn ornaments",
+      "hair_desc": "long silver-white hair",
+      "design_language": "her Moonlit Promenade design language",
+      "accent": "red",
+      "palette": [
+        [
+          "silver white",
+          40
+        ],
+        [
+          "grey black",
+          30
+        ],
+        [
+          "red",
+          24
+        ],
+        [
+          "gold",
+          6
+        ]
+      ],
+      "ink": "grey-black",
+      "block": "red",
+      "stain": "crimson",
+      "metal": "silver",
+      "minor": "blue",
+      "zh": "林德薇恩·月华漫步",
+      "work": "Zenless Zone Zero",
+      "thumb": "lindverne_sunbringer_(moonlit_promenade)",
+      "body": "tall",
+      "bust": "medium",
+      "arch": "cool",
+      "curated": true,
+      "variant_of": "lindverne"
+    },
+    "jean_(genshin_impact)": {
+      "name": "The Dandelion Knight",
+      "feature_clause": "featuring one adult woman, the blonde knight captain, as the only character",
+      "short": "the knight captain",
+      "identity": "Preserve this adult woman’s unmistakable canonical identity: long blonde hair tied in a high ponytail with a blue ribbon, blue eyes, a white and blue knight-captain coat with gold trim, white gloves, a clearly feminine adult female face with tall and slender with long limbs and feminine adult proportions. She reads as a young adult woman, never male.",
+      "identity_plain": "Preserve the adult woman’s canonical identity: long blonde hair tied in a high ponytail with a blue ribbon, blue eyes, a white and blue knight-captain coat with gold trim, white gloves, a clearly feminine adult female face.",
+      "guard": "no male character, no man, no short hair, no generic anime girl",
+      "guard_plain": "no male character, no man",
+      "hair_desc": "long blonde hair tied in a high ponytail",
+      "design_language": "her Mondstadt knight-captain design language",
+      "zh": "琴·古恩希尔德",
+      "work": "Genshin Impact",
+      "thumb": "jean_(genshin_impact)",
+      "body": "tall",
+      "bust": "medium",
+      "arch": "elegant",
+      "curated": true
+    },
+    "claret_flint": {
+      "name": "Claret Flint",
+      "feature_clause": "featuring Claret Flint as the only physical character",
+      "short": "Claret Flint",
+      "identity": "Preserve Claret Flint’s unmistakable canonical identity: blonde hair in twin tails, a white horned decoration on her head, red eyes, average height with a slender youthful build and natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Claret Flint.",
+      "identity_plain": "Preserve Claret Flint’s unmistakable canonical identity: blonde hair in twin tails, a white horned decoration on her head, red eyes, average height with a slender youthful build and natural proportions.",
+      "guard": "no duplicate Claret Flint, no generic anime girl, no conflicting hair color, no Belle, no blue-haired girl",
+      "guard_plain": "no duplicate Claret Flint, no generic anime girl, no Belle, no blue-haired girl",
+      "hair_desc": "blonde hair in twin tails",
+      "design_language": "her canonical 克拉蕾 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "克拉蕾",
+      "work": "zenless zone zero",
+      "body": "average",
+      "bust": "medium",
+      "arch": "cool",
+      "lora": "Krea2\\角色lora\\绝区零\\克拉蕾.safetensors",
+      "lora_look": "blonde hair in twin tails, a white horned decoration on her head, red eyes",
+      "curated": true,
+      "auto_added": "unlike6",
+      "thumb": "claret_flint"
+    },
+    "sunna_(zenless_zone_zero)": {
+      "name": "Sunna",
+      "feature_clause": "featuring Sunna as the only physical character",
+      "short": "Sunna",
+      "identity": "Preserve Sunna’s unmistakable canonical identity: light mint-green hair in a high ponytail secured by a teal hair clip, sharp yellow-green eyes, average height with a slender youthful build and natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Sunna.",
+      "identity_plain": "Preserve Sunna’s unmistakable canonical identity: light mint-green hair in a high ponytail secured by a teal hair clip, sharp yellow-green eyes, average height with a slender youthful build and natural proportions.",
+      "guard": "no duplicate Sunna, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Sunna, no generic anime girl",
+      "hair_desc": "light mint-green hair in a high ponytail secured by a teal hair clip",
+      "design_language": "her canonical 千夏 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "千夏",
+      "work": "zenless zone zero",
+      "body": "average",
+      "bust": "medium",
+      "arch": "cute",
+      "lora": "Krea2\\角色lora\\绝区零\\千夏.safetensors",
+      "lora_look": "light mint-green hair in a high ponytail secured by a teal hair clip, sharp yellow-green eyes",
+      "curated": true,
+      "auto_added": "unlike6",
+      "thumb": "sunna_(zenless_zone_zero)"
+    },
+    "aria_(zenless_zone_zero)": {
+      "name": "Aria",
+      "feature_clause": "featuring Aria as the only physical character",
+      "short": "Aria",
+      "identity": "Preserve Aria’s unmistakable canonical identity: short wavy pink hair with a large red ribbon bow on each side of the head, teal-green eyes, a pale teal streak in the bangs, a small pair of white feathered wings at the sides, a floating teal ring device above the head, youthful anime facial structure, average height with a slender youthful build and natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Aria. NO long twintails, NO headphones, NO blue-violet eyes – those belong to a different character in the same LoRA.",
+      "identity_plain": "Preserve Aria’s unmistakable canonical identity: short wavy pink hair with a large red ribbon bow on each side of the head, teal-green eyes, a pale teal streak in the bangs, a small pair of white feathered wings at the sides, a floating teal ring device above the head, youthful anime facial structure, average height with a slender youthful build and natural proportions. NO headphones, NO long twintails.",
+      "guard": "no duplicate Aria, no generic anime girl, no conflicting hair color, no Sunna, no Nangong Yu, no headphones, no long twin tails",
+      "guard_plain": "no duplicate Aria, no generic anime girl, no Sunna, no headphones, no long twin tails",
+      "hair_desc": "short wavy pink hair",
+      "design_language": "her canonical 爱芮 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "爱芮",
+      "work": "zenless zone zero",
+      "body": "average",
+      "bust": "medium",
+      "arch": "cute",
+      "lora": "Krea2\\角色lora\\绝区零\\爱芮.safetensors",
+      "lora_look": "short wavy pink hair with a large red ribbon bow on each side of the head, teal-green eyes, a pale teal streak in the bangs, a small pair of white feathered wings at the sides, a floating teal ring device above the head, youthful anime facial structure",
+      "curated": true,
+      "auto_added": "unlike6",
+      "thumb": "aria_(zenless_zone_zero)"
+    },
+    "tsukishiro_yanagi": {
+      "name": "Tsukishiro Yanagi",
+      "feature_clause": "featuring Tsukishiro Yanagi as the only physical character",
+      "short": "Tsukishiro Yanagi",
+      "identity": "Preserve Tsukishiro Yanagi’s unmistakable canonical identity: soft pink hair falling over her shoulders, a sleek pair of glasses, purple eyes, tall and slender with long limbs and elegant proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Tsukishiro Yanagi.",
+      "identity_plain": "Preserve Tsukishiro Yanagi’s unmistakable canonical identity: soft pink hair falling over her shoulders, a sleek pair of glasses, purple eyes, tall and slender with long limbs and elegant proportions.",
+      "guard": "no duplicate Tsukishiro Yanagi, no generic anime girl, no conflicting hair color, no Hoshimi Miyabi, no Belle, no pointed fox ears",
+      "guard_plain": "no duplicate Tsukishiro Yanagi, no generic anime girl, no Hoshimi Miyabi, no Belle, no pointed fox ears",
+      "hair_desc": "soft pink hair falling over her shoulders",
+      "design_language": "her canonical 月城柳 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "月城柳",
+      "work": "zenless zone zero",
+      "body": "tall",
+      "bust": "medium",
+      "arch": "mature",
+      "lora": "Krea2\\角色lora\\绝区零\\月城柳.safetensors",
+      "lora_look": "soft pink hair falling over her shoulders, a sleek pair of glasses, purple eyes",
+      "curated": true,
+      "auto_added": "unlike6",
+      "thumb": "tsukishiro_yanagi"
+    },
+    "encore_(wuthering_waves)": {
+      "name": "Encore",
+      "feature_clause": "featuring Encore as the only physical character",
+      "short": "Encore",
+      "identity": "Preserve Encore’s unmistakable canonical identity: long wavy pink hair with side-tied sections and soft curls, violet eyes, small white butterfly-shaped hair ornaments, teal blue dangling earrings, petite and clearly short-statured, a small youthful frame with short limbs, noticeably shorter than an adult, slender childlike proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Encore.",
+      "identity_plain": "Preserve Encore’s unmistakable canonical identity: long wavy pink hair with side-tied sections and soft curls, violet eyes, small white butterfly-shaped hair ornaments, teal blue dangling earrings, petite and clearly short-statured, a small youthful frame with short limbs, noticeably shorter than an adult, slender childlike proportions.",
+      "guard": "no duplicate Encore, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Encore, no generic anime girl",
+      "hair_desc": "long wavy pink hair with side-tied sections and soft curls",
+      "design_language": "her canonical 安可 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "安可",
+      "work": "wuthering waves",
+      "body": "petite",
+      "bust": "small",
+      "arch": "cute",
+      "lora": "Krea2\\角色lora\\鸣潮\\安可.safetensors",
+      "lora_look": "long wavy pink hair with side-tied sections and soft curls, violet eyes, small white butterfly-shaped hair ornaments, teal blue dangling earrings",
+      "curated": true,
+      "auto_added": "unlike6",
+      "thumb": "encore_(wuthering_waves)"
+    },
+    "youhu_(wuthering_waves)": {
+      "name": "Youhu",
+      "feature_clause": "featuring Youhu as the only physical character",
+      "short": "Youhu",
+      "identity": "Preserve Youhu’s unmistakable canonical identity: short pale ice-blue hair in a soft bob with two low side tufts, blue eyes, a white hat with blue butterfly motifs, a small golden bell ornament, chibi-proportioned, petite and clearly short-statured, a small youthful frame with short limbs, noticeably shorter than an adult, slender childlike proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably recognizable as Youhu.",
+      "identity_plain": "Preserve Youhu’s unmistakable canonical identity: short pale ice-blue hair in a soft bob with two low side tufts, blue eyes, a white hat with blue butterfly motifs, a small golden bell ornament, chibi-proportioned, petite and clearly short-statured, a small youthful frame with short limbs, noticeably shorter than an adult, slender childlike proportions.",
+      "guard": "no duplicate Youhu, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Youhu, no generic anime girl",
+      "hair_desc": "short pale ice-blue hair in a soft bob with two low side tufts",
+      "design_language": "her canonical 釉瑚 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "釉瑚",
+      "work": "wuthering waves",
+      "body": "petite",
+      "bust": "small",
+      "arch": "cute",
+      "lora": "Krea2\\角色lora\\鸣潮\\釉瑚.safetensors",
+      "lora_look": "short pale ice-blue hair in a soft bob with two low side tufts, blue eyes, a white hat with blue butterfly motifs, a small golden bell ornament, chibi-proportioned",
+      "curated": true,
+      "auto_added": "unlike6",
+      "thumb": "youhu_(wuthering_waves)"
+    },
+    "shenhe_(genshin_impact)": {
+      "name": "Shenhe",
+      "feature_clause": "featuring Shenhe as the only physical character",
+      "short": "Shenhe",
+      "identity": "Preserve Shenhe’s unmistakable canonical identity: very long white and grey hair in a braided ponytail, grey-blue eyes, hair over one eye, an ornate hair ornament, average height with a slender youthful build and natural proportions. Keep her face, eyes and both hands immediately readable.",
+      "identity_plain": "Preserve Shenhe’s unmistakable canonical identity: very long white and grey hair in a braided ponytail, grey-blue eyes, hair over one eye, an ornate hair ornament, average height with a slender youthful build and natural proportions.",
+      "guard": "no duplicate Shenhe, no generic anime girl, no conflicting hair color",
+      "guard_plain": "no duplicate Shenhe, no generic anime girl",
+      "hair_desc": "very long white and grey hair",
+      "design_language": "her canonical 申鹤 design language",
+      "accent": "aqua",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "champagne-gold",
+      "minor": "coral",
+      "zh": "申鹤",
+      "work": "genshin impact",
+      "thumb": "shenhe_genshin_impact",
+      "body": "average",
+      "bust": "medium",
+      "arch": "elegant",
+      "lora": "Krea2\\角色lora\\原神\\Shenhe-Genshin-LoRA.safetensors",
+      "lora_look": "very long white and grey hair in a braided ponytail, grey-blue eyes, hair over one eye, an ornate hair ornament",
+      "curated": true,
+      "auto_added": "shenhe_lora_fix"
+    },
+    "remielle_dan": {
+      "name": "Remielle Dan",
+      "feature_clause": "featuring Remielle Dan as the only physical character",
+      "short": "Remielle",
+      "identity": "Preserve Remielle Dan’s unmistakable canonical identity: pink hair, short bob cut, swept bangs, pink gradient eyes, pointed elf ears, a blue headband with a layered ribbon bow, two silver four-pointed star hair ornaments, exactly one pair of large white feathered wings, both rooted high on her shoulder blades at her upper back, sweeping upward and outward like an angel's wings, the wingtips rising clearly above her head, the lower edge stopping at her waist, layered with long flight feathers; her dress is a plain short white halterneck skirt with no feather trim near the hips, and nothing feathery grows from her waist or hips, youthful anime facial structure, tall and slender with long limbs and a full feminine figure with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Remielle Dan’s unmistakable canonical identity: pink hair, short bob cut, swept bangs, pink gradient eyes, pointed elf ears, a blue headband with a layered ribbon bow, two silver four-pointed star hair ornaments, exactly one pair of large white feathered wings, both rooted high on her shoulder blades at her upper back, sweeping upward and outward like an angel's wings, the wingtips rising clearly above her head, the lower edge stopping at her waist, layered with long flight feathers; her dress is a plain short white halterneck skirt with no feather trim near the hips, and nothing feathery grows from her waist or hips, tall and slender with long limbs and a full feminine figure with natural proportions.",
+      "guard": "no duplicate Remielle, no generic anime girl, no long hair, no missing white wings, no small wings, no clipped wings, no wings growing from the waist, no low hip wings, no drooping wings, no wings hanging below the waist, no second pair of wings, no feather skirt, no feathers at the hips, no wrong hair color",
+      "guard_plain": "no duplicate Remielle, no generic anime girl, no long hair",
+      "hair_desc": "short pink bob cut",
+      "design_language": "her canonical Remielle Dan design language",
+      "accent": "pink",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "silver",
+      "stain": "pink",
+      "metal": "silver",
+      "minor": "purple",
+      "zh": "蕾米埃尔",
+      "work": "zenless zone zero",
+      "thumb": "remielle_dan",
+      "body": "tall",
+      "bust": "large",
+      "arch": "elegant",
+      "lora": "Krea2\\角色lora\\绝区零\\remielle_krea2_character_r32_clean.safetensors",
+      "curated": true
+    },
+    "deepseek_whale_girl": {
+      "name": "DeepSeek Whale Girl",
+      "feature_clause": "featuring DeepSeek Whale Girl as the only physical character",
+      "short": "DeepSeek",
+      "identity": "Preserve DeepSeek Whale Girl’s unmistakable canonical identity: deep blue hair in very long soft waves with a light-blue gradient, an ahoge, gentle blue eyes, whale-fin ears, blue hair bows, a long blue whale tail with a starry pattern, youthful anime facial structure, average build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve DeepSeek Whale Girl’s unmistakable canonical identity: deep blue hair in very long soft waves with a light-blue gradient, an ahoge, gentle blue eyes, whale-fin ears, blue hair bows, a long blue whale tail with a starry pattern, average build with natural proportions.",
+      "guard": "no duplicate DeepSeek, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate DeepSeek, no generic anime girl",
+      "hair_desc": "deep blue hair in very long soft waves with a light-blue gradient",
+      "design_language": "her canonical DeepSeek 小鲸鱼 design language",
+      "accent": "blue",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "cobalt",
+      "stain": "aqua",
+      "metal": "silver",
+      "minor": "lavender",
+      "zh": "DeepSeek 小鲸鱼",
+      "work": "hermitst original",
+      "thumb": "deepseek_whale_girl",
+      "body": "average",
+      "bust": "medium",
+      "arch": "cute",
+      "lora": "Krea2\\角色lora\\AI娘\\HermitST_AIGirls_SixCast_Krea2_v1.0.safetensors",
+      "curated": true
+    },
+    "claude_girl": {
+      "name": "Claude Girl",
+      "feature_clause": "featuring Claude Girl as the only physical character",
+      "short": "Claude",
+      "identity": "Preserve Claude Girl’s unmistakable canonical identity: long wavy orange hair, warm orange eyes, a hair flower and a black bow, a soft white capelet over her shoulders, a white corseted long dress with frilled hems and puffy sleeves, youthful anime facial structure, tall build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Claude Girl’s unmistakable canonical identity: long wavy orange hair, warm orange eyes, a hair flower and a black bow, a soft white capelet over her shoulders, a white corseted long dress with frilled hems and puffy sleeves, tall build with natural proportions.",
+      "guard": "no duplicate Claude, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Claude, no generic anime girl",
+      "hair_desc": "long wavy orange hair",
+      "design_language": "her canonical 克劳德小姐 design language",
+      "accent": "orange",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "ivory",
+      "stain": "amber",
+      "metal": "gold",
+      "minor": "black",
+      "zh": "克劳德小姐",
+      "work": "hermitst original",
+      "thumb": "claude_girl",
+      "body": "tall",
+      "bust": "medium",
+      "arch": "elegant",
+      "lora": "Krea2\\角色lora\\AI娘\\HermitST_AIGirls_SixCast_Krea2_v1.0.safetensors",
+      "curated": true
+    },
+    "chatgpt_girl": {
+      "name": "ChatGPT Girl",
+      "feature_clause": "featuring ChatGPT Girl as the only physical character",
+      "short": "ChatGPT",
+      "identity": "Preserve ChatGPT Girl’s unmistakable canonical identity: very long wavy white hair with an ahoge, violet eyes, curved white dragon horns, pointed ears, a pair of small bat wings, a white sleeveless high-collar dress with detached sleeves and a scaled dragon tail, youthful anime facial structure, tall build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve ChatGPT Girl’s unmistakable canonical identity: very long wavy white hair with an ahoge, violet eyes, curved white dragon horns, pointed ears, a pair of small bat wings, a white sleeveless high-collar dress with detached sleeves and a scaled dragon tail, tall build with natural proportions.",
+      "guard": "no duplicate ChatGPT, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate ChatGPT, no generic anime girl",
+      "hair_desc": "very long wavy white hair with an ahoge",
+      "design_language": "her canonical ChatGPT 白龙娘 design language",
+      "accent": "white",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "white",
+      "stain": "violet",
+      "metal": "silver",
+      "minor": "teal",
+      "zh": "ChatGPT 白龙娘",
+      "work": "hermitst original",
+      "thumb": "chatgpt_girl",
+      "body": "tall",
+      "bust": "large",
+      "arch": "mystic",
+      "lora": "Krea2\\角色lora\\AI娘\\HermitST_AIGirls_SixCast_Krea2_v1.0.safetensors",
+      "curated": true
+    },
+    "grok_girl": {
+      "name": "Grok Girl",
+      "feature_clause": "featuring Grok Girl as the only physical character",
+      "short": "Grok",
+      "identity": "Preserve Grok Girl’s unmistakable canonical identity: very long voluminous curled blond twintails, sharp blue eyes, pointed ears, black hair bows, tiny bat-wing hair ornaments, a black-and-gold crescent crown, a black gothic off-shoulder dress with gold embroidery, a burgundy-lined high collar and long flared bell sleeves, youthful anime facial structure, average build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Grok Girl’s unmistakable canonical identity: very long voluminous curled blond twintails, sharp blue eyes, pointed ears, black hair bows, tiny bat-wing hair ornaments, a black-and-gold crescent crown, a black gothic off-shoulder dress with gold embroidery, a burgundy-lined high collar and long flared bell sleeves, average build with natural proportions.",
+      "guard": "no duplicate Grok, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Grok, no generic anime girl",
+      "hair_desc": "very long voluminous curled blond twintails",
+      "design_language": "her canonical Grok 娘 design language",
+      "accent": "gold",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "black",
+      "stain": "burgundy",
+      "metal": "gold",
+      "minor": "white",
+      "zh": "Grok 娘",
+      "work": "hermitst original",
+      "thumb": "grok_girl",
+      "body": "average",
+      "bust": "large",
+      "arch": "cool",
+      "lora": "Krea2\\角色lora\\AI娘\\HermitST_AIGirls_SixCast_Krea2_v1.0.safetensors",
+      "curated": true
+    },
+    "gemini_cat_girl": {
+      "name": "Gemini Cat Girl",
+      "feature_clause": "featuring Gemini Cat Girl as the only physical character",
+      "short": "Gemini",
+      "identity": "Preserve Gemini Cat Girl’s unmistakable canonical identity: blue-to-purple gradient hair in very long waves with twin buns and an ahoge, cat ears, heterochromatic pink and gold eyes, a four-pointed star ornament, a navy and purple layered outfit with a high collar, wide detached sleeves, gold trim and a bared midriff, youthful anime facial structure, petite build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Gemini Cat Girl’s unmistakable canonical identity: blue-to-purple gradient hair in very long waves with twin buns and an ahoge, cat ears, heterochromatic pink and gold eyes, a four-pointed star ornament, a navy and purple layered outfit with a high collar, wide detached sleeves, gold trim and a bared midriff, petite build with natural proportions.",
+      "guard": "no duplicate Gemini, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Gemini, no generic anime girl",
+      "hair_desc": "blue-to-purple gradient hair in very long waves with twin buns and an ahoge",
+      "design_language": "her canonical Gemini 猫娘 design language",
+      "accent": "purple",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "navy",
+      "stain": "pink",
+      "metal": "gold",
+      "minor": "blue",
+      "zh": "Gemini 猫娘",
+      "work": "hermitst original",
+      "thumb": "gemini_cat_girl",
+      "body": "petite",
+      "bust": "small",
+      "arch": "cute",
+      "lora": "Krea2\\角色lora\\AI娘\\HermitST_AIGirls_SixCast_Krea2_v1.0.safetensors",
+      "curated": true
+    },
+    "qwen_girl": {
+      "name": "Qwen Girl",
+      "feature_clause": "featuring Qwen Girl as the only physical character",
+      "short": "Qwen",
+      "identity": "Preserve Qwen Girl’s unmistakable canonical identity: very long wavy blue hair with a side braid, violet eyes, a beret, pearl earrings and a small brooch, a white sleeveless chinese-style long dress with wide sleeves, a blue sash, gold trim and tassels, white gloves and blue mary janes, youthful anime facial structure, tall build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Qwen Girl’s unmistakable canonical identity: very long wavy blue hair with a side braid, violet eyes, a beret, pearl earrings and a small brooch, a white sleeveless chinese-style long dress with wide sleeves, a blue sash, gold trim and tassels, white gloves and blue mary janes, tall build with natural proportions.",
+      "guard": "no duplicate Qwen, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Qwen, no generic anime girl",
+      "hair_desc": "very long wavy blue hair with a side braid",
+      "design_language": "her canonical 千问大小姐 design language",
+      "accent": "blue",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "white",
+      "stain": "azure",
+      "metal": "gold",
+      "minor": "navy",
+      "zh": "千问大小姐",
+      "work": "hermitst original",
+      "thumb": "qwen_girl",
+      "body": "tall",
+      "bust": "medium",
+      "arch": "elegant",
+      "lora": "Krea2\\角色lora\\AI娘\\HermitST_AIGirls_SixCast_Krea2_v1.0.safetensors",
+      "curated": true
+    },
+    "ye_shunguang": {
+      "name": "Ye Shunguang",
+      "feature_clause": "featuring Ye Shunguang as the only physical character",
+      "short": "Xiaoguang",
+      "identity": "Preserve Ye Shunguang’s unmistakable canonical identity: long brown hair with lighter streaks, brown fox ears, brown fox tail, red eyes, a red band tattoo on her left thigh, a white china dress with a white hairband, detached sleeves and red hair ribbons, youthful anime facial structure, average build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Ye Shunguang’s unmistakable canonical identity: long brown hair with lighter streaks, brown fox ears, brown fox tail, red eyes, a red band tattoo on her left thigh, a white china dress with a white hairband, detached sleeves and red hair ribbons, average build with natural proportions.",
+      "guard": "no duplicate Xiaoguang, no generic anime girl, no albino state, no grey hair, no wrong hair color",
+      "guard_plain": "no duplicate Xiaoguang, no generic anime girl",
+      "hair_desc": "long brown hair with lighter streaks",
+      "design_language": "her canonical 小光 design language",
+      "accent": "brown",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "white",
+      "stain": "red",
+      "metal": "gold",
+      "minor": "brown",
+      "zh": "小光",
+      "work": "zenless zone zero",
+      "thumb": "ye_shunguang",
+      "body": "average",
+      "bust": "medium",
+      "arch": "cute",
+      "lora": "Krea2\\角色lora\\绝区零\\Ye_Shunguang_krea2_fp8_tanger.safetensors",
+      "curated": true
+    },
+    "ye_shunguang_(enlightened_state)": {
+      "name": "Ye Shunguang Enlightened",
+      "feature_clause": "featuring Ye Shunguang Enlightened as the only physical character",
+      "short": "Yeshunguang",
+      "identity": "Preserve Ye Shunguang Enlightened’s unmistakable canonical identity: long pale grey-white hair, grey fox ears, a white fox tail, red eyes, extensive red tattoos across her left leg, a white china dress with a white hairband, detached sleeves and red hair ribbons, youthful anime facial structure, tall build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Ye Shunguang Enlightened’s unmistakable canonical identity: long pale grey-white hair, grey fox ears, a white fox tail, red eyes, extensive red tattoos across her left leg, a white china dress with a white hairband, detached sleeves and red hair ribbons, tall build with natural proportions.",
+      "guard": "no duplicate Yeshunguang, no generic anime girl, no brown hair, no brown ears, no horn, no forehead horn, no wrong hair color",
+      "guard_plain": "no duplicate Yeshunguang, no generic anime girl",
+      "hair_desc": "long pale grey-white hair",
+      "design_language": "her canonical 叶瞬光 design language",
+      "accent": "white",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "white",
+      "stain": "crimson",
+      "metal": "gold",
+      "minor": "grey",
+      "zh": "叶瞬光",
+      "work": "zenless zone zero",
+      "thumb": "ye_shunguang_(enlightened_state)",
+      "body": "tall",
+      "bust": "large",
+      "arch": "mystic",
+      "lora": "Krea2\\角色lora\\绝区零\\Ye_Shunguang_krea2_fp8_tanger.safetensors",
+      "curated": true
+    },
+    "yixuan_(zenless_zone_zero)": {
+      "name": "Yixuan",
+      "short": "Yixuan",
+      "feature_clause": "featuring Yixuan as the only physical character",
+      "zh": "仪玄",
+      "identity": "Preserve Yixuan’s unmistakable canonical identity: long flowing white hair with sidelocks and an ahoge, amber-gold eyes, a small hairclip, mature feminine build, tall and slender with long limbs and a full feminine figure with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Yixuan’s unmistakable canonical identity: long flowing white hair with sidelocks and an ahoge, amber-gold eyes, a small hairclip, mature feminine build, tall and slender with long limbs and a full feminine figure with natural proportions.",
+      "guard": "no duplicate Yixuan, no generic anime girl, no other summit girls, no brown hair, no wrong hair color",
+      "guard_plain": "no duplicate Yixuan, no generic anime girl, no other summit girls",
+      "hair_desc": "long flowing white hair",
+      "design_language": "her canonical 仪玄 design language",
+      "accent": "yellow",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "yellow",
+      "stain": "black",
+      "metal": "gold",
+      "minor": "white",
+      "work": "zenless zone zero",
+      "thumb": "yixuan_(zenless_zone_zero)",
+      "body": "tall",
+      "bust": "large",
+      "arch": "mystic",
+      "lora": "Krea2\\角色lora\\绝区零\\Yunkui_Summit_all_in_one_12138.safetensors",
+      "curated": true
+    },
+    "soldier_11_(zenless_zone_zero)": {
+      "name": "Soldier 11",
+      "feature_clause": "featuring Soldier 11 as the only physical character",
+      "short": "Soldier11",
+      "identity": "Preserve Soldier 11’s unmistakable canonical identity: a white-haired girl with her hair tied in a high ponytail by a red band, her eyes hidden behind sleek orange-tinted goggles, a tactical black-and-yellow sleeveless top with a high collar, a utility belt with a rectangular buckle and yellow pouches, silver armored gauntlets over her forearms ending in black gloves, dark fitted pants with orange armored shin guards, youthful anime facial structure, average build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Soldier 11’s unmistakable canonical identity: a white-haired girl with her hair tied in a high ponytail by a red band, her eyes hidden behind sleek orange-tinted goggles, a tactical black-and-yellow sleeveless top with a high collar, a utility belt with a rectangular buckle and yellow pouches, silver armored gauntlets over her forearms ending in black gloves, dark fitted pants with orange armored shin guards, average build with natural proportions.",
+      "guard": "no duplicate Soldier11, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Soldier11, no generic anime girl",
+      "hair_desc": "white hair in a high ponytail",
+      "design_language": "her canonical 11号 design language",
+      "accent": "yellow",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "black",
+      "stain": "orange",
+      "metal": "silver",
+      "minor": "red",
+      "zh": "11号",
+      "work": "zenless zone zero",
+      "thumb": "soldier_11_(zenless_zone_zero)",
+      "body": "average",
+      "bust": "medium",
+      "arch": "cool",
+      "lora": "Krea2\\角色lora\\绝区零\\Obol_Squad_all_in_one_krea2_12138.safetensors",
+      "curated": true
+    },
+    "orphie_magnusson": {
+      "name": "Orphie Magnusson",
+      "feature_clause": "featuring Orphie Magnusson as the only physical character",
+      "short": "Orphie",
+      "identity": "Preserve Orphie Magnusson’s unmistakable canonical identity: vibrant orange hair with bangs and long twin tails, pointed elf-like ears, large expressive yellow-green eyes with orange pupils, a dark cap, bulky black mechanical headset devices over her ears with silver and yellow accents, a sleek black tactical jacket with a prominent silver front zipper and a large metal ring at the collar, youthful anime facial structure, average build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Orphie Magnusson’s unmistakable canonical identity: vibrant orange hair with bangs and long twin tails, pointed elf-like ears, large expressive yellow-green eyes with orange pupils, a dark cap, bulky black mechanical headset devices over her ears with silver and yellow accents, a sleek black tactical jacket with a prominent silver front zipper and a large metal ring at the collar, average build with natural proportions.",
+      "guard": "no duplicate Orphie, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Orphie, no generic anime girl",
+      "hair_desc": "orange hair in long twin tails",
+      "design_language": "her canonical 奥菲斯 design language",
+      "accent": "orange",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "black",
+      "stain": "orange",
+      "metal": "silver",
+      "minor": "yellow",
+      "zh": "奥菲斯",
+      "work": "zenless zone zero",
+      "thumb": "orphie_magnusson",
+      "body": "average",
+      "bust": "medium",
+      "arch": "cool",
+      "lora": "Krea2\\角色lora\\绝区零\\Obol_Squad_all_in_one_krea2_12138.safetensors",
+      "curated": true
+    },
+    "ju_fufu": {
+      "name": "Ju Fufu",
+      "feature_clause": "featuring Ju Fufu as the only physical character",
+      "short": "Fufu",
+      "identity": "Preserve Ju Fufu’s unmistakable canonical identity: long blonde hair, bright green eyes, two small rounded tiger ears covered entirely in pale golden fur with a soft pink inner ear, no dark colouring anywhere on the ears, standing upright above her hair at the crown of her head, a large fluffy tail with white tips curving behind her, a grey button-up shirt, dark shorts with decorative patches, white socks, blue sneakers with yellow laces, a rectangular tag hanging from her neck, youthful anime facial structure, petite build with natural proportions. Keep her face, her tiger ears, and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Ju Fufu’s unmistakable canonical identity: long blonde hair, bright green eyes, two small rounded tiger ears covered entirely in pale golden fur with a soft pink inner ear, no dark colouring anywhere on the ears, standing upright above her hair at the crown of her head, a large fluffy tail with white tips curving behind her, a grey button-up shirt, dark shorts with decorative patches, white socks, blue sneakers with yellow laces, a rectangular tag hanging from her neck, petite build with natural proportions.",
+      "guard": "no duplicate Fufu, no generic anime girl, no wrong hair color, no missing tiger ears, no plain human head without ears, no panda ears, no black ears, no bear ears",
+      "guard_plain": "no duplicate Fufu, no generic anime girl, no missing tiger ears, no striped ears",
+      "hair_desc": "long blonde hair",
+      "design_language": "her canonical 橘福福 design language",
+      "accent": "green",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "grey",
+      "stain": "yellow",
+      "metal": "silver",
+      "minor": "navy",
+      "zh": "橘福福",
+      "work": "zenless zone zero",
+      "thumb": "ju_fufu",
+      "body": "petite",
+      "bust": "small",
+      "arch": "cute",
+      "lora": "Krea2\\角色lora\\绝区零\\Yunkui_Summit_all_in_one_12138.safetensors",
+      "curated": true
+    },
+    "hoshimi_miyabi": {
+      "name": "Hoshimi Miyabi",
+      "feature_clause": "featuring Hoshimi Miyabi as the only physical character",
+      "short": "Miyabi",
+      "identity": "Preserve Hoshimi Miyabi’s unmistakable canonical identity: long flowing black hair with pointed fox ears, vivid red eyes, a sleek teal-coloured jacket with white diamond patterns on the sleeves and yellow trim along the collar, layered over a dark outfit, a glove on her left hand with her right hand bare, youthful anime facial structure, tall build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Hoshimi Miyabi’s unmistakable canonical identity: long flowing black hair with pointed fox ears, vivid red eyes, a sleek teal-coloured jacket with white diamond patterns on the sleeves and yellow trim along the collar, layered over a dark outfit, a glove on her left hand with her right hand bare, tall build with natural proportions.",
+      "guard": "no duplicate Miyabi, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Miyabi, no generic anime girl",
+      "hair_desc": "long black hair",
+      "design_language": "her canonical 星见雅 design language",
+      "accent": "teal",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "black",
+      "stain": "crimson",
+      "metal": "silver",
+      "minor": "white",
+      "zh": "星见雅",
+      "work": "zenless zone zero",
+      "thumb": "hoshimi_miyabi",
+      "body": "tall",
+      "bust": "medium",
+      "arch": "cool",
+      "lora": "Krea2\\角色lora\\绝区零\\月城柳.safetensors",
+      "curated": true
+    },
+    "seed_(zenless_zone_zero)": {
+      "name": "Seed",
+      "feature_clause": "featuring Seed as the only physical character",
+      "short": "Seed",
+      "identity": "Preserve Seed’s unmistakable canonical identity: soft blue hair in a side braid with a small flower and a delicate blossom near her forehead, a futuristic white halter-style top with black cups, orange cord details and a metallic choker, detached white arm sleeves with a buckled strap on the upper arm, a short white skirt with black panels and orange trim, a thigh garter and white legwear, youthful anime facial structure, average build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Seed’s unmistakable canonical identity: soft blue hair in a side braid with a small flower and a delicate blossom near her forehead, a futuristic white halter-style top with black cups, orange cord details and a metallic choker, detached white arm sleeves with a buckled strap on the upper arm, a short white skirt with black panels and orange trim, a thigh garter and white legwear, average build with natural proportions.",
+      "guard": "no duplicate Seed, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Seed, no generic anime girl",
+      "hair_desc": "blue hair in a side braid",
+      "design_language": "her canonical 席德 design language",
+      "accent": "blue",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "white",
+      "stain": "orange",
+      "metal": "silver",
+      "minor": "black",
+      "zh": "席德",
+      "work": "zenless zone zero",
+      "thumb": "seed_(zenless_zone_zero)",
+      "body": "average",
+      "bust": "medium",
+      "arch": "cute",
+      "lora": "Krea2\\角色lora\\绝区零\\Obol_Squad_all_in_one_krea2_12138.safetensors",
+      "curated": true
+    },
+    "isolde_(zenless_zone_zero)": {
+      "name": "Isolde",
+      "feature_clause": "featuring Isolde as the only physical character",
+      "short": "Isolde",
+      "identity": "Preserve Isolde’s unmistakable canonical identity: soft wavy light-green hair falling to her shoulders with a dark leaf-shaped ornament pinning the hair on one side, clear blue eyes, small beauty marks beneath one eye and near her mouth, a fitted charcoal-black military-style blouse with a high collar and a row of pale buttons, a thin gold chain with a round engraved pendant and a white rose corsage pinned to her breast, youthful anime facial structure, tall build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Isolde’s unmistakable canonical identity: soft wavy light-green hair falling to her shoulders with a dark leaf-shaped ornament pinning the hair on one side, clear blue eyes, small beauty marks beneath one eye and near her mouth, a fitted charcoal-black military-style blouse with a high collar and a row of pale buttons, a thin gold chain with a round engraved pendant and a white rose corsage pinned to her breast, tall build with natural proportions.",
+      "guard": "no duplicate Isolde, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Isolde, no generic anime girl",
+      "hair_desc": "light-green wavy hair",
+      "design_language": "her canonical 伊索尔德 design language",
+      "accent": "green",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "charcoal",
+      "stain": "white",
+      "metal": "gold",
+      "minor": "black",
+      "zh": "伊索尔德",
+      "work": "zenless zone zero",
+      "thumb": "isolde_(zenless_zone_zero)",
+      "body": "tall",
+      "bust": "medium",
+      "arch": "elegant",
+      "lora": "Krea2\\角色lora\\绝区零\\Obol_Squad_all_in_one_krea2_12138.safetensors",
+      "curated": true
+    },
+    "astra_yao": {
+      "name": "Astra Yao",
+      "feature_clause": "featuring Astra Yao as the only physical character",
+      "short": "Astra",
+      "identity": "Preserve Astra Yao’s unmistakable canonical identity: long sleek black hair cascading down her back with a silver patterned headband, striking pink eyes, a form-fitting light-silver corset-style dress with golden accents and ornate star-shaped motifs, a flowing red coat with ruffled sleeves draped over one shoulder, youthful anime facial structure, tall build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Astra Yao’s unmistakable canonical identity: long sleek black hair cascading down her back with a silver patterned headband, striking pink eyes, a form-fitting light-silver corset-style dress with golden accents and ornate star-shaped motifs, a flowing red coat with ruffled sleeves draped over one shoulder, tall build with natural proportions.",
+      "guard": "no duplicate Astra, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Astra, no generic anime girl",
+      "hair_desc": "long black hair",
+      "design_language": "her canonical 耀嘉音 design language",
+      "accent": "silver",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "silver",
+      "stain": "red",
+      "metal": "gold",
+      "minor": "pink",
+      "zh": "耀嘉音",
+      "work": "zenless zone zero",
+      "thumb": "astra_yao",
+      "body": "tall",
+      "bust": "large",
+      "arch": "elegant",
+      "lora": "Krea2\\角色lora\\绝区零\\evelyn_chevalier_astra_yao_12138.safetensors",
+      "curated": true
+    },
+    "hoshimi_miyabi_(dignified_blossom)": {
+      "name": "Hoshimi Miyabi",
+      "feature_clause": "featuring Hoshimi Miyabi as the only physical character",
+      "short": "Miyabi",
+      "identity": "Preserve Hoshimi Miyabi’s unmistakable canonical identity: long black hair cascading down her back with a pair of striking pointed fox ears, vivid crimson eyes, a primarily white dress decorated with intricate golden embroidery and soft beige floral patterns, gold trim outlining the edges, a flowing black cape draped over her shoulders with gold accents, youthful anime facial structure, tall build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Hoshimi Miyabi’s unmistakable canonical identity: long black hair cascading down her back with a pair of striking pointed fox ears, vivid crimson eyes, a primarily white dress decorated with intricate golden embroidery and soft beige floral patterns, gold trim outlining the edges, a flowing black cape draped over her shoulders with gold accents, tall build with natural proportions.",
+      "guard": "no duplicate Miyabi, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Miyabi, no generic anime girl",
+      "hair_desc": "long black hair cascading down her back with a pair of striking pointed fox ears",
+      "design_language": "her canonical 星见雅 design language",
+      "accent": "gold",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "white",
+      "stain": "black",
+      "metal": "gold",
+      "minor": "beige",
+      "zh": "星见雅·银庭花信",
+      "work": "zenless zone zero",
+      "thumb": "hoshimi_miyabi_(dignified_blossom)",
+      "body": "tall",
+      "bust": "medium",
+      "arch": "elegant",
+      "lora": "Krea2\\角色lora\\绝区零\\月城柳.safetensors",
+      "curated": true
+    },
+    "nangong_yu": {
+      "name": "Nangong Yu",
+      "short": "Nangong",
+      "feature_clause": "featuring Nangong Yu as the only physical character",
+      "identity": "Preserve Nangong Yu’s unmistakable canonical identity: long black hair with pink curls, a pair of eye-catching pink bow hair accessories with small white flowers dotted among her hair, bright orange-red eyes, youthful anime facial structure, tall build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Nangong Yu’s unmistakable canonical identity: long black hair with pink curls, a pair of eye-catching pink bow hair accessories with small white flowers dotted among her hair, bright orange-red eyes, tall build with natural proportions.",
+      "guard": "no duplicate Nangong, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Nangong, no generic anime girl",
+      "hair_desc": "long black hair with pink curls",
+      "design_language": "her canonical 南宫羽 design language",
+      "accent": "pink",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "black",
+      "stain": "pink",
+      "metal": "silver",
+      "minor": "white",
+      "zh": "南宫羽",
+      "work": "zenless zone zero",
+      "thumb": "nangong_yu",
+      "body": "tall",
+      "bust": "medium",
+      "arch": "elegant",
+      "lora": "Krea2\\角色lora\\绝区零\\爱芮.safetensors",
+      "curated": true
+    },
+    "koleda_belobog": {
+      "name": "Koleda Belobog",
+      "feature_clause": "featuring Koleda Belobog as the only physical character",
+      "short": "Koleda",
+      "identity": "Preserve Koleda Belobog’s unmistakable canonical identity: orange hair in twin tails with a red hard hat, blue eyes, a red-and-black work outfit with heavy boots and leather straps, youthful anime facial structure, petite build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Koleda Belobog’s unmistakable canonical identity: orange hair in twin tails with a red hard hat, blue eyes, a red-and-black work outfit with heavy boots and leather straps, petite build with natural proportions.",
+      "guard": "no duplicate Koleda, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Koleda, no generic anime girl",
+      "hair_desc": "orange hair in twin tails",
+      "design_language": "her canonical 珂蕾妲·贝洛伯格 design language",
+      "accent": "orange",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "red",
+      "stain": "black",
+      "metal": "steel",
+      "minor": "yellow",
+      "zh": "珂蕾妲·贝洛伯格",
+      "work": "zenless zone zero",
+      "thumb": "koleda_belobog",
+      "body": "petite",
+      "bust": "small",
+      "arch": "cool",
+      "lora": "Krea2\\角色lora\\绝区零\\Koleda Belobog (Zenless Zone Zero) Krea2 v1.safetensors",
+      "curated": true
+    },
+    "jane_doe_(zenless_zone_zero)": {
+      "name": "Jane Doe",
+      "feature_clause": "featuring Jane Doe as the only physical character",
+      "short": "Jane",
+      "identity": "Preserve Jane Doe’s unmistakable canonical identity: grey-teal hair, a cropped grey-teal bomber jacket with a white fur collar and a ROVER strap, a black top with a red necktie, black high-waisted shorts, torn black pantyhose with garter straps and black fingerless gloves, youthful anime facial structure, tall build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Jane Doe’s unmistakable canonical identity: grey-teal hair, a cropped grey-teal bomber jacket with a white fur collar and a ROVER strap, a black top with a red necktie, black high-waisted shorts, torn black pantyhose with garter straps and black fingerless gloves, tall build with natural proportions.",
+      "guard": "no duplicate Jane, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Jane, no generic anime girl",
+      "hair_desc": "grey-teal hair",
+      "design_language": "her canonical 简 design language",
+      "accent": "teal",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "grey",
+      "stain": "red",
+      "metal": "silver",
+      "minor": "black",
+      "zh": "简",
+      "work": "zenless zone zero",
+      "thumb": "jane_doe_(zenless_zone_zero)",
+      "body": "tall",
+      "bust": "large",
+      "arch": "cool",
+      "lora": "Krea2\\角色lora\\绝区零\\janeDoeZenlessZoneZero_v1.safetensors",
+      "curated": true
+    },
+    "velina_airgid": {
+      "name": "Velina Airgid",
+      "feature_clause": "featuring Velina Airgid as the only physical character",
+      "short": "Velina",
+      "identity": "Preserve Velina Airgid’s unmistakable canonical identity: long white hair with parted bangs and sidelocks, purple eyes, pointed ears, a mole under her mouth, a blue off-shoulder dress with a chest cutout, white ruffles, a silver shoulder chain, detached blue sleeves, white gloves and a black waist corset, youthful anime facial structure, tall build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Velina Airgid’s unmistakable canonical identity: long white hair with parted bangs and sidelocks, purple eyes, pointed ears, a mole under her mouth, a blue off-shoulder dress with a chest cutout, white ruffles, a silver shoulder chain, detached blue sleeves, white gloves and a black waist corset, tall build with natural proportions.",
+      "guard": "no duplicate Velina, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Velina, no generic anime girl",
+      "hair_desc": "long white hair",
+      "design_language": "her canonical 维琳娜 design language",
+      "accent": "blue",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "blue",
+      "stain": "white",
+      "metal": "silver",
+      "minor": "navy",
+      "zh": "维琳娜",
+      "work": "zenless zone zero",
+      "thumb": "velina_airgid",
+      "body": "tall",
+      "bust": "large",
+      "arch": "elegant",
+      "lora": "Krea2\\角色lora\\绝区零\\velina_airgid_krea2_raw.safetensors",
+      "curated": true
+    },
+    "vivian_banshee": {
+      "name": "Vivian Banshee",
+      "feature_clause": "featuring Vivian Banshee as the only physical character",
+      "short": "Vivian",
+      "identity": "Preserve Vivian Banshee’s unmistakable canonical identity: long flowing lavender hair with delicate braids and a large black bow at the crown of her head, red eyes, pointed elfin ears, a white blouse with puffed sleeves and black buttons under a gothic Victorian violet gown, youthful anime facial structure, tall build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Vivian Banshee’s unmistakable canonical identity: long flowing lavender hair with delicate braids and a large black bow at the crown of her head, red eyes, pointed elfin ears, a white blouse with puffed sleeves and black buttons under a gothic Victorian violet gown, tall build with natural proportions.",
+      "guard": "no duplicate Vivian, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Vivian, no generic anime girl",
+      "hair_desc": "long lavender hair",
+      "design_language": "her canonical 薇薇安·班希 design language",
+      "accent": "lavender",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "violet",
+      "stain": "white",
+      "metal": "silver",
+      "minor": "black",
+      "zh": "薇薇安·班希",
+      "work": "zenless zone zero",
+      "thumb": "vivian_banshee",
+      "body": "tall",
+      "bust": "large",
+      "arch": "mystic",
+      "lora": "Krea2\\角色lora\\绝区零\\vivian_banshee_and_belle_12138.safetensors",
+      "curated": true
+    },
+    "norma_hollowell": {
+      "name": "Norma Hollowell",
+      "feature_clause": "featuring Norma Hollowell as the only physical character",
+      "short": "Norma",
+      "identity": "Preserve Norma Hollowell’s unmistakable canonical identity: long flowing golden hair with a portion braided and draped over one shoulder, soft purple eyes, an elaborate high-tech mechanical hat, a deep blue and metallic silver futuristic outfit, youthful anime facial structure, tall build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Norma Hollowell’s unmistakable canonical identity: long flowing golden hair with a portion braided and draped over one shoulder, soft purple eyes, an elaborate high-tech mechanical hat, a deep blue and metallic silver futuristic outfit, tall build with natural proportions.",
+      "guard": "no duplicate Norma, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Norma, no generic anime girl",
+      "hair_desc": "long golden hair",
+      "design_language": "her canonical 诺姆 design language",
+      "accent": "gold",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "navy",
+      "stain": "silver",
+      "metal": "silver",
+      "minor": "blue",
+      "zh": "诺姆",
+      "work": "zenless zone zero",
+      "thumb": "norma_hollowell",
+      "body": "tall",
+      "bust": "medium",
+      "arch": "elegant",
+      "lora": "Krea2\\角色lora\\绝区零\\Norma_Hollowell_and_belle.safetensors",
+      "curated": true
+    },
+    "trigger_(zenless_zone_zero)": {
+      "name": "Trigger",
+      "short": "Trigger",
+      "feature_clause": "featuring Trigger as the only physical character",
+      "identity": "Preserve Trigger’s unmistakable canonical identity: blonde hair, a black visor that completely covers her eyes, a black-and-yellow tactical outfit with a cropped jacket, red triangular accents, a bare midriff and a utility harness with cylindrical gear pouches, youthful anime facial structure, tall build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Trigger’s unmistakable canonical identity: blonde hair, a black visor that completely covers her eyes, a black-and-yellow tactical outfit with a cropped jacket, red triangular accents, a bare midriff and a utility harness with cylindrical gear pouches, tall build with natural proportions.",
+      "guard": "no duplicate Trigger, no generic anime girl, no visible eyes, no wrong hair color",
+      "guard_plain": "no duplicate Trigger, no generic anime girl",
+      "hair_desc": "blonde hair",
+      "design_language": "her canonical 扳机 design language",
+      "accent": "yellow",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "black",
+      "stain": "amber",
+      "metal": "gunmetal",
+      "minor": "red",
+      "zh": "扳机",
+      "work": "zenless zone zero",
+      "thumb": "trigger_(zenless_zone_zero)",
+      "body": "tall",
+      "bust": "large",
+      "arch": "cool",
+      "lora": "Krea2\\角色lora\\绝区零\\Obol_Squad_all_in_one_krea2_12138.safetensors",
+      "curated": true
+    },
+    "anby_demara_(silver_soldier)": {
+      "name": "Anby Demara",
+      "short": "Anby",
+      "feature_clause": "featuring Anby Demara as the only physical character",
+      "identity": "Preserve Anby Demara’s unmistakable canonical identity: short silver-grey hair framed by cat-ear-like headphones, orange-gold eyes, a green-and-black tactical jacket with mechanical shoulder armour and orange accents, a black skirt with a silver bullet belt, black thighhighs, youthful anime facial structure, average build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Anby Demara’s unmistakable canonical identity: short silver-grey hair framed by cat-ear-like headphones, orange-gold eyes, a green-and-black tactical jacket with mechanical shoulder armour and orange accents, a black skirt with a silver bullet belt, black thighhighs, average build with natural proportions.",
+      "guard": "no duplicate Anby, no generic anime girl, no black hair, no wrong hair color",
+      "guard_plain": "no duplicate Anby, no generic anime girl, no black hair",
+      "hair_desc": "short silver-grey hair",
+      "design_language": "her canonical 安比 design language",
+      "accent": "orange",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "green",
+      "stain": "orange",
+      "metal": "steel",
+      "minor": "black",
+      "zh": "安比·德玛拉",
+      "work": "zenless zone zero",
+      "thumb": "anby_demara_(silver_soldier)",
+      "body": "average",
+      "bust": "medium",
+      "arch": "cool",
+      "lora": "Krea2\\角色lora\\绝区零\\Anby Demara (Zenless Zone Zero) Krea2 v1.safetensors",
+      "curated": true
+    },
+    "evelyn_chevalier": {
+      "name": "Evelyn Chevalier",
+      "short": "Evelyn",
+      "feature_clause": "featuring Evelyn Chevalier as the only physical character",
+      "identity": "Preserve Evelyn Chevalier’s unmistakable canonical identity: shoulder-length blonde hair with soft bangs, purple eyes, a crisp white high-collared blouse with a golden necktie, black X-shaped chest straps, a sleek black cape with red lining over her shoulders, and form-fitting high-waisted black leather trousers, youthful anime facial structure, tall build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Evelyn Chevalier’s unmistakable canonical identity: shoulder-length blonde hair with soft bangs, purple eyes, a crisp white high-collared blouse with a golden necktie, black X-shaped chest straps, a sleek black cape with red lining over her shoulders, and form-fitting high-waisted black leather trousers, tall build with natural proportions.",
+      "guard": "no duplicate Evelyn, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Evelyn, no generic anime girl",
+      "hair_desc": "blonde hair",
+      "design_language": "her canonical 伊芙琳 design language",
+      "accent": "gold",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "white",
+      "stain": "black",
+      "metal": "gold",
+      "minor": "purple",
+      "zh": "伊芙琳",
+      "work": "zenless zone zero",
+      "thumb": "evelyn_chevalier",
+      "body": "tall",
+      "bust": "large",
+      "arch": "elegant",
+      "lora": "Krea2\\角色lora\\绝区零\\evelyn_chevalier_astra_yao_12138.safetensors",
+      "curated": true
+    },
+    "ellen_joe": {
+      "name": "Ellen Joe",
+      "short": "Ellen",
+      "feature_clause": "featuring Ellen Joe as the only physical character",
+      "identity": "Preserve Ellen Joe’s unmistakable canonical identity: short black hair with red streaks, red eyes, sharp shark-like teeth, a large shark tail with a fin, and a black-and-white maid outfit with an apron, youthful anime facial structure, average build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Ellen Joe’s unmistakable canonical identity: short black hair with red streaks, red eyes, sharp shark-like teeth, a large shark tail with a fin, and a black-and-white maid outfit with an apron, average build with natural proportions.",
+      "guard": "no duplicate Ellen, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Ellen, no generic anime girl",
+      "hair_desc": "short black hair with red streaks",
+      "design_language": "her canonical 艾莲 design language",
+      "accent": "red",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "black",
+      "stain": "red",
+      "metal": "silver",
+      "minor": "white",
+      "zh": "艾莲",
+      "work": "zenless zone zero",
+      "thumb": "ellen_joe",
+      "body": "average",
+      "bust": "medium",
+      "arch": "cool",
+      "lora": "Krea2\\角色lora\\绝区零\\Ellen Joe (Zenless Zone Zero) Krea2 v1.safetensors",
+      "curated": true
+    },
+    "eldreda_sunbringer": {
+      "name": "Eldreda Sunbringer",
+      "feature_clause": "featuring Eldreda Sunbringer as the only physical character",
+      "short": "Eldreda",
+      "identity": "Preserve Eldreda Sunbringer’s unmistakable canonical identity: long messy silver hair, heterochromatic eyes with a golden right eye and a blue-green left eye, black mechanical horn-like ornaments on her head, a black coat with a red-lined collar draped over her shoulders, a high-cut dark navy leotard bodysuit with a gold-trimmed central zipper that fastens at the hips and leaves both thighs completely bare, a black mechanical armour plate hanging at her hip, a long armoured thigh-high boot with gold trim covering her left leg while her right leg stays bare apart from a black star-shaped garter band high on the thigh, a red star emblem on her left shoulder, youthful anime facial structure, tall build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Eldreda Sunbringer’s unmistakable canonical identity: long messy silver hair, heterochromatic eyes with a golden right eye and a blue-green left eye, black mechanical horn-like ornaments on her head, a black coat with a red-lined collar draped over her shoulders, a high-cut dark navy leotard bodysuit with a gold-trimmed central zipper that fastens at the hips and leaves both thighs completely bare, a black mechanical armour plate hanging at her hip, a long armoured thigh-high boot with gold trim covering her left leg while her right leg stays bare apart from a black star-shaped garter band high on the thigh, a red star emblem on her left shoulder, tall build with natural proportions.",
+      "guard": "no duplicate Eldreda, no generic anime girl, no long trousers, no leggings, no full-length bodysuit legs, no wrong hair color",
+      "guard_plain": "no duplicate Eldreda, no generic anime girl",
+      "hair_desc": "silver hair",
+      "design_language": "her canonical 艾尔妲 design language",
+      "accent": "red",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "black",
+      "stain": "crimson",
+      "metal": "silver",
+      "minor": "blue",
+      "zh": "艾尔妲",
+      "work": "zenless zone zero",
+      "thumb": "eldreda_sunbringer",
+      "body": "tall",
+      "bust": "large",
+      "arch": "cool",
+      "lora": "Krea2\\角色lora\\绝区零\\Eldreda_Sunbringer_krea2_12138.safetensors",
+      "curated": true
+    },
+    "dracaene_sunbringer": {
+      "name": "Dracaene Sunbringer",
+      "feature_clause": "featuring Dracaene Sunbringer as the only physical character",
+      "short": "Dracaene",
+      "identity": "Preserve Dracaene Sunbringer’s unmistakable canonical identity: long silvery-white hair, golden eyes, a dress that alternates between dark blue and black adorned with patterns of blue flowers, mechanical metal armour on her shoulders and arms, high boots decorated with floral designs, youthful anime facial structure, average build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Dracaene Sunbringer’s unmistakable canonical identity: long silvery-white hair, golden eyes, a dress that alternates between dark blue and black adorned with patterns of blue flowers, mechanical metal armour on her shoulders and arms, high boots decorated with floral designs, average build with natural proportions.",
+      "guard": "no duplicate Dracaene, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Dracaene, no generic anime girl",
+      "hair_desc": "silver hair",
+      "design_language": "her canonical 德蕾琪娜 design language",
+      "accent": "blue",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "navy",
+      "stain": "silver",
+      "metal": "steel",
+      "minor": "white",
+      "zh": "德蕾琪娜",
+      "work": "zenless zone zero",
+      "thumb": "dracaene_sunbringer",
+      "body": "average",
+      "bust": "medium",
+      "arch": "cute",
+      "lora": "Krea2\\角色lora\\绝区零\\Lindverne_Sunbringer_and_Dracaene_Sunbringer12138_krea2_c1-st8000.safetensors",
+      "curated": true
+    },
+    "remielle_dan_(moonlight_whispers)": {
+      "name": "Remielle Dan Moonlight Whispers",
+      "feature_clause": "featuring Remielle Dan Moonlight Whispers as the only physical character",
+      "short": "Moonlight",
+      "identity": "Preserve Remielle Dan’s unmistakable canonical identity in her 蕾米埃尔·月夜密语 form: short pink hair and violet eyes with a gentle smile, wearing the Moonlight Whispers black gothic dress trimmed with silver star ornaments, a high-waisted short skirt with long sleeves and long gloves, a metal zip panel across the chest, and a pair of deep navy feathered wings spread behind her back, youthful anime facial structure, tall build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Remielle Dan’s unmistakable canonical identity in her 蕾米埃尔·月夜密语 form: short pink hair and violet eyes with a gentle smile, wearing the Moonlight Whispers black gothic dress trimmed with silver star ornaments, a high-waisted short skirt with long sleeves and long gloves, a metal zip panel across the chest, and a pair of deep navy feathered wings spread behind her back, tall build with natural proportions.",
+      "guard": "no duplicate Remielle, no generic anime girl, no wrong hair color, no missing wings",
+      "guard_plain": "no duplicate Remielle, no generic anime girl, no missing wings",
+      "hair_desc": "short pink hair",
+      "design_language": "her canonical 蕾米埃尔 蕾米埃尔·月夜密语 design language",
+      "accent": "navy",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "black",
+      "stain": "silver",
+      "metal": "silver",
+      "minor": "violet",
+      "zh": "蕾米埃尔·月夜密语",
+      "work": "zenless zone zero",
+      "thumb": "remielle_dan_(moonlight_whispers)",
+      "body": "tall",
+      "bust": "large",
+      "arch": "mystic",
+      "lora": "Krea2\\角色lora\\绝区零\\Remielle_Danmakimakima12138_c1-st8000.safetensors",
+      "curated": true
+    },
+    "remielle_dan_(seashade_pas_seul)": {
+      "name": "Remielle Dan Seashade Pas Seul",
+      "feature_clause": "featuring Remielle Dan Seashade Pas Seul as the only physical character",
+      "short": "Seashade",
+      "identity": "Preserve Remielle Dan’s unmistakable canonical identity in her 蕾米埃尔·影池独舞 form: soft short pink hair and tender violet eyes, wearing the Seashade Pas Seul light dress in pale blue and pink with a delicate bow at the chest, a pearl chain at the waist and a flowing rippling hem, with a pair of pure white feathered wings spread behind her back, youthful anime facial structure, tall build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Remielle Dan’s unmistakable canonical identity in her 蕾米埃尔·影池独舞 form: soft short pink hair and tender violet eyes, wearing the Seashade Pas Seul light dress in pale blue and pink with a delicate bow at the chest, a pearl chain at the waist and a flowing rippling hem, with a pair of pure white feathered wings spread behind her back, tall build with natural proportions.",
+      "guard": "no duplicate Remielle, no generic anime girl, no wrong hair color, no missing wings",
+      "guard_plain": "no duplicate Remielle, no generic anime girl, no missing wings",
+      "hair_desc": "short pink hair",
+      "design_language": "her canonical 蕾米埃尔 蕾米埃尔·影池独舞 design language",
+      "accent": "pale blue",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "white",
+      "stain": "pink",
+      "metal": "silver",
+      "minor": "pearl",
+      "zh": "蕾米埃尔·影池独舞",
+      "work": "zenless zone zero",
+      "thumb": "remielle_dan_(seashade_pas_seul)",
+      "body": "tall",
+      "bust": "large",
+      "arch": "elegant",
+      "lora": "Krea2\\角色lora\\绝区零\\Remielle_Danmakimakima12138_c1-st8000.safetensors",
+      "curated": true
+    },
+    "kafka_(honkai:_star_rail)": {
+      "name": "Kafka",
+      "feature_clause": "featuring Kafka as the only physical character",
+      "short": "Kafka",
+      "identity": "Preserve Kafka’s unmistakable canonical identity: long deep purple hair with lighter violet tips, bright violet eyes, a small beauty mark under her left eye, oval sunglasses resting at the crown of her head, a crisp white button-up shirt under a fitted black vest, a black short skirt, sheer dark tights, purple gloves and tall black boots, an assured adult aura, tall build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Kafka’s unmistakable canonical identity: long deep purple hair with lighter violet tips, bright violet eyes, a small beauty mark under her left eye, oval sunglasses resting at the crown of her head, a crisp white button-up shirt under a fitted black vest, a black short skirt, sheer dark tights, purple gloves and tall black boots, an assured adult aura, tall build with natural proportions.",
+      "guard": "no duplicate Kafka, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Kafka, no generic anime girl",
+      "hair_desc": "long deep purple hair",
+      "design_language": "her canonical 卡芙卡 design language",
+      "accent": "violet",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "black",
+      "stain": "wine",
+      "metal": "silver",
+      "minor": "silver",
+      "zh": "卡芙卡",
+      "work": "honkai: star rail",
+      "thumb": "k2_kafka_honkai_star_rail",
+      "body": "tall",
+      "bust": "large",
+      "arch": "mature",
+      "lora": "Krea2\\角色lora\\星穹铁道\\kafkaKrea2_v1.safetensors",
+      "curated": true
+    },
+    "the_herta_(honkai:_star_rail)": {
+      "name": "The Herta",
+      "feature_clause": "featuring The Herta as the only physical character",
+      "short": "Herta",
+      "identity": "Preserve The Herta’s unmistakable canonical identity: long dark plum-brown hair with straight bangs, sharp violet eyes, a wide-brimmed black and violet witch hat worn high on her head, a dark violet and black gown with puffed sleeves and gold ornaments, average build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve The Herta’s unmistakable canonical identity: long dark plum-brown hair with straight bangs, sharp violet eyes, a wide-brimmed black and violet witch hat worn high on her head, a dark violet and black gown with puffed sleeves and gold ornaments, average build with natural proportions.",
+      "guard": "no duplicate Herta, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Herta, no generic anime girl",
+      "hair_desc": "long dark plum-brown hair",
+      "design_language": "her canonical 大黑塔 design language",
+      "accent": "violet",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "black",
+      "stain": "plum",
+      "metal": "silver",
+      "minor": "gold",
+      "zh": "大黑塔",
+      "work": "honkai: star rail",
+      "thumb": "k2_the_herta_honkai_star_rail",
+      "body": "average",
+      "bust": "medium",
+      "arch": "cool",
+      "lora": "Krea2\\角色lora\\星穹铁道\\theHertaKrea2_v1.safetensors",
+      "curated": true
+    },
+    "himeko_(nova)_(honkai:_star_rail)": {
+      "name": "Himeko Nova",
+      "feature_clause": "featuring Himeko Nova as the only physical character",
+      "short": "Himeko",
+      "identity": "Preserve Himeko Nova’s unmistakable canonical identity: long flowing crimson red hair, warm golden yellow eyes, a small gold crown at the crown of her head, a white and crimson formal gown with gold trim and a long sweeping cape, tall build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Himeko Nova’s unmistakable canonical identity: long flowing crimson red hair, warm golden yellow eyes, a small gold crown at the crown of her head, a white and crimson formal gown with gold trim and a long sweeping cape, tall build with natural proportions.",
+      "guard": "no duplicate Himeko, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Himeko, no generic anime girl",
+      "hair_desc": "long crimson red hair",
+      "design_language": "her canonical 姬子·启行 design language",
+      "accent": "crimson",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "white",
+      "stain": "gold",
+      "metal": "gold",
+      "minor": "gold",
+      "zh": "姬子·启行",
+      "work": "honkai: star rail",
+      "thumb": "k2_himeko_nova_honkai_star_rail",
+      "body": "tall",
+      "bust": "large",
+      "arch": "elegant",
+      "lora": "Krea2\\角色lora\\星穹铁道\\姬子·启行.safetensors",
+      "curated": true
+    },
+    "cyrene_(honkai:_star_rail)": {
+      "name": "Cyrene",
+      "feature_clause": "featuring Cyrene as the only physical character",
+      "short": "Cyrene",
+      "identity": "Preserve Cyrene’s unmistakable canonical identity: long pastel pink hair with soft waves, light blue eyes, long pointed elf ears, a crystal flower ornament tucked into her hair, a white and pastel pink gown with iridescent trim, average build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Cyrene’s unmistakable canonical identity: long pastel pink hair with soft waves, light blue eyes, long pointed elf ears, a crystal flower ornament tucked into her hair, a white and pastel pink gown with iridescent trim, average build with natural proportions.",
+      "guard": "no duplicate Cyrene, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Cyrene, no generic anime girl",
+      "hair_desc": "long pastel pink hair",
+      "design_language": "her canonical 昔涟 design language",
+      "accent": "pink",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "white",
+      "stain": "rose",
+      "metal": "silver",
+      "minor": "lilac",
+      "zh": "昔涟",
+      "work": "honkai: star rail",
+      "thumb": "k2_cyrene_honkai_star_rail",
+      "body": "average",
+      "bust": "medium",
+      "arch": "mystic",
+      "lora": "Krea2\\角色lora\\星穹铁道\\10EQXD1J5J8P25K72T72G7CYR0.safetensors",
+      "curated": true
+    },
+    "hanya_(honkai:_star_rail)": {
+      "name": "Hanya",
+      "feature_clause": "featuring Hanya as the only physical character",
+      "short": "Hanya",
+      "identity": "Preserve Hanya’s unmistakable canonical identity: long white hair with straight strands, calm grey eyes, red cord ornaments tied through her hair, a dark blue and black official robe with silver clasps, average build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Hanya’s unmistakable canonical identity: long white hair with straight strands, calm grey eyes, red cord ornaments tied through her hair, a dark blue and black official robe with silver clasps, average build with natural proportions.",
+      "guard": "no duplicate Hanya, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Hanya, no generic anime girl",
+      "hair_desc": "long white hair",
+      "design_language": "her canonical 寒鸦 design language",
+      "accent": "blue",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "black",
+      "stain": "silver",
+      "metal": "silver",
+      "minor": "red",
+      "zh": "寒鸦",
+      "work": "honkai: star rail",
+      "thumb": "k2_hanya_honkai_star_rail",
+      "body": "average",
+      "bust": "small",
+      "arch": "cool",
+      "lora": "Krea2\\角色lora\\星穹铁道\\寒鸦.safetensors",
+      "curated": true
+    },
+    "cantarella_(wuthering_waves)": {
+      "name": "Cantarella",
+      "feature_clause": "featuring Cantarella as the only physical character",
+      "short": "Cantarella",
+      "identity": "Preserve Cantarella’s unmistakable canonical identity: long lavender hair with wavy ends and side bangs, clear blue eyes, red and blue ornamental markings painted under her eyes, ordinary human ears with long tassel earrings hanging from them, a black and violet gown trimmed with feathers, tall build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Cantarella’s unmistakable canonical identity: long lavender hair with wavy ends and side bangs, clear blue eyes, red and blue ornamental markings painted under her eyes, ordinary human ears with long tassel earrings hanging from them, a black and violet gown trimmed with feathers, tall build with natural proportions.",
+      "guard": "no duplicate Cantarella, no generic anime girl, no wrong hair color, no pointed elf ears, no long ears",
+      "guard_plain": "no duplicate Cantarella, no generic anime girl",
+      "hair_desc": "long lavender hair",
+      "design_language": "her canonical 坎特蕾拉·翡萨烈 design language",
+      "accent": "violet",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "violet",
+      "stain": "lavender",
+      "metal": "silver",
+      "minor": "blue",
+      "zh": "坎特蕾拉·翡萨烈",
+      "work": "wuthering waves",
+      "thumb": "k2_cantarella_wuthering_waves",
+      "body": "tall",
+      "bust": "large",
+      "arch": "mature",
+      "lora": "Krea2\\角色lora\\鸣潮\\坎特蕾拉·翡萨烈.safetensors",
+      "curated": true
+    },
+    "phrolova_(wuthering_waves)": {
+      "name": "Phrolova",
+      "feature_clause": "featuring Phrolova as the only physical character",
+      "short": "Phrolova",
+      "identity": "Preserve Phrolova’s unmistakable canonical identity: long deep teal green hair with voluminous waves, heterochromatic eyes with one crimson iris and one green iris, a sheer black lace veil laid over her forehead, a black and white layered gown, average build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Phrolova’s unmistakable canonical identity: long deep teal green hair with voluminous waves, heterochromatic eyes with one crimson iris and one green iris, a sheer black lace veil laid over her forehead, a black and white layered gown, average build with natural proportions.",
+      "guard": "no duplicate Phrolova, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Phrolova, no generic anime girl",
+      "hair_desc": "long deep teal hair",
+      "design_language": "her canonical 弗洛洛 design language",
+      "accent": "teal",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "black",
+      "stain": "teal",
+      "metal": "silver",
+      "minor": "white",
+      "zh": "弗洛洛",
+      "work": "wuthering waves",
+      "thumb": "k2_phrolova_wuthering_waves",
+      "body": "average",
+      "bust": "medium",
+      "arch": "mystic",
+      "lora": "Krea2\\角色lora\\鸣潮\\弗洛洛.safetensors",
+      "curated": true
+    },
+    "phrolova_(ostina)_(wuthering_waves)": {
+      "name": "Phrolova Ostina",
+      "feature_clause": "featuring Phrolova Ostina as the only physical character",
+      "short": "Ostina",
+      "identity": "Preserve Phrolova Ostina’s unmistakable canonical identity: long deep teal green hair with voluminous waves, heterochromatic eyes with one crimson iris and one green iris, the pale Ostina form of the same woman, a white and teal gown with dark lace layers, average build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Phrolova Ostina’s unmistakable canonical identity: long deep teal green hair with voluminous waves, heterochromatic eyes with one crimson iris and one green iris, the pale Ostina form of the same woman, a white and teal gown with dark lace layers, average build with natural proportions.",
+      "guard": "no duplicate Ostina, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Ostina, no generic anime girl",
+      "hair_desc": "long deep teal hair",
+      "design_language": "her canonical 弗洛洛·奥斯蒂娜 design language",
+      "accent": "teal",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "white",
+      "stain": "teal",
+      "metal": "silver",
+      "minor": "black",
+      "zh": "弗洛洛·奥斯蒂娜",
+      "work": "wuthering waves",
+      "thumb": "k2_phrolova_ostina_wuthering_waves",
+      "body": "average",
+      "bust": "medium",
+      "arch": "mystic",
+      "lora": "Krea2\\角色lora\\鸣潮\\弗洛洛.safetensors",
+      "curated": true
+    },
+    "roccia_(wuthering_waves)": {
+      "name": "Roccia",
+      "feature_clause": "featuring Roccia as the only physical character",
+      "short": "Roccia",
+      "identity": "Preserve Roccia’s unmistakable canonical identity: short blue hair with soft curls, heterochromatic eyes, a young slender figure, a blue and white dress with a large brimmed headpiece, clearly short-statured and noticeably shorter than an adult woman, petite build with youthful proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Roccia’s unmistakable canonical identity: short blue hair with soft curls, heterochromatic eyes, a young slender figure, a blue and white dress with a large brimmed headpiece, clearly short-statured and noticeably shorter than an adult woman, petite build with youthful proportions.",
+      "guard": "no duplicate Roccia, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Roccia, no generic anime girl",
+      "hair_desc": "short blue hair",
+      "design_language": "her canonical 洛可可 design language",
+      "accent": "blue",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "blue",
+      "stain": "navy",
+      "metal": "silver",
+      "minor": "white",
+      "zh": "洛可可",
+      "work": "wuthering waves",
+      "thumb": "k2_roccia_wuthering_waves",
+      "body": "petite",
+      "bust": "small",
+      "arch": "cute",
+      "lora": "Krea2\\角色lora\\鸣潮\\洛可可.safetensors",
+      "curated": true
+    },
+    "verina_(wuthering_waves)": {
+      "name": "Verina",
+      "feature_clause": "featuring Verina as the only physical character",
+      "short": "Verina",
+      "identity": "Preserve Verina’s unmistakable canonical identity: long blonde hair with soft green tips, gentle green eyes, a white and green dress covered in small flower and leaf ornaments, average build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Verina’s unmistakable canonical identity: long blonde hair with soft green tips, gentle green eyes, a white and green dress covered in small flower and leaf ornaments, average build with natural proportions.",
+      "guard": "no duplicate Verina, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Verina, no generic anime girl",
+      "hair_desc": "long blonde hair",
+      "design_language": "her canonical 维里奈 design language",
+      "accent": "green",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "white",
+      "stain": "green",
+      "metal": "gold",
+      "minor": "gold",
+      "zh": "维里奈",
+      "work": "wuthering waves",
+      "thumb": "k2_verina_wuthering_waves",
+      "body": "average",
+      "bust": "medium",
+      "arch": "cute",
+      "lora": "Krea2\\角色lora\\鸣潮\\洛可可.safetensors",
+      "curated": true
+    },
+    "hiyuki_(wuthering_waves)": {
+      "name": "Hiyuki",
+      "feature_clause": "featuring Hiyuki as the only physical character",
+      "short": "Hiyuki",
+      "identity": "Preserve Hiyuki’s unmistakable canonical identity: very long white hair, crimson red eyes, a black tacet mark on her right waist, a white and red shrine outfit with a black armored obi and wide white sleeves lined in red, average build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Hiyuki’s unmistakable canonical identity: very long white hair, crimson red eyes, a black tacet mark on her right waist, a white and red shrine outfit with a black armored obi and wide white sleeves lined in red, average build with natural proportions.",
+      "guard": "no duplicate Hiyuki, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Hiyuki, no generic anime girl",
+      "hair_desc": "long white hair",
+      "design_language": "her canonical 绯雪 design language",
+      "accent": "crimson",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "white",
+      "stain": "crimson",
+      "metal": "silver",
+      "minor": "gold",
+      "zh": "绯雪",
+      "work": "wuthering waves",
+      "thumb": "k2_hiyuki_wuthering_waves",
+      "body": "average",
+      "bust": "medium",
+      "arch": "elegant",
+      "lora": "Krea2\\角色lora\\鸣潮\\绯雪.safetensors",
+      "curated": true
+    },
+    "zani_(infernal)_(wuthering_waves)": {
+      "name": "Zani Infernal",
+      "feature_clause": "featuring Zani Infernal as the only physical character",
+      "short": "Zani",
+      "identity": "Preserve Zani Infernal’s unmistakable canonical identity: long white hair swept back, piercing red eyes, a pair of curved black horns rising from her head, a black and white combat outfit with a long tailored coat, tall build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Zani Infernal’s unmistakable canonical identity: long white hair swept back, piercing red eyes, a pair of curved black horns rising from her head, a black and white combat outfit with a long tailored coat, tall build with natural proportions.",
+      "guard": "no duplicate Zani, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Zani, no generic anime girl",
+      "hair_desc": "long white hair",
+      "design_language": "her canonical 赞妮·炎狱 design language",
+      "accent": "white",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "black",
+      "stain": "crimson",
+      "metal": "silver",
+      "minor": "gold",
+      "zh": "赞妮·炎狱",
+      "work": "wuthering waves",
+      "thumb": "k2_zani_infernal_wuthering_waves",
+      "body": "tall",
+      "bust": "large",
+      "arch": "cool",
+      "lora": "Krea2\\角色lora\\鸣潮\\赞妮·炎狱.safetensors",
+      "curated": true
+    },
+    "the_herta_nohat": {
+      "name": "The Herta (no hat)",
+      "feature_clause": "featuring The Herta as the only physical character",
+      "short": "Herta",
+      "identity": "Preserve The Herta’s unmistakable canonical identity: long dark plum-brown hair with straight bangs fully visible, violet eyes, a dark violet and black gown with puffed sleeves and gold ornaments, average build with natural proportions. Keep her face, hair and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve The Herta’s unmistakable canonical identity: long dark plum-brown hair with straight bangs fully visible, violet eyes, a dark violet and black gown with puffed sleeves and gold ornaments, average build with natural proportions..",
+      "guard": "no duplicate Herta, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Herta, no generic anime girl",
+      "hair_desc": "dark plum-brown hair",
+      "design_language": "her canonical 大黑塔 design language",
+      "accent": "violet",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "black",
+      "stain": "plum",
+      "metal": "silver",
+      "minor": "gold",
+      "zh": "大黑塔",
+      "work": "honkai: star rail",
+      "thumb": "k2_the_herta_honkai_star_rail",
+      "body": "average",
+      "bust": "medium",
+      "arch": "cool",
+      "lora": "Krea2\\角色lora\\星穹铁道\\theHertaKrea2_v1.safetensors",
+      "curated": true
+    },
+    "belle_(zenless_zone_zero)": {
+      "name": "Belle",
+      "short": "Belle",
+      "feature_clause": "featuring Belle as the only physical character",
+      "identity": "Preserve Belle’s unmistakable canonical identity: vibrant blue hair cut short with soft layers framing her face and an orange clip pinned at one side, large blue eyes with faint golden flecks, red tassel earrings hanging from her ears, a black wide-sleeved kimono-like jacket patterned with butterflies worn over an orange and white dress, white thigh-high stockings with a green zigzag garter on her left leg, average build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Belle’s unmistakable canonical identity: vibrant blue hair cut short with soft layers framing her face and an orange clip pinned at one side, large blue eyes with faint golden flecks, red tassel earrings hanging from her ears, average build with natural proportions.",
+      "guard": "no duplicate Belle, no Tsukishiro Yanagi, no Miyabi, no generic anime girl, no long hair",
+      "guard_plain": "no duplicate Belle, no Tsukishiro Yanagi, no Miyabi",
+      "hair_desc": "short vibrant blue hair",
+      "design_language": "her canonical 铃 design language",
+      "accent": "cyan",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "black",
+      "stain": "orange",
+      "metal": "gold",
+      "minor": "red",
+      "zh": "铃",
+      "work": "zenless zone zero",
+      "thumb": "k2_belle_zenless_zone_zero",
+      "body": "average",
+      "bust": "medium",
+      "arch": "campus",
+      "lora": "Krea2\\角色lora\\绝区零\\月城柳.safetensors",
+      "curated": true
+    },
+    "collei_(genshin_impact)": {
+      "name": "Collei",
+      "short": "Collei",
+      "feature_clause": "featuring Collei as the only physical character",
+      "identity": "Preserve Collei’s unmistakable canonical identity: short green hair falling to her shoulders, bright purple eyes, a white and dark-green Sumeru scholar outfit with a short cape, average build with natural proportions. Keep her face, eyes and both hands immediately readable, and keep her silhouette unmistakably hers.",
+      "identity_plain": "Preserve Collei’s unmistakable canonical identity: short green hair falling to her shoulders, bright purple eyes, average build with natural proportions.",
+      "guard": "no duplicate Collei, no generic anime girl, no wrong hair color",
+      "guard_plain": "no duplicate Collei, no generic anime girl",
+      "hair_desc": "green hair",
+      "design_language": "her canonical 柯莱 design language",
+      "accent": "green",
+      "palette": [
+        [
+          "her canonical palette",
+          100
+        ]
+      ],
+      "ink": "graphite",
+      "block": "green",
+      "stain": "purple",
+      "metal": "gold",
+      "minor": "white",
+      "zh": "柯莱",
+      "work": "genshin impact",
+      "thumb": "k2_collei_genshin_impact",
+      "body": "average",
+      "bust": "small",
+      "arch": "campus",
+      "lora": "Krea2\\角色lora\\原神\\Collei-Genshin-LoRA.safetensors",
+      "curated": true
+    },
+    "ganyu_(genshin_impact)": {
+      "name": "Ganyu from Genshin Impact",
+      "feature_clause": "featuring Ganyu from Genshin Impact as the only physical character",
+      "short": "Ganyu",
+      "identity": "Preserve Ganyu's unmistakable canonical identity: pale skin, a soft youthful face, violet eyes with a faint cross-shaped pupil, one pair of short dark-red goat horns curving back from the crown of her head, and her recognizable Liyue Qixing secretary silhouette. Keep her face, eyes, horns, hands and hair silhouette immediately readable.",
+      "identity_plain": "Preserve Ganyu's unmistakable canonical identity: pale skin, a soft youthful face, violet eyes, short dark-red goat horns on the crown of her head and a clearly recognizable Ganyu silhouette. Keep her face, eyes, horns, hands and hair silhouette immediately readable.",
+      "guard": "no duplicate Ganyu, no missing horns, no unrelated adeptus, no generic anime girl",
+      "guard_plain": "no duplicate Ganyu, no missing horns, no unrelated adeptus, no generic anime girl",
+      "hair_desc": "long pale-blue hair with deeper blue ends, cheek-framing side locks and a small ahoge",
+      "design_language": "her Liyue adeptus secretary blue, white, black and gold design language",
+      "accent": "pale ice blue",
+      "palette": [
+        [
+          "pale ice blue, frost white and soft silver",
+          52
+        ],
+        [
+          "deep cobalt and midnight navy",
+          16
+        ],
+        [
+          "warm gold and champagne ornament",
+          10
+        ],
+        [
+          "violet and amethyst eye accents",
+          8
+        ],
+        [
+          "black lacquer and graphite",
+          6
+        ],
+        [
+          "pale skin and warm neutral mid-tone",
+          7
+        ],
+        [
+          "very dark violet-blue registration accents",
+          1
+        ]
+      ],
+      "ink": "ice-blue",
+      "block": "deep-cobalt",
+      "stain": "violet",
+      "metal": "champagne-gold",
+      "minor": "frost-silver",
+      "zh": "甘雨",
+      "work": "Genshin Impact",
+      "thumb": "ganyu_genshin_impact",
+      "curated": true
+    }
   }
- }
 }

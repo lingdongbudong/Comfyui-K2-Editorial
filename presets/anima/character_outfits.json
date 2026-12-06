@@ -1,10 +1,10 @@
 {
  "_meta": {
   "schema": "anima-v5/character-outfits@1",
-  "updated_at": "2026-11-23 13:22:39",
+  "updated_at": "2026-12-04 13:35:55",
   "roles": 2434,
   "note": "角色服装预设（用户数据，不是构建产物 —— build_characters 重跑不会覆盖本文件）。\n每套 = tags（自由标签，走 extra 尾部通道，可写词库外的专属服装词）+ fields（写进对应字段）+ drop（闭麦哪些服装字段）。\n启用后该角色的服装字段全部闭麦、只出这套标签，随机抽不到别的衣服。\nlevel = 这套衣服的档位（0 = 全年龄）；引擎按它过档位闸门。\nverified = 是否经过真机实测（29B / 24 步 / 3 个种子）。\n默认 enabled 为空 = 未启用（服装仍随机）；在角色卡 👗 弹窗里手动选一套才锁定。",
-  "outfits": 2800
+  "outfits": 2803
  },
  "outfits": {
   "tifa_lockhart": {
@@ -11680,13 +11680,16 @@
    "list": [
     {
      "id": "default",
-     "zh": "原作 · 裙·衬衫",
+     "zh": "原作 · 高领无袖旗袍上衣、黑色连体紧身衣、腰部镂空、鹤尾装饰、红绳、墨纹羽袖、金色肩饰",
      "level": 0,
      "tags": [
-      "jewelry",
-      "tassel earrings",
-      "shirt",
-      "dress"
+      "white high-collared sleeveless qipao top",
+      "black bodysuit",
+      "waist cutout",
+      "crane tail ornament",
+      "red rope",
+      "wide feathered sleeves with ink patterns",
+      "gold shoulder ornament"
      ],
      "fields": {},
      "drop": [
@@ -11705,7 +11708,7 @@
       "n_shoes_keep"
      ],
      "verified": true,
-     "note": "Top100 批：safebooru 54 张 solo 统计（jewelry 61%, earrings 56%, tassel_earrings 46%, shirt 22%, dress 20%）。待真机 1 张验收。2026-11-02 03:24 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "note": "2026-12-04 按官方立绘联网核实后重写服装 tag，未真机验收。",
      "official": true
     },
     {
@@ -37289,15 +37292,15 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · 白衬衫、黑领结、高腰黑裙配金扣、黑色护甲马甲、黑手套、青绿围巾",
      "level": 0,
      "tags": [
-      "glasses",
-      "white shirt",
+      "white blouse",
+      "black bow tie",
+      "high-waisted black skirt with gold buckles",
+      "dark armored vest",
       "black gloves",
-      "black skirt",
-      "earrings",
-      "jewelry"
+      "teal scarf"
      ],
      "fields": {},
      "drop": [
@@ -37316,7 +37319,7 @@
       "n_shoes_keep"
      ],
      "verified": true,
-     "note": "Top100 批：safebooru 30 张 solo 统计（glasses 77%, shirt 73%, white_shirt 70%, black_gloves 43%, gloves 43%, skirt 43%）。待真机 1 张验收。2026-11-02 04:20 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "note": "2026-12-04 按官方立绘联网核实后重写服装 tag，未真机验收。",
      "official": true
     }
    ]
@@ -43873,12 +43876,15 @@
    "list": [
     {
      "id": "default",
-     "zh": "原作 · 白裙·手套",
+     "zh": "原作 · 白衬衫、黑蓬蓬短裙、粉白条纹长筒袜、粉厚底鞋、白色小翅、扩音喇叭",
      "level": 0,
      "tags": [
-      "white dress",
-      "fingerless gloves",
-      "pink gloves"
+      "white collared shirt",
+      "black puffy mini skirt",
+      "pink and white striped thighhighs",
+      "pink platform shoes",
+      "small white angel wings",
+      "megaphone"
      ],
      "fields": {},
      "drop": [
@@ -43897,7 +43903,7 @@
       "n_shoes_keep"
      ],
      "verified": true,
-     "note": "Top100 批：safebooru 42 张 solo 统计（dress 62%, white_dress 55%, gloves 50%, fingerless_gloves 45%, pink_gloves 29%）。待真机 1 张验收。2026-11-02 04:48 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "note": "2026-12-04 按官方立绘联网核实后重写服装 tag，未真机验收。",
      "official": true
     },
     {
@@ -83626,11 +83632,16 @@
    "list": [
     {
      "id": "default",
-     "zh": "原作 · 衬衫·白过膝袜",
+     "zh": "原作 · 白灰制服、红色爱心饰、高叉紧身衣、泡泡袖、白色吊带袜、短靴、白翅",
      "level": 0,
      "tags": [
+      "white and grey uniform",
+      "red heart ornaments",
+      "high-cut leotard",
+      "puff sleeves",
       "white thighhighs",
-      "shirt"
+      "short boots",
+      "white wings"
      ],
      "fields": {},
      "drop": [
@@ -83649,7 +83660,7 @@
       "n_shoes_keep"
      ],
      "verified": false,
-     "note": "⚠️ tag 仅 2 条（white thighhighs, shirt），实测衣服认不出，需人工补 tag 后重跑。",
+     "note": "2026-12-04 按官方立绘联网核实后重写服装 tag，未真机验收。",
      "official": true
     },
     {
@@ -84623,7 +84634,6 @@
       "white hairband",
       "white dress",
       "clover hair ornament",
-      "horns",
       "jewelry",
       "qipao"
      ],
@@ -84968,11 +84978,15 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · 哥特萝莉裙、胸前大蝴蝶结、分离袖子、四分之三袜、玛丽珍鞋、粉黑斜挎包",
      "level": 0,
      "tags": [
-      "pink bow",
-      "white dress"
+      "gothic lolita dress",
+      "large pink bow at the chest",
+      "detached sleeves",
+      "three-quarter socks",
+      "mary janes",
+      "pink and black shoulder bag"
      ],
      "fields": {},
      "drop": [
@@ -84991,7 +85005,7 @@
       "n_shoes_keep"
      ],
      "verified": false,
-     "note": "⚠️ tag 仅 2 条（pink bow, white dress），实测衣服认不出，需人工补 tag 后重跑。",
+     "note": "2026-12-04 按官方立绘联网核实后重写服装 tag，未真机验收。",
      "official": true
     }
    ]
@@ -97885,11 +97899,16 @@
    "list": [
     {
      "id": "default",
-     "zh": "占位 · 白裙",
+     "zh": "原作 · 白色挂脖裙、露肩、束身胸衣、分离荷叶袖、白色羽翼、白过膝袜、白色高跟鞋",
      "level": 0,
      "tags": [
-      "white dress",
-      "hair ornament"
+      "white halterneck dress",
+      "off shoulder outfit",
+      "corset bodice",
+      "detached frilled sleeves",
+      "plain short pleated skirt",
+      "white thighhighs",
+      "white high heels"
      ],
      "fields": {},
      "drop": [
@@ -97908,7 +97927,7 @@
       "n_shoes_keep"
      ],
      "verified": false,
-     "note": "2026-11-07 补齐缺预设：角色资料不足，服装为**通用占位**，待核对",
+     "note": "2026-12-04 服装段去掉 wings（翅膀只由 identity 控制），避免模型在腰部再画一组。",
      "official": true
     },
     {
@@ -98615,12 +98634,16 @@
    "list": [
     {
      "id": "default",
-     "zh": "占位 · 机能装",
+     "zh": "原作 · 黄色开襟外套、黑高腰紧身短裤、单腿过膝袜",
      "level": 0,
      "tags": [
-      "jacket",
-      "skirt",
-      "boots"
+      "bright yellow open jacket with white lining",
+      "white top",
+      "black high-waisted shorts with gold buckles",
+      "black fingerless gloves",
+      "white boots with red accents",
+      "one long dark-grey patterned thighhigh on her right leg",
+      "bare left leg"
      ],
      "fields": {},
      "drop": [
@@ -98639,7 +98662,7 @@
       "n_shoes_keep"
      ],
      "verified": false,
-     "note": "2026-11-07 补齐缺预设：角色资料不足，服装为**通用占位**，待核对",
+     "note": "2026-12-04 按官方「summit of clouds」重写，未真机验收。",
      "official": true
     }
    ]
@@ -98803,6 +98826,840 @@
      "verified": true,
      "note": "2026-11-07 补齐缺预设（按原作造型写，未真机验收）",
      "official": true
+    }
+   ]
+  },
+  "columbina": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 白蓝月神服、白纱镂空眼罩、六翼头饰、赤脚、蓝色高跟底座",
+     "level": 0,
+     "tags": [
+      "white and blue moon goddess dress",
+      "white lace eyemask",
+      "six-winged head ornament",
+      "barefoot",
+      "blue high heel soles"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按官方立绘联网核实后重写服装 tag，未真机验收。"
+    }
+   ]
+  },
+  "sandrone": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 黑红克里诺林裙、波奈特帽、背后金属发条、白丝袜、黑高跟、齿轮瞳",
+     "level": 0,
+     "tags": [
+      "black and red crinoline dress",
+      "bonnet",
+      "metal winding key on back",
+      "white pantyhose",
+      "black high heels",
+      "gear-shaped pupils"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按官方立绘联网核实后重写服装 tag，未真机验收。"
+    }
+   ]
+  },
+  "rhinedottir": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 黑连衣裙、右肩白长披肩、白头巾、黑长手套、裸腿、黑高跟",
+     "level": 0,
+     "tags": [
+      "black dress",
+      "white long stole over right shoulder",
+      "white headscarf",
+      "black long gloves",
+      "bare legs",
+      "black high heels"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按官方立绘联网核实后重写服装 tag，未真机验收。"
+    }
+   ]
+  },
+  "lindverne": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 深蓝高开叉紧身衣、黑机械甲片、黑手套、深蓝过膝袜、黑高跟靴",
+     "level": 0,
+     "tags": [
+      "dark blue high-cut bodysuit",
+      "black mechanical armour pieces",
+      "black gloves",
+      "dark blue thighhighs",
+      "black high heel boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按 LoRA 触发词描述补齐，未真机验收。"
+    }
+   ]
+  },
+  "isolde_(zenless_zone_zero)": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 炭黑军装衬衫高领、白玫瑰胸花、金链圆坠、黑长裤、黑靴",
+     "level": 0,
+     "tags": [
+      "charcoal black military blouse",
+      "high collar",
+      "white rose corsage",
+      "thin gold chain pendant",
+      "black trousers",
+      "black boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按 LoRA 触发词描述补齐，未真机验收。"
+    }
+   ]
+  },
+  "hoshimi_miyabi_(dignified_blossom)": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "银庭花信 · 白色礼裙金刺绣、米色花纹、黑斗篷、金饰腰带、折扇",
+     "level": 0,
+     "tags": [
+      "white ceremonial dress",
+      "gold embroidery",
+      "beige floral patterns",
+      "black cape",
+      "gold trimmed belt",
+      "folding fan"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按 LoRA 触发词描述补齐，未真机验收。"
+    }
+   ]
+  },
+  "eldreda_sunbringer": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 深蓝高开叉连体衣金拉链、黑外套红内衬领、左肩红星、黑机械裙甲、单腿长靴、星形腿环",
+     "level": 0,
+     "tags": [
+      "dark navy high-cut leotard",
+      "gold trimmed front zipper",
+      "black coat with red lined collar",
+      "red star shoulder emblem",
+      "black armour hip plate",
+      "single armoured thighhigh boot",
+      "black star garter"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按 LoRA 触发词描述补齐，未真机验收。"
+    }
+   ]
+  },
+  "dracaene_sunbringer": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 深蓝黑交替连衣裙蓝花图案、机械肩臂甲、花饰高靴",
+     "level": 0,
+     "tags": [
+      "dark blue and black dress",
+      "blue floral pattern",
+      "mechanical shoulder armour",
+      "mechanical arm guards",
+      "floral high boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按 LoRA 触发词描述补齐，未真机验收。"
+    }
+   ]
+  },
+  "remielle_dan_(moonlight_whispers)": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "月夜密语 · 黑色哥特连衣裙银星装饰、长袖手套、胸前金属拉链、深蓝羽翼",
+     "level": 0,
+     "tags": [
+      "black gothic dress",
+      "silver star ornaments",
+      "long gloves",
+      "metal zip chest panel",
+      "dark navy feathered wings"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按 LoRA 触发词描述补齐，未真机验收。"
+    }
+   ]
+  },
+  "remielle_dan_(seashade_pas_seul)": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "影池独舞 · 淡蓝粉相间轻盈连衣裙、胸前蝴蝶结、珍珠腰链、水波裙摆、白羽翼",
+     "level": 0,
+     "tags": [
+      "pale blue and pink light dress",
+      "chest bow",
+      "pearl waist chain",
+      "flowing rippled hem",
+      "white feathered wings"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按 LoRA 触发词描述补齐，未真机验收。"
+    }
+   ]
+  },
+  "deepseek_whale_girl": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "DeepSeek 小鲸鱼 · 深蓝女仆裙、白荷叶围裙、鲸鱼徽章、蓝宝石胸针、灯笼袖、frilled 过膝袜、黑玛丽珍鞋",
+     "level": 0,
+     "tags": [
+      "navy blue maid dress",
+      "white frilled apron",
+      "blue whale emblem",
+      "dark blue neck bow",
+      "blue gemstone brooch",
+      "puff sleeves",
+      "large white back bow",
+      "frilled white thighhighs",
+      "black mary janes"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按六人包 LoRA 触发词补，未真机验收。"
+    }
+   ]
+  },
+  "claude_girl": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "克劳德小姐 · 白色长裙、荷叶边、灯笼袖、披肩、束身胸衣、胸针、白系带靴",
+     "level": 0,
+     "tags": [
+      "white long dress",
+      "frills",
+      "puffy sleeves",
+      "white capelet",
+      "corset",
+      "brooch",
+      "chain",
+      "tassel",
+      "white lace-up boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按六人包 LoRA 触发词补，未真机验收。"
+    }
+   ]
+  },
+  "chatgpt_girl": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "ChatGPT 白龙娘 · 白色无袖高领裙、分离袖、荷叶边、珠宝、露肩、高跟鞋",
+     "level": 0,
+     "tags": [
+      "white sleeveless dress",
+      "high collar",
+      "detached sleeves",
+      "frills",
+      "jewelry",
+      "bare shoulders",
+      "high heels"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按六人包 LoRA 触发词补，未真机验收。"
+    }
+   ]
+  },
+  "grok_girl": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "Grok 娘 · 黑色哥特露肩裙、金刺绣、白荷叶领、酒红内衬立领、黑领结、金轨道胸针、喇叭袖、层叠高低裙",
+     "level": 0,
+     "tags": [
+      "black gothic off-shoulder dress",
+      "gold embroidery",
+      "white ruffled neckline",
+      "burgundy-lined collar",
+      "black neck bow",
+      "gold orbital brooch",
+      "long flared bell sleeves",
+      "layered high-low skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按六人包 LoRA 触发词补，未真机验收。"
+    }
+   ]
+  },
+  "gemini_cat_girl": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "Gemini 猫娘 · 深蓝紫配色、高领、宽分离袖、金边、露腰、金链、层叠裙、腿套",
+     "level": 0,
+     "tags": [
+      "navy blue and purple outfit",
+      "high collar",
+      "detached wide sleeves",
+      "frills",
+      "gold trim",
+      "bare shoulders",
+      "gold chain",
+      "layered skirt",
+      "midriff",
+      "leg warmers"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按六人包 LoRA 触发词补，未真机验收。"
+    }
+   ]
+  },
+  "qwen_girl": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "千问大小姐 · 白色无袖中式长裙、高领、宽袖、蓝腰带、金边、流苏、白手套、玛丽珍鞋",
+     "level": 0,
+     "tags": [
+      "white sleeveless chinese dress",
+      "high collar",
+      "wide sleeves",
+      "frills",
+      "blue sash",
+      "gold trim",
+      "tassel",
+      "white gloves",
+      "long dress",
+      "layered skirt",
+      "blue mary janes"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按六人包 LoRA 触发词补，未真机验收。"
+    }
+   ]
+  },
+  "odette": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 白色抹胸短裙、蓝色抹胸胸衣、胸口菱形宝石、白色分离羽袖、蓝紫渐变层叠裙摆、长手套、白过膝袜",
+     "level": 0,
+     "tags": [
+      "white strapless short dress",
+      "blue corset bodice",
+      "diamond gem at the chest",
+      "detached white feather sleeves",
+      "blue and purple gradient layered skirt",
+      "long feather trail",
+      "white long gloves",
+      "white thighhighs"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 依现有四视图官服图描述，未真机验收。"
+    }
+   ]
+  },
+  "vesna": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 青绿白军装风短裙、高领、金边、肩章、白百褶短裙、白过膝袜、银白长靴、腰侧水晶翼",
+     "level": 0,
+     "tags": [
+      "teal and white military-style coat dress",
+      "high collar",
+      "gold trim",
+      "shoulder epaulettes",
+      "white pleated mini skirt",
+      "white thighhighs",
+      "silver white tall boots",
+      "crystal wing ornament at the waist"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 依现有四视图官服图描述，未真机验收。"
+    }
+   ]
+  },
+  "vodyanitsa": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 白紫中式长裙高开叉、露肩、分离宽袖、蓝紫宝石胸饰、金链、黑底星空拖尾",
+     "level": 0,
+     "tags": [
+      "white and pale purple chinese dress",
+      "off shoulder",
+      "detached wide sleeves",
+      "blue gemstone chest ornament",
+      "gold chain",
+      "dark starry trailing skirt",
+      "high slit"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 依现有四视图官服图描述，未真机验收。"
+    }
+   ]
+  },
+  "ronova": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 黑色紧身长裙红描边、黑色分离袖、青绿羽状拖尾、黑丝袜、黑靴",
+     "level": 0,
+     "tags": [
+      "black form-fitting long dress",
+      "red trim",
+      "black detached sleeves",
+      "teal feathered train",
+      "black tights",
+      "black boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 依现有四视图官服图描述，未真机验收。"
+    }
+   ]
+  },
+  "aha": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 白蓝层叠短裙、尖刺王冠、黑蓝拼接、白荷叶袖、白过膝袜、白鞋",
+     "level": 0,
+     "tags": [
+      "white and blue layered short dress",
+      "spiky crown",
+      "black and blue panels",
+      "white ruffled sleeves",
+      "blue layered skirt",
+      "white thighhighs",
+      "white shoes"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 依现有四视图官服图描述，未真机验收。"
+    }
+   ]
+  },
+  "lindverne_sunbringer_(moonlit_promenade)": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "月华漫步 · 灰黑红条纹连体衣、黑白红角状发饰、红心宝石、高领、黑手套、红黑机械靴",
+     "level": 0,
+     "tags": [
+      "grey-black and red striped bodysuit",
+      "black and red horn-like hair ornaments",
+      "red heart gem",
+      "high collar",
+      "black gloves",
+      "red and black armoured boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按试跑图补，纯文本无 LoRA 可稳定还原。"
     }
    ]
   }
