@@ -323,7 +323,12 @@ class K2EditorialBuilder:
             },
             "optional": {
                 "角色": ("STRING", {"default": "miku"}),
-                "母题": (list(seed_list), {"default": seed_list[0]}),
+                # 母题刻意用 STRING 而不是 combo：这个控件在面板里折叠隐藏，
+                # 节点上没有下拉可点，combo 列表对交互零贡献，却会把
+                # 「工作流里的 id 不在本实例列表里」翻译成前端「无效输入」红字
+                # —— 跨版本传工作流必踩（新工作流 + 旧插件，或反之）。
+                # 类型改了不影响老工作流：widgets_values 里本来就存字符串，槽位也不变。
+                "母题": ("STRING", {"default": seed_list[0]}),
                 "画幅": (ASPECTS, {"default": "16:9"}),
                 "服装": ([AUTO, KEEP] + costume_ids(), {"default": AUTO}),
                 "单品": ("STRING", {"default": ""}),
@@ -380,6 +385,7 @@ class K2EditorialBuilder:
                  prompt=None, extra_pnginfo=None, unique_id=None):
         ch = None
         picked = {"角色": "", "场景": "", "角色说明": "", "场景说明": ""}
+        motif_fallback = ""      # 母题 id 不在本实例库里的提示（见下方兜底）
         if 覆盖提示词.strip():
             text = 覆盖提示词.strip()
             log = ["使用「覆盖提示词」，跳过装配与随机抽取"]
@@ -406,6 +412,19 @@ class K2EditorialBuilder:
                     if pool:
                         母题 = random.choice(pool)
                         picked["场景"], picked["场景说明"] = 母题, why
+
+                # ---- 母题 id 兜底 ------------------------------------------
+                # 母题是 STRING，服务端不再用 combo 列表拦非法 id（见 INPUT_TYPES），
+                # 老/新工作流互传不会再报「无效输入」。代价是本实例不认识的 id 会一路
+                # 走到 assemble 里抛 AssembleError → 输出空提示词、只报「篇幅 0 词」，
+                # 用户完全不知道为什么。这里提前拦：回退第一条母题，原因写进报告首行。
+                # 判据用 A.load() 的 by_id，和装配器读的是同一份缓存，不会两套标准。
+                _seeds_map, _ = A.load()
+                if 母题 not in _seeds_map:
+                    motif_fallback = (f"⚠ 母题 {母题} 不在本实例的母题库里，已回退 "
+                                      f"{next(iter(_seeds_map))}"
+                                      f"（插件版本可能和工作流不一致，请在面板里重选母题）")
+                    母题 = next(iter(_seeds_map))
 
                 costume = "auto" if 服装 == AUTO else ("keep" if 服装 == KEEP else 服装)
 
@@ -469,7 +488,8 @@ class K2EditorialBuilder:
         if picked["场景"]:
             bits.append(f"场景 {motif_zh(picked['场景'])}〔{picked['场景说明']}〕")
         pick_line = ("抽中：" + " ｜ ".join(bits)) if bits else ""
-        report = ((fail + "\n") if fail else "")
+        report = (motif_fallback + "\n") if motif_fallback else ""
+        report += ((fail + "\n") if fail else "")
         report += (f"篇幅 {rep['words']} 词 / {rep['paras']} 段 / 色盘 {rep.get('pct_sum')}"
                    + (f"\n{pick_line}" if pick_line else "")
                    + ("".join("\n⚠ " + i for i in rep["issues"]) if rep["issues"] else "\n✓ 校验通过"))
