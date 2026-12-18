@@ -13,6 +13,11 @@ presets/user_char_outfit.json
 presets/user_motif_aspect.json
 !presets/user_*.example.json
 
+# ── 本机服装库扩展（不是仓库资产） ──────────────────────────────────────
+# 由 `python tools/sync_local_outfits.py` 从 Anima-Wardrobe-V6 完整库同步：
+# 没装 V6 时让面板也能用 V6 的全部/新增服装；含 L2–L4/nsfw 分类，不进公开仓库。
+presets/anima/outfit_library.local.json
+
 # ── 测试临时目录 ────────────────────────────────────────────────────────
 # tests/run_all.py 跑完自己会删，中断时可能残留（里面是复制出来的数据副本）
 tests/_tmp_*/

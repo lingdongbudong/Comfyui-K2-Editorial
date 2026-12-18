@@ -82,6 +82,12 @@ Krea2 的「白垩光」是一套**一体化长文提示词**：25 段结构里�
 | 运行开销 | 单次装配约 1.7 ms，无模型、无显存占用 |
 | 自检 | `python tests/run_all.py` → 29 项全绿 |
 
+> **没装 Anima 也想用它的完整/新增服装**：在装有 Anima-Wardrobe-V6 的机器上跑一次
+> `python tools/sync_local_outfits.py`，会把 V6 当前服装库写到 `presets/anima/outfit_library.local.json`
+> （已列入 `.gitignore`，不进公开仓库）。`anima_bridge` 会按 id 把它叠在内置 SFW 快照上——
+> 之后即使这份插件目录单独拷走、没装 V6，面板的服装库/四季/单品也都能选到这些新服装；V6 在场时照旧实时读 V6。
+> 改完扩展文件不用重启（按文件指纹缓存），加新服装后再跑一次同一条命令即可。
+
 三种母题分支的写法不同，节点会自动适配：
 
 - **scene（3D 场景）** — 20–25 段，带机位、材质分区、色盘百分比、五层景深
@@ -196,6 +202,15 @@ git clone https://github.com/lingdongbudong/Comfyui-K2-Editorial.git
 - **角色名残留自检**只对母题里登记过 `character` 的 30 条生效（29 条 Hatsune Miku + 1 条 Furina）；其余母题不写死角色，无需检查。
 
 ## 更新日志
+
+### v1.22.2
+
+- **新：没装 Anima-Wardrobe-V6 也能选到 V6 的完整/新增服装（本机扩展层）**
+  - 新增 `tools/sync_local_outfits.py`：从同级 V6 的 `presets/outfit_library.json` 同步完整库到 `presets/anima/outfit_library.local.json`（原子写、`--check` 只对比、`--src/--out` 可指定）。该文件已列入 `.gitignore`，**不随仓库分发**（公开的内置快照口径不变，仍只含 SFW）。
+  - `anima_bridge.py`：新增 `outfit_data()`，把本机扩展按 id 叠加到基础库（实时 V6 > 内置快照）上——同 id 覆盖、新 id 追加，并重算 `_meta.count / counts / categories / seasons`；有新增/替换时去掉 `sfw_bundle` 标注，改记 `local_overlay`。`outfit_library / outfit_categories / outfit_seasons` 统一走它。
+  - 扩展文件按文件指纹缓存：V6 新增服装后再跑一次同步命令即可生效，**不用重启 ComfyUI**；没有扩展文件时行为与旧版完全一致。
+  - 状态接口 `status()` 增加 `outfits`（当前生效套数）与 `local_outfits`（本机扩展套数）。
+- 版本号统一到 **1.22.2**。
 
 ### v1.22.1
 

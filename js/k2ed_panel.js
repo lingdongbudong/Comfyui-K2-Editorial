@@ -2663,7 +2663,7 @@ function withTimeout(promise, ms, label) {
    finally 就永远不执行，之后每次点击都被静默拦掉 —— 表现就是「点了一点反应都没有」。
    改成时间戳：超过 20 秒自动视为失效，允许重试。 */
 // 版本埋点：面板打不开时让用户按 F12 就能确认浏览器加载的是哪一版 JS
-const PANEL_VER = "1.22.1";
+const PANEL_VER = "1.22.2";
 console.log("[K2Editorial] 面板脚本 v" + PANEL_VER + " 已加载");
 
 let _openingSince = 0;

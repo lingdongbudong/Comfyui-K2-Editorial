@@ -14,6 +14,9 @@
   · 角色服装预设 character_outfits.json（每角色 2 套原作服装，tag 式）
   · 服装库      outfit_library.json（11 类，tag 式 + level）
   · 角色图      thumbs/<thumb>.webp（均 9 KB）
+  · 本机扩展    `presets/anima/outfit_library.local.json`（可选，已 .gitignore）：
+               由 tools/sync_local_outfits.py 从 Anima 完整库同步，按 id 覆盖/追加在服装库上。
+               **没装 Anima 时也能用 V6 的全部新服装**（内置快照按公开口径只含 SFW L0–L1）。
   ⚠ 内置副本 `presets/anima/` 是**打包时快照**（角色 2432 / 图 2432 / 服装库 135 套），
     不跟 Anima 自动同步；要更新快照得重新打包，别指望它自己变。
 
@@ -35,6 +38,11 @@ ANIMA_DIR_NAME = "Comfyui-Anima-Wardrobe-V6"
 BUNDLE_DATA = os.path.join(HERE, "presets", "anima")
 BUNDLE_THUMBS = os.path.join(HERE, "thumbs", "anima")
 BUNDLE_MARK = os.path.join(BUNDLE_DATA, "_bundle.json")
+
+# 本机扩展（不随仓库分发，见 .gitignore）：没装 Anima 时把 V6 的完整/新增服装叠加到快照上。
+# 由 tools/sync_local_outfits.py 生成；文件不存在时行为与旧版完全一致。
+LOCAL_OUTFIT_FILE = os.path.join(BUNDLE_DATA, "outfit_library.local.json")
+_MERGED_OUTFITS: dict = {}
 
 # 本地手写角色的 id → Anima 官方 tag。手写版质量更高所以优先，
 # 但服装预设、角色图这些还得回 Anima 那边按官方 tag 找。
@@ -266,6 +274,8 @@ def status() -> dict:
         "source": src[0][0] if src else "none",
         "chars": len(index()) if src else 0,
         "thumbs": _bundle_thumb_count(),
+        "outfits": len(outfit_data().get("outfits") or []) if src else 0,
+        "local_outfits": len((_read_json_cached(LOCAL_OUTFIT_FILE) or {}).get("outfits") or []),
         "built_at": meta.get("built_at", ""),
     }
 
@@ -323,6 +333,99 @@ def _load(name: str):
         _CACHE[path] = (mt, data)
         return data
     return None
+
+
+def _read_json_cached(path: str):
+    """按文件指纹缓存读 JSON；文件不在/损坏返回 None。"""
+    if not os.path.isfile(path):
+        return None
+    mt = _stamp(path)
+    hit = _CACHE.get(path)
+    if hit and hit[0] == mt:
+        return hit[1]
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except Exception:
+        return None
+    _CACHE[path] = (mt, data)
+    return data
+
+
+def _merge_outfit_lib(base: dict, extra: dict) -> dict:
+    """把扩展服装库叠到 base 上：同 id 以扩展为准，新 id 追加在后。
+
+    base  = 内置 SFW 快照（或实时 V6 库）
+    extra = presets/anima/outfit_library.local.json（V6 完整库副本）
+    `_meta.count / counts / categories / seasons / updated_at` 都按合并结果重算。
+    """
+    base = base if isinstance(base, dict) else {}
+    extra = extra if isinstance(extra, dict) else {}
+    bo = [o for o in (base.get("outfits") or []) if isinstance(o, dict) and o.get("id")]
+    eo = [o for o in (extra.get("outfits") or []) if isinstance(o, dict) and o.get("id")]
+    by_id = {o["id"]: o for o in bo}
+    order = [o["id"] for o in bo]
+    added = replaced = 0
+    for o in eo:
+        oid = o["id"]
+        if oid not in by_id:
+            order.append(oid)
+            added += 1
+        elif by_id[oid] != o:
+            replaced += 1
+        by_id[oid] = o
+    outfits = [by_id[i] for i in order]
+    bm = dict(base.get("_meta") or {})
+    em = extra.get("_meta") or {}
+    cats: dict = {}
+    cat_order: list[str] = []
+    for c in list(bm.get("categories") or []) + list(em.get("categories") or []):
+        if isinstance(c, dict) and c.get("id"):
+            if c["id"] not in cats:
+                cat_order.append(c["id"])
+            cats[c["id"]] = c
+    counts: dict = {}
+    for o in outfits:
+        k = o.get("cat", "")
+        counts[k] = counts.get(k, 0) + 1
+    bm.update({
+        "count": len(outfits),
+        "counts": counts,
+        "updated_at": em.get("updated_at") or bm.get("updated_at", ""),
+    })
+    if cat_order:
+        bm["categories"] = [cats[i] for i in cat_order]
+    if em.get("seasons"):
+        bm["seasons"] = em["seasons"]
+    if bm.get("active") and bm["active"] not in by_id:
+        bm["active"] = ""
+    if added or replaced:
+        # 已超出内置 SFW 快照范围：去掉 sfw_bundle 声明，标明本机扩展了几套
+        bm.pop("sfw_bundle", None)
+        bm["local_overlay"] = {
+            "file": os.path.basename(LOCAL_OUTFIT_FILE),
+            "added": added, "replaced": replaced, "count": len(outfits),
+            "updated_at": em.get("updated_at", ""),
+        }
+    return {"_meta": bm, "outfits": outfits}
+
+
+def outfit_data() -> dict:
+    """当前生效的服装库 = 基础库（实时 > 内置快照）+ 可选本机扩展。
+
+    改 outfit_library.local.json 不需要重启：按文件指纹缓存，下一次取数即刷新。
+    """
+    base = _load("outfit_library.json") or {}
+    extra = _read_json_cached(LOCAL_OUTFIT_FILE)
+    if not isinstance(extra, dict) or not extra.get("outfits"):
+        return base
+    key = (id(base), _stamp(LOCAL_OUTFIT_FILE), id(extra))
+    hit = _MERGED_OUTFITS.get("v")
+    if hit and hit[0] == key:
+        return hit[1]
+    merged = _merge_outfit_lib(base, extra)
+    _MERGED_OUTFITS["v"] = (key, merged)
+    return merged
 
 
 def _work_label(slug: str) -> str:
@@ -488,7 +591,7 @@ def works() -> list[dict]:
 
 
 def outfit_library() -> list[dict]:
-    d = _load("outfit_library.json") or {}
+    d = outfit_data()
     return [{"id": o["id"], "zh": o.get("zh", o["id"]), "cat": o.get("cat", ""),
              "tags": o.get("tags") or [], "level": o.get("level", 0),
              "note": o.get("note", ""), "season": o.get("season", "")}
@@ -496,7 +599,7 @@ def outfit_library() -> list[dict]:
 
 
 def outfit_categories() -> list[dict]:
-    d = _load("outfit_library.json") or {}
+    d = outfit_data()
     return [{"id": c["id"], "zh": c["zh"]} for c in
             ((d.get("_meta") or {}).get("categories") or [])]
 
@@ -506,7 +609,7 @@ _SEASON_ZH = [("spring", "春"), ("summer", "夏"), ("autumn", "秋"), ("winter"
 
 def outfit_seasons() -> list[dict]:
     """服装库的季节筛选档（v1.21.12）：_meta.seasons 优先，缺省给固定四季。"""
-    d = _load("outfit_library.json") or {}
+    d = outfit_data()
     got = (d.get("_meta") or {}).get("seasons") or []
     by = {s.get("id"): s.get("zh", "") for s in got if isinstance(s, dict)}
     return [{"id": k, "zh": by.get(k) or zh} for k, zh in _SEASON_ZH]
