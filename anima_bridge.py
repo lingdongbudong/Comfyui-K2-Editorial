@@ -157,13 +157,16 @@ COLOR_MAP = {
     "pink": "dusty rose and pale pink", "purple": "deep violet and muted lavender",
     "violet": "deep violet and muted lavender", "green": "deep teal and moss green",
     "orange": "burnt orange and warm amber",
+    # 玛奇玛金瞳（2026-12-08）：anima 库里她的 eyes 字段改成了 golden，
+    # 没有这条映射时调色段/缝线色会回落到发色（红），金色丢掉。
+    "golden": "champagne gold and warm amber",
 }
 SHORT_COLOR = {
     "blue": "cobalt", "aqua": "aqua", "cyan": "aqua", "black": "graphite",
     "brown": "umber", "blonde": "champagne", "yellow": "champagne", "red": "crimson",
     "silver": "platinum", "grey": "platinum", "gray": "platinum", "white": "ivory",
     "pink": "rose", "purple": "violet", "violet": "violet", "green": "teal",
-    "orange": "amber",
+    "orange": "amber", "golden": "champagne",
 }
 WORK_LABEL = {
     "genshin impact": "Genshin Impact", "honkai: star rail": "Honkai: Star Rail",
@@ -488,13 +491,25 @@ def outfit_library() -> list[dict]:
     d = _load("outfit_library.json") or {}
     return [{"id": o["id"], "zh": o.get("zh", o["id"]), "cat": o.get("cat", ""),
              "tags": o.get("tags") or [], "level": o.get("level", 0),
-             "note": o.get("note", "")} for o in (d.get("outfits") or [])]
+             "note": o.get("note", ""), "season": o.get("season", "")}
+            for o in (d.get("outfits") or [])]
 
 
 def outfit_categories() -> list[dict]:
     d = _load("outfit_library.json") or {}
     return [{"id": c["id"], "zh": c["zh"]} for c in
             ((d.get("_meta") or {}).get("categories") or [])]
+
+
+_SEASON_ZH = [("spring", "春"), ("summer", "夏"), ("autumn", "秋"), ("winter", "冬")]
+
+
+def outfit_seasons() -> list[dict]:
+    """服装库的季节筛选档（v1.21.12）：_meta.seasons 优先，缺省给固定四季。"""
+    d = _load("outfit_library.json") or {}
+    got = (d.get("_meta") or {}).get("seasons") or []
+    by = {s.get("id"): s.get("zh", "") for s in got if isinstance(s, dict)}
+    return [{"id": k, "zh": by.get(k) or zh} for k, zh in _SEASON_ZH]
 
 
 _COUNT_CACHE: dict = {}

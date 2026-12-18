@@ -153,8 +153,27 @@ SERIES_ZH = [
     ("dly9", "竖屏日常"),
     ("date9", "约会"),
     ("scene_misc", "场景合集"), ("short_misc", "短提示杂项"), ("poster", "平面海报"),
-    ("v2", "新增 V2"), ("ly", "流萤场景"), ("pending74", "待判定批次"),
+    ("v2", "新增 V2"), ("v3", "新增 V3"), ("ly", "流萤场景"), ("pending74", "待判定批次"),
 ]
+# 季节维度（v1.21.12）：面板「季节」一行只认这四档；自动判定 + motif_seasons.json 手工覆盖
+SEASONS_ZH = [("spring", "春"), ("summer", "夏"), ("autumn", "秋"), ("winter", "冬")]
+SEASON_RULES = {
+    "spring": r"\b(spring|springtime|vernal|cherry blossoms?|sakura|peach blossoms?)\b",
+    "summer": r"\b(summer|summertime|midsummer|sunflowers?|cicadas?|heat haze)\b",
+    "autumn": r"\b(autumn|autumnal|maple(s| leaves?)?|ginkgo|harvest|fallen leaves)\b",
+    "winter": r"\b(winter|wintry|wintertime|snowfall|snow-covered|snowfield|"
+              r"snow(y)?|first snow|frost(y)?|frozen|christmas)\b",
+}
+
+
+def seasons_of(raw: str) -> list[str]:
+    """按正文关键词判季节（可多选）。只扫内容段，负向段会写 "no snow" 造成假阳性。"""
+    paras = [p for p in raw.split("\n\n") if p.strip()]
+    content = [p for p in paras if not p.lstrip().lower().startswith("no ")]
+    if len(content) >= 3:
+        content = content[:-1]
+    low = "\n\n".join(content).lower()
+    return [k for k, pat in SEASON_RULES.items() if re.search(pat, low)]
 TAG_ZH = {"interior": "室内", "exterior": "室外", "night": "夜间", "day": "白昼",
           "nature": "自然", "street": "街道", "architecture": "建筑", "season": "季节",
           "weapon": "兵器", "magic": "魔法",
@@ -239,6 +258,16 @@ def main() -> int:
     if os.path.exists(REF):
         raw_r = json.load(open(REF, encoding="utf-8"))
         ref_of = {k: v for k, v in raw_r.items() if not k.startswith("_")}
+    # 季节覆盖（手工 / 中文母题的显式季节）：{id: ["winter"]}
+    season_override = {}
+    seasonp = os.path.join(HERE, "presets", "motif_seasons.json")
+    if os.path.exists(seasonp):
+        try:
+            raw_szn = json.load(open(seasonp, encoding="utf-8"))
+            season_override = {k: v for k, v in raw_szn.items()
+                               if not k.startswith("_") and isinstance(v, list)}
+        except Exception as exc:
+            print(f"  !! motif_seasons.json 读取失败：{exc}")
 
     for s in seeds:
         dst = os.path.join(MOTIF_THUMBS, f"{s['id']}.webp")
@@ -263,6 +292,9 @@ def main() -> int:
         branch = ("poster" if s.get("branch") == "poster" else
                   "short" if s.get("branch") == "short" else "scene")
         bzh = {"poster": "平面海报", "short": "短提示词", "scene": "3D 场景"}[branch]
+        # 季节：手工覆盖 > 中文母题 seed 自带 seasons > 英文正文关键词自动判定
+        seasons = (season_override.get(s["id"]) or s.get("seasons")
+                   or seasons_of(s["raw"]) or [])
         # 母题正文里真正「要画进画面」的文字（不是 title 字段，短提示词多为
         # the exact title “X” / large English words “X” 这类写法，title 是空的）
         disp_all = A.find_display_text(s["raw"])
@@ -286,6 +318,7 @@ def main() -> int:
             # 而不是折进「竖屏 → 3:4」的粗映射（竖屏日常 dly9 这批要用）。
             "ratio_exact": bool(s.get("ratio_exact")),
             "tags": tags_override.get(s["id"]) or tags_of(s["raw"]),
+            "seasons": seasons,
             "branch": branch,
             "branch_zh": bzh,
             "workflow": s.get("workflow") or (
@@ -332,10 +365,17 @@ def main() -> int:
                     "count": sum(1 for m in motifs if m.get("series") == k)}
                    for k, zh in SERIES_ZH
                    if any(m.get("series") == k for m in motifs)],
+        # 季节维度（春 / 夏 / 秋 / 冬）：面板「季节」一行 chips 的数据源
+        "seasons": [{"key": k, "zh": zh,
+                     "count": sum(1 for m in motifs if k in (m.get("seasons") or []))}
+                    for k, zh in SEASONS_ZH
+                    if any(k in (m.get("seasons") or []) for m in motifs)],
         # 「新增」只算非 V2；V2 那批单独由 added_v2_count 驱动「新增V2」chip。
         # 前端 addedN 优先读 added_count，这里不排 V2 会让两个 chip 数字重叠。
-        "added_count": sum(1 for m in motifs if m.get("added") and m.get("batch") != "v2"),
+        "added_count": sum(1 for m in motifs if m.get("added")
+                           and m.get("batch") not in ("v2", "v3")),
         "added_v2_count": sum(1 for m in motifs if m.get("batch") == "v2"),
+        "added_v3_count": sum(1 for m in motifs if m.get("batch") == "v3"),
         "characters": [
             {
                 "id": k,

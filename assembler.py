@@ -653,10 +653,16 @@ _ZONE_KW = {
             "veil", "necktie"),
 }
 # 取景：只看到上半身的母题，别再往下写
+# 2026-12-18 补：framed to the waist / framed below the chest / close half-body 这批
+#   写法原来一条都不命中 → 落到默认 upper+lower → 给特写/人像母题写进裙子裤子，
+#   模型为了把下装画出来把取景往下拉成中远景。
 _FRAME_UPPER = re.compile(
     r"\b(?:close-up|close up|head and shoulders|upper chest|upper body|bust shot|"
     r"waist[- ]up|chest[- ]up|cropped at the (?:waist|hip)|from the chest|portrait crop|"
-    r"face and shoulders|half[- ]length portrait)\b", re.I)
+    r"face and shoulders|half[- ]length portrait|"
+    r"framed to the waist|framed below the chest|framed above the chest|"
+    r"framed at the (?:waist|chest)|framed close|"
+    r"close(?:-ish)? half[- ]body)\b", re.I)
 _FRAME_FULL = re.compile(
     r"\b(?:full[- ]body|head to toe|whole body|entire figure|full[- ]length|"
     r"from head to (?:toe|foot)|standing on|her feet|both feet|sitting on|legs (?:dangl|hang))\b",
@@ -728,12 +734,46 @@ def zone_map(tags: list[str] | None) -> dict[str, list[str]]:
     return {z: out[z] for z in _ZONE_ORDER if z in out}
 
 
+# 显式取景句（"framed to the waist / framed below the chest / framed to the knees …"）优先：
+# 正文里 "standing on a balcony" / "sitting on a bench" 是位置姿态不是取景，旧逻辑会把
+# 它们当全身证据（_FRAME_FULL）→ 给 waist-up 人像写进靴子/袜子，模型为了画出鞋把镜头拉远。
+_FRAMED_CLAUSE = re.compile(r"\bframed\s+(?:to|from|above|below|at|close|head to)[^.;\n]*", re.I)
+
+
+def _explicit_frame(text: str) -> set[str] | None:
+    """识别显式取景句（"framed to the waist" 等）→ 需要的部位；不是这批写法返回 None。
+
+    只认明确的下边界写法；老的 6 条 "framed from head to waist / framed from knee up"
+    不在此列，继续走旧逻辑，避免改动既有母题分档。
+    """
+    m = _FRAMED_CLAUSE.search(text or "")
+    if not m:
+        return None
+    seg = m.group(0).lower()
+    if re.search(r"head to (?:feet|toe)", seg):
+        return {"upper", "lower", "leg", "foot"}
+    if re.search(r"framed close|framed to the waist|framed below the chest|"
+                 r"framed above the chest|framed at the (?:waist|chest)|"
+                 r"framed from the waist", seg):
+        return {"upper"}
+    if re.search(r"framed (?:to|from|above|below)\s*(?:the\s|head\s+to\s+)?(?:mid-thigh|the knees|knees|mid-calf|below the knees|above the knees)|"
+                 r"mid-thigh|mid-calf|the knees|below the knees|above the knees", seg):
+        # 取景到膝/大腿 → 裙与连裤袜（腿）可见；不写鞋靴（鞋要露脚，会把镜头拉远）
+        return {"upper", "lower", "leg"}
+    return None
+
+
 def frame_zones(text: str) -> set[str]:
     """取景决定「这条母题要写哪些部位」。
 
-    特写（close-up / upper chest）→ 只上装；全身（full body / 站在地上 / 脚）→ 全写；
+    特写（close-up / upper chest / framed to the waist / framed below the chest）→ 只上装；
+    膝上/大腿取景（framed to the knees / mid-thigh）→ 上装 + 下装 + 腿（不写鞋靴）；
+    全身（full body / framed head to feet / 站在地上 / 脚）→ 全写；
     其余默认只写核心部位（上装 + 下装）：宁可多写一套下装，也不要把裙子丢掉。
     """
+    ef = _explicit_frame(text)
+    if ef:
+        return ef
     if _FRAME_UPPER.search(text) and not _FRAME_FULL.search(text):
         return {"upper"}
     if _FRAME_FULL.search(text):
@@ -762,6 +802,10 @@ def motif_zones(motif_text: str, log: list[str] | None = None) -> set[str]:
             if any(k in low for k in kws):
                 zones.add(zone)
     frame = frame_zones(text)
+    if _explicit_frame(text):
+        # v1.22.1：显式取景句（framed to the knees / below the chest …）直接定部位——
+        # 母题自带服装描写只用来补配饰，不再把旧服装里的靴子/袜子带回来。
+        return frame | (zones & {"acc"})
     if zones:
         # 特写取景 → 只写上半身（母题提到配饰才带配饰）；
         # 其余情况以取景的「核心部位」为准，母题描述只补腿/鞋/配饰这类外围部位。

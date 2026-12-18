@@ -318,7 +318,7 @@ class K2EditorialBuilder:
         seed_list = seed_choices()
         return {
             "required": {
-                "随机种子": ("INT", {"default": 0, "min": 0, "max": 0xFFFFFFFF}),
+                "随机种子": ("INT", {"default": 1, "min": 0, "max": 0xFFFFFFFF}),
                 "每次重随机": ("BOOLEAN", {"default": True}),
             },
             "optional": {
@@ -703,6 +703,7 @@ def register_routes() -> None:
             "character": B.char_outfits(key) if key else [],
             "library": B.outfit_library(),
             "categories": B.outfit_categories(),
+            "seasons": B.outfit_seasons(),
         })
 
     @routes.get(ROUTE + "/manifest")
@@ -800,6 +801,16 @@ def register_routes() -> None:
         no_outfit = q.get("lora", "").lower() in ("1", "true", "yes")
         hair_lock = q.get("hairlock", "").lower() in ("1", "true", "yes")
         mode = "title" if q.get("mode", "").lower() in ("title", "title_only") else "all"
+        override = q.get("override", "")
+        # 面板里改过正文（写进「覆盖提示词」）再刷新预览时，优先返回改了的那版
+        if override.strip():
+            text = override.strip()
+            npar = len([p for p in text.split("\n\n") if p.strip()])
+            return web.json_response({
+                "ok": True, "text": text, "log": ["使用覆盖提示词（预览）"],
+                "outfit_tags": [], "words": len(text.split()), "paras": npar,
+                "pct": "—", "issues": [],
+            })
         tags: list[str] = []
         if item.startswith("char:"):
             tags = B.outfit_tags("char", item[5:], char)

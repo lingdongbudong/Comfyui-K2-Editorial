@@ -7,7 +7,9 @@
  * 右侧固定预览栏：角色 / 版型 / 单品 / 场景 + 画幅 + 动作按钮。
  *
  * 口径：
- *   · 同一个设置只留一个入口 —— 五个控件在节点上折叠隐藏，只在面板里选。
+ *   · 同一个设置只留一个入口 —— 角色 / 母题 / 画幅 / 服装 / 单品等仍在节点上折叠隐藏，只在面板里选。
+ *     例外（v1.21.10）：随机种子 / 每次重随机 / 画面英文文字 / 画面不显示英文 / 画面文字模式
+ *     直接露在节点上，第一次用插件不进面板也能定种子和画内文字。
  *   · 隐藏不能丢值 —— 节点正文用 onDrawForeground 画摘要。
  *   · ⚠️ 多行 STRING 是 DOM 控件，必须同时关 element，只归零 computeSize 藏不住。
  *   · 选中/搜索一律就地切换或分页请求，不整页重建（重建会丢焦点、滚回顶部）。
@@ -17,9 +19,12 @@ import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
 
 const NODE_NAME = "K2EditorialBuilder";
-const HIDDEN = ["随机种子", "每次重随机", "角色", "母题", "画幅", "服装", "单品",
-                "覆盖提示词", "画面英文文字", "画面不显示英文", "画面文字模式",
+const HIDDEN = ["角色", "母题", "画幅", "服装", "单品",
+                "覆盖提示词",
                 "角色随机池", "角色随机作品", "场景随机池", "LORA服装触发词"];
+// v1.21.10：「随机种子」「每次重随机」「画面英文文字」「画面不显示英文」「画面文字模式」
+//   从隐藏区挪到节点上直接可见（第一次用插件不用进面板就能定种子 / 定画内文字）。
+//   它们仍是普通控件，getW/setW 与面板双向同步不变。
 // ⚠ 别把「⚙ 打开设置面板」放进 HIDDEN：Nodes 2.0 下按钮就是个名为该字符串的 button widget，
 //   放进来会被自己隐藏掉（曾经出现过：列表里留着它 → Vue 把按钮当隐藏控件）。
 const BTN_LABEL = "⚙ 打开设置面板";
@@ -84,7 +89,7 @@ const STATE = {
     costume: "自动（跟随母题）", item: "",
     text: "", edited: false, showText: false,
     q: "", work: "", offset: 0, total: 0, works: [], chars: [],
-    outfits: null, outfitCat: "", charMeta: null, allTotal: 0,
+    outfits: null, outfitCat: "", outfitSeason: "", charMeta: null, allTotal: 0,
     favs: { characters: [], costumes: [], motifs: [], works: [] },
     favOnlyCostume: false, favOnlyMotif: false, motifAspect: "", motifBranch: "",
     motifRef: "",               // 人物参考图模式：front = 正面全身 / sheet = 四视图
@@ -93,17 +98,18 @@ const STATE = {
        单选时代没法问「室内 + 夜间」，只能一个个试。 */
     motifTags: new Set(), motifGenres: new Set(), motifSeries: new Set(),
     motifShots: new Set(),      // 景别：特写 / 近景 / 中景 / 远景 / 超远景
+    motifSeasons: new Set(),    // 季节（v1.21.12）：春 / 夏 / 秋 / 冬
     motifView: "group",         // group = 按风格系列分组平铺 / grid = 全部平铺
     motifMulti: false,          // 分类多选总开关（默认关 = 同维度单选）
-    motifLast: { tags: "", genres: "", series: "", shots: "" },   // 各维度最后点的一项，关多选时只留它
-    addedOnly: false,           // 场景页：只看新增（入库批次）
+    motifLast: { tags: "", genres: "", series: "", shots: "", seasons: "" },   // 各维度最后点的一项，关多选时只留它
     addedV2Only: false,         // 场景页：只看新增 V2（2026-12-02 那一批，manifest.batch === "v2"）
+    addedV3Only: false,         // 场景页：只看新增 V3（2026-12-17 那批 118 条短提示词母题，manifest.batch === "v3"）
     displayText: "", noText: false, lora: false, hairlock: false,
     /* 随机池：模式写回节点（可复现），勾选的场景 id 存服务端（可能几百条） */
     charPool: "关闭", charPoolWork: "", motifPool: "关闭", picks: [],
     locks: {},
     _syncedAspect: "",          // 上次同步到参数节点的画幅，避免每次点选都重复写
-    seedMode: "random", seed: 0,   // 随机种子：random = 每次运行换一个 / fixed = 固定可复现
+    seedMode: "random", seed: 1,   // 随机种子：random = 每次运行换一个 / fixed = 固定可复现
 };
 
 /* ---------------- 场景页滚动记忆（只在面板开着期间有效，不写盘） ----------------
@@ -254,10 +260,17 @@ function setW(node, name, val) {
 /* Nodes 2.0（Vue 网格渲染）检测：官方前端 1.58.7 起节点内部是 DOM 网格，
    canvas 自绘（onDrawForeground）会被高度为 0 的祖先裁掉，所以摘要也必须走 DOM。 */
 function isVueNodes() {
+    // ① 首选前端内部的权威开关：LiteGraph.vueNodesMode 随「现代节点设计」实时同步，
+    //   不受设置是否加载完 / extensionManager 时机影响（v1.21.11 实测 setting 路径可能拿不到）。
+    try {
+        const lg = globalThis.LiteGraph;
+        if (lg && typeof lg.vueNodesMode === "boolean") return lg.vueNodesMode;
+    } catch (e) { /* ignore */ }
+    // ② 退回读设置项
     try {
         const st = app?.extensionManager?.setting;
         const v = st?.get?.("Comfy.VueNodes.Enabled");
-        if (v !== undefined && v !== null) return !!v;
+        if (typeof v === "boolean") return v;
     } catch (e) { /* 老前端没有 setting 接口 */ }
     return false;
 }
@@ -1554,10 +1567,32 @@ async function renderCostumePage() {
     (STATE.outfits.categories || []).forEach((cat) => mkChip(cat.id, cat.zh));
     page.appendChild(chips);
 
+    /* 季节筛选（v1.21.12）：春夏秋冬各 20 套，与品类是 AND 关系 */
+    const seasonList = STATE.outfits.seasons || [];
+    if (seasonList.length) {
+        const sWrap = el("div", "k2ed-row");
+        sWrap.appendChild(el("span", "k2ed-lbl", "季节"));
+        const sChips = el("div", "k2ed-chips");
+        const mkS = (id, label) => {
+            const b = el("button", "", label);
+            b.className = "k2ed-chip" + (STATE.outfitSeason === id ? " on" : "");
+            b.onclick = () => { STATE.outfitSeason = id; renderCostumePage(); };
+            sChips.appendChild(b);
+        };
+        mkS("", "全部");
+        seasonList.forEach((sd) => {
+            const n = (STATE.outfits.library || []).filter((o) => o.season === sd.id).length;
+            if (n) mkS(sd.id, `${sd.zh} ${n}`);
+        });
+        sWrap.appendChild(sChips);
+        page.appendChild(sWrap);
+    }
+
     const g3 = el("div", "");
     g3.className = "k2ed-grid co";
     (STATE.outfits.library || [])
         .filter((o) => !STATE.outfitCat || o.cat === STATE.outfitCat)
+        .filter((o) => !STATE.outfitSeason || o.season === STATE.outfitSeason)
         .forEach((o) => {
             const id = "lib:" + o.id;
             const fid = "lib:" + o.id;
@@ -1703,8 +1738,8 @@ function renderMotifPage() {
         page.querySelectorAll(".k2ed-chip[data-k]").forEach((b) => {
             const k = b.dataset.k, v = b.dataset.v;
             const on = k === "fav" ? STATE.favOnlyMotif
-                : k === "added" ? STATE.addedOnly
                 : k === "addedv2" ? STATE.addedV2Only
+                : k === "addedv3" ? STATE.addedV3Only
                 : k === "multi" ? STATE.motifMulti
                 : k === "view" ? STATE.motifView === v
                     : k === "ref" ? STATE.motifRef === v
@@ -1714,6 +1749,7 @@ function renderMotifPage() {
                                 : k === "genre" ? STATE.motifGenres.has(v)
                                     : k === "series" ? STATE.motifSeries.has(v)
                                         : k === "shot" ? STATE.motifShots.has(v)
+                                    : k === "season" ? STATE.motifSeasons.has(v)
                                             : false;
             b.classList.toggle("on", on);
         });
@@ -1739,25 +1775,23 @@ function renderMotifPage() {
     mkChip(STATE.favOnlyMotif, `★ 收藏（${favs.length}）`, () => {
         STATE.favOnlyMotif = !STATE.favOnlyMotif; repaintFilters();
     }, rowView, "fav");
-    /* 只看新增：manifest 里 added 有值的母题（按入库批次标记）
-       ⚠ V2 批次单独一档（batch === "v2"）：「新增」chip 只算非 V2，
-       否则两个按钮数字重叠、点进去还混着另一批。 */
+    /* 只看新增批次（v1.21.12：去掉泛「新增」chip，只留 V2 / V3 两档，三档互斥）
+       v2 = 2026-12-02 那批；v3 = 2026-12-17 那批 118 条短提示词。 */
     const v2N = MAN.added_v2_count || MAN.motifs.filter((m) => m.batch === "v2").length;
-    const addedN = MAN.added_count
-        || MAN.motifs.filter((m) => m.added && m.batch !== "v2").length;
-    if (addedN) {
-        mkChip(STATE.addedOnly, `✦ 新增（${addedN}）`, () => {
-            STATE.addedOnly = !STATE.addedOnly;
-            if (STATE.addedOnly) STATE.addedV2Only = false;   // 两个新增视图互斥
-            repaintFilters();
-        }, rowView, "added");
-    }
+    const v3N = MAN.added_v3_count || MAN.motifs.filter((m) => m.batch === "v3").length;
     if (v2N) {
         mkChip(STATE.addedV2Only, `✦ 新增V2（${v2N}）`, () => {
             STATE.addedV2Only = !STATE.addedV2Only;
-            if (STATE.addedV2Only) STATE.addedOnly = false;
+            if (STATE.addedV2Only) STATE.addedV3Only = false;
             repaintFilters();
         }, rowView, "addedv2");
+    }
+    if (v3N) {
+        mkChip(STATE.addedV3Only, `✦ 新增V3（${v3N}）`, () => {
+            STATE.addedV3Only = !STATE.addedV3Only;
+            if (STATE.addedV3Only) STATE.addedV2Only = false;
+            repaintFilters();
+        }, rowView, "addedv3");
     }
     rowView.appendChild(el("span", "k2ed-sep"));
     rowView.appendChild(el("span", "k2ed-sublbl", "分类"));
@@ -1792,7 +1826,8 @@ function renderMotifPage() {
         /* 关掉多选时每个维度只留最后点的那一个，行为可预测 */
         if (!STATE.motifMulti) {
             [["tags", STATE.motifTags], ["genres", STATE.motifGenres],
-             ["series", STATE.motifSeries], ["shots", STATE.motifShots]].forEach(([k, set]) => {
+             ["series", STATE.motifSeries], ["shots", STATE.motifShots],
+             ["seasons", STATE.motifSeasons]].forEach(([k, set]) => {
                 if (set.size > 1) {
                     const keep = STATE.motifLast[k];
                     set.clear();
@@ -1805,14 +1840,16 @@ function renderMotifPage() {
     }, rowAsp, "multi", "1");
     if (STATE.motifQ || STATE.motifTags.size || STATE.motifGenres.size
             || STATE.motifSeries.size || STATE.motifShots.size
-            || STATE.motifRef || STATE.addedOnly || STATE.addedV2Only) {
+            || STATE.motifSeasons.size
+            || STATE.motifRef || STATE.addedV2Only || STATE.addedV3Only) {
         mkChip(false, "✕ 清除筛选", () => {
             STATE.motifQ = "";
             STATE.motifTags.clear(); STATE.motifGenres.clear();
             STATE.motifSeries.clear(); STATE.motifShots.clear();
+            STATE.motifSeasons.clear();
             STATE.motifRef = "";
-            STATE.addedOnly = false;
             STATE.addedV2Only = false;
+            STATE.addedV3Only = false;
             renderMotifPage();
             PANEL?.stat("筛选已清除");
         }, rowAsp);
@@ -1858,6 +1895,16 @@ function renderMotifPage() {
                 pick("genres", STATE.motifGenres, g.key);
                 repaintFilters();
             }, genresRow, "genre", g.key);
+        });
+    }
+    /* 行 4.5：季节（v1.21.12）：build_manifest 按正文关键词自动判 + motif_seasons.json 覆盖 */
+    if ((MAN.seasons || []).length) {
+        const seasonRow = mkRow("季节");
+        MAN.seasons.forEach((s) => {
+            mkChip(STATE.motifSeasons.has(s.key), `${s.zh} ${s.count}`, () => {
+                pick("seasons", STATE.motifSeasons, s.key);
+                repaintFilters();
+            }, seasonRow, "season", s.key);
         });
     }
     /* 行 5：场景标签（多数由 build_manifest 按正文关键词生成；「坐姿」是 motif_tags.json 手工标注，
@@ -1935,8 +1982,10 @@ function renderMotifPage() {
     };
     const filtered = () => MAN.motifs
         .filter((m) => !STATE.favOnlyMotif || favs.includes(m.id))
-        .filter((m) => !STATE.addedOnly || (m.added && m.batch !== "v2"))
         .filter((m) => !STATE.addedV2Only || m.batch === "v2")
+        .filter((m) => !STATE.addedV3Only || m.batch === "v3")
+        .filter((m) => !STATE.motifSeasons.size
+            || (m.seasons || []).some((s) => STATE.motifSeasons.has(s)))
         .filter((m) => !STATE.motifBranch || (m.branch || "scene") === STATE.motifBranch)
         .filter((m) => !STATE.motifAspect || (m.aspect || "landscape") === STATE.motifAspect)
         .filter((m) => !STATE.motifTags.size || (m.tags || []).some((t) => STATE.motifTags.has(t)))
@@ -2232,7 +2281,8 @@ async function renderSide() {
         }
         mo.appendChild(el("div", "ttl", m.zh || m.title || m.id));
         if (m.title) mo.appendChild(el("div", "k2ed-en", m.title));
-        mo.appendChild(el("div", "k2ed-meta", `${m.words} 词 · ${m.paras} 段`));
+        mo.appendChild(el("div", "k2ed-meta",
+            `${m.words} 词 · ${m.paras} 段`));
         const AZ = { landscape: "横屏", portrait: "竖屏",
                      both: "通用", square: "方屏" };
         mo.appendChild(el("div", "k2ed-meta",
@@ -2251,7 +2301,6 @@ async function renderSide() {
                     : "短提示词分支：保留 4–8 段短句构图，只换身份并追加一句服装说明。"));
         }
 
-        /* 画面英文：可编辑，写回节点；显示母题真正的画内原文与中文释义 */
         const headRow = el("div", "display:flex;align-items:center;justify-content:space-between;gap:8px");
         headRow.appendChild(el("div", "k2ed-lbl", "画面英文（留空 = 用母题原文）"));
         const ntLabel = el("label", "k2ed-lbl");
@@ -2421,6 +2470,8 @@ async function doGenerate() {
     if (chk?.bad) PANEL.stat(`⚠ 角色自检：${chk.text}　|　生成中…`, "warn");
     else PANEL.stat("生成中…");
     try {
+        const taEl = PANEL.panel.querySelector("#k2ed-ta");
+        const override = (STATE.edited && taEl) ? taEl.value : "";
         const q = new URLSearchParams({
             motif: STATE.motif, char: STATE.char, aspect: STATE.aspect,
             costume: STATE.costume || MAN.auto, item: STATE.item || "",
@@ -2428,13 +2479,14 @@ async function doGenerate() {
             notext: STATE.noText ? "1" : "",
             lora: STATE.lora ? "1" : "",
             hairlock: STATE.hairlock ? "1" : "",
+            override: override || "",
         });
         const r = await api.fetchApi("/k2ed/build?" + q.toString());
         const d = await r.json();
         if (!d.ok) { PANEL.stat("失败：" + d.error); return; }
         STATE.text = d.text;
-        STATE.edited = false;
-        PANEL.panel.querySelector("#k2ed-ta").value = d.text;
+        STATE.edited = !!override;          // 改了正文再刷新：保持「已编辑」，别把覆盖提示词清掉
+        taEl.value = d.text;
         if (!STATE.showText) toggleText(true);
         PANEL.stat(`已生成 ${d.words} 词 / ${d.paras} 段 / 色盘 ${d.pct}`
             + (d.outfit_tags?.length ? `　单品 ${d.outfit_tags.length} 条` : "")
@@ -2611,7 +2663,7 @@ function withTimeout(promise, ms, label) {
    finally 就永远不执行，之后每次点击都被静默拦掉 —— 表现就是「点了一点反应都没有」。
    改成时间戳：超过 20 秒自动视为失效，允许重试。 */
 // 版本埋点：面板打不开时让用户按 F12 就能确认浏览器加载的是哪一版 JS
-const PANEL_VER = "1.21.9";
+const PANEL_VER = "1.22.1";
 console.log("[K2Editorial] 面板脚本 v" + PANEL_VER + " 已加载");
 
 let _openingSince = 0;
@@ -2813,11 +2865,16 @@ app.registerExtension({
                     console.log("[K2Editorial] DOM 按钮点击 → openPanel");
                     openPanel(this);
                 });
+                const openCb = () => openPanel(this);
                 if (typeof this.addDOMWidget === "function") {
-                    this.addDOMWidget("k2ed-open", "button", btnEl, { serialize: false });
+                    // 名字就用按钮文案（原来叫 "k2ed-open"）：万一 Vue 渲染器兜了这条分支，
+                    // 它忽略 element、拿 widget.name 当按钮文字，会显示成 "k2ed-open"（v1.21.11 修）。
+                    // 同时挂 callback —— Vue 的按钮点击走 widget.callback，DOM 的走元素监听。
+                    const bw = this.addDOMWidget(BTN_LABEL, "button", btnEl, { serialize: false });
+                    if (bw) bw.callback = openCb;
                 } else {
                     // 老版本没有 addDOMWidget：退回到把节点挂在 DOM 上（比 canvas 自绘可靠）
-                    const w = this.addWidget("button", BTN_LABEL, null, () => openPanel(this),
+                    const w = this.addWidget("button", BTN_LABEL, null, openCb,
                                              { serialize: false });
                     w.serialize = false;
                 }
@@ -2828,6 +2885,17 @@ app.registerExtension({
             }
 
             try { syncStateFromNode(this); } catch (e) { console.error("[K2Editorial] syncState", e); }
+            // v1.21.10：画面英文文字露在节点上，给输入框挂占位提示（不填 = 用母题原文）
+            try {
+                const dt = getW(this, "画面英文文字");
+                if (dt) {
+                    const ph = "留空 = 用母题原文；填英文 = 画在画面里的文字";
+                    if (dt.options && typeof dt.options === "object") dt.options.placeholder = ph;
+                    if (dt.inputEl) dt.inputEl.placeholder = ph;
+                    const inp = dt.element?.querySelector?.("input,textarea");
+                    if (inp) inp.placeholder = ph;
+                }
+            } catch (e) { /* 占位提示失败不影响功能 */ }
             try { installSummary(this); } catch (e) { console.error("[K2Editorial] installSummary", e); }
             const self = this;
             const fold = () => {
@@ -2835,7 +2903,14 @@ app.registerExtension({
                 // Nodes 2.0（Vue）下节点高度由 DOM 内容撑开，强改 size 会打乱它自己的网格布局；
                 // 老 canvas 模式才需要手动收缩（否则会留下 700px 空壳）。
                 if (!isVueNodes()) {
-                    self.setSize([Math.max(self.size[0], 320), 150]);
+                    // 老 canvas 模式按实际控件算高：v1.21.10 起种子 / 画面文字 5 个控件
+                    // 也露在节点上，写死 150 会截断。
+                    let h = 150;
+                    try {
+                        const sz = self.computeSize?.();
+                        if (Array.isArray(sz) && Number.isFinite(sz[1]) && sz[1] > h) h = sz[1];
+                    } catch (e) { /* 算不出就退回 150 */ }
+                    self.setSize([Math.max(self.size[0], 320), h]);
                 }
                 // Vue 模式完全不碰 size：网格布局由节点自己算，强改会错位
                 self.setDirtyCanvas(true, true);
